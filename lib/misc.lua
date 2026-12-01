@@ -116,7 +116,7 @@ function may.ease_interest(arrow, mod, silent)
 	mod = to_big(mod)
 	G.GAME.interest_amount = to_number(to_big(G.GAME.interest_amount or 0):arrow(arrow, mod))
 	if not silent then
-		local handarea = G.HUD:get_UIE_by_ID('hand_text_area')
+		local handarea = G.HUD:get_UIE_by_ID('dollar_text_UI')
 		delay(0.5)
 		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
 			local op = may.generate_arrow_text(arrow)
@@ -141,7 +141,7 @@ function may.ease_interest_cap(arrow, mod, silent)
 	mod = to_big(mod)
 	G.GAME.interest_cap = to_number(to_big(G.GAME.interest_cap or 0):arrow(arrow, mod))
 	if not silent then
-		local handarea = G.HUD:get_UIE_by_ID('hand_text_area')
+		local handarea = G.HUD:get_UIE_by_ID('dollar_text_UI')
 		delay(0.5)
 		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
 			local op = may.generate_arrow_text(arrow)
@@ -198,12 +198,7 @@ function may.ease_instability(arrow, mod, silent)
 				cover_colour = SMODS.Gradients.may_col_instability,
 				align = 'cm',
 			})
-			if ((arrow == -1 and to_big(mod) > to_big(0)) or (arrow >= 0 and to_big(mod) > to_big(1))) then
-			    play_sound('may_instability_increase')
-			else
-				play_sound('may_demitrigger', 0.75)
-				play_sound('may_forcetrigger', 0.5)
-			end 
+			play_sound('may_instability_increase')
 			play_sound('generic1')
 			G.ROOM.jiggle = G.ROOM.jiggle + 2
 		return true end}))
@@ -216,7 +211,7 @@ function may.hypermoney(arrow, amount, silent)
 		G.E_MANAGER:add_event(Event({trigger = 'after', func = function()
 			G.GAME.dollars = to_big(G.GAME.dollars):arrow(arrow, amount)
 			if not Talisman.config_file.disable_anims then
-				G.ROOM.jiggle = G.ROOM.jiggle + (arrow/5)
+				G.ROOM.jiggle = G.ROOM.jiggle + (arrow / 5)
 				local dollar_UI = G.HUD:get_UIE_by_ID('dollar_text_UI')
 				local text = may.generate_arrow_text(arrow)..tostring(math.abs(amount))..localize('$')
 				dollar_UI.config.object:update()

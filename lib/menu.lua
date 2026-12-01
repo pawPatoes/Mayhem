@@ -111,7 +111,7 @@ Game.main_menu = function(change_context)
 		if may.conf.show_version then
 		    UIBox({
                 definition = {n = G.UIT.ROOT, config = { align = "cm", colour = SMODS.Gradients.may_col_gray_gradient_dark2 }, nodes = 
-					{{n = G.UIT.T, config = { scale = 0.3, text = "Mayhem "..may.version, colour = G.C.UI.TEXT_LIGHT}}
+					{{n = G.UIT.T, config = { scale = 0.3, text = "Mayhem Legacy "..may.version, colour = G.C.UI.TEXT_LIGHT}}
                 }},
                 config = { align = "tri", bond = "Weak", offset = { x = 0, y = 0.58 }, major = G.ROOM_ATTACH }
             })
@@ -165,9 +165,7 @@ end
 may.menu_cards = {
 	'j_may_mr_nacho',
 	'j_may_doggo',
-	'j_may_jonas',
 	'j_may_man',
-	'j_may_lil_prince',
 	'j_may_ah_yes_the_store',
 	'j_may_diskus_distruktum',
 	'j_may_kids_drawing',

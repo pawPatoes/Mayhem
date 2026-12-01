@@ -171,7 +171,7 @@ SMODS.Blind {
 
 SMODS.Blind {
 	key = 'tainted_manacle',
-	config = { discards = 0, hand_size = 0 }, 
+	config = { hand_size = 0 }, 
 	loc_txt = {
 		name = 'The Shackle',
 		text = { 
@@ -183,16 +183,11 @@ SMODS.Blind {
 	calculate = function(self, blind, context)
 		if not blind.disabled then
 			if context.setting_blind then
-				self.config.hand_size = G.hand.config.card_limit
 				G.hand:change_size(-G.hand.config.card_limit + G.hand.config.highlighted_limit)
+				G.GAME.round_resets.temp_handsize = (G.GAME.round_resets.temp_handsize or 0) + (-G.hand.config.card_limit + G.hand.config.highlighted_limit)
 			end
 		end
 	end,
-	defeat = function(self)
-		if not G.GAME.blind.disabled then
-			G.hand:change_size(self.config.hand_size)
-		end
-	end, 
 	boss = {
 		min = 1,
 		max = 10
@@ -242,7 +237,7 @@ SMODS.Blind {
 	end,
 	calculate = function(self, blind, context)
 		if not blind.disabled then
-			if context.after then 
+			if context.initial_scoring_step then 
 				no_suit = true
 				for k, v in pairs(G.play.cards) do 
 					if v:is_suit(self.debuff.suit, true) then 
@@ -305,7 +300,7 @@ SMODS.Blind {
 	end,
 	calculate = function(self, blind, context)
 		if not blind.disabled then
-			if context.after then 
+			if context.initial_scoring_step then 
 				no_suit = true
 				for k, v in pairs(G.play.cards) do 
 					if v:is_suit(self.debuff.suit, true) then 
@@ -368,7 +363,7 @@ SMODS.Blind {
 	end,
 	calculate = function(self, blind, context)
 		if not blind.disabled then
-			if context.after then 
+			if context.initial_scoring_step then 
 				no_suit = true
 				for k, v in pairs(G.play.cards) do 
 					if v:is_suit(self.debuff.suit, true) then 
@@ -431,7 +426,7 @@ SMODS.Blind {
 	end,
 	calculate = function(self, blind, context)
 		if not blind.disabled then
-			if context.after then 
+			if context.initial_scoring_step then 
 				no_suit = true
 				for k, v in pairs(G.play.cards) do 
 					if v:is_suit(self.debuff.suit, true) then 
@@ -545,7 +540,7 @@ SMODS.Blind {
 		text = { 
 			"Face Cards debuffed", 
 			"and drawn face down", 
-			"^2 Blind Size if",
+			"#1# Blind Size if",
 			"hand does not contain", 
 			"at least 1 Face Card", 
 		}
@@ -562,9 +557,15 @@ SMODS.Blind {
 	debuff = { is_face = true }, 
 	endless = true, 
 	tainted = true,
+	collection_loc_vars = function(self, info_queue, card)
+		return { vars = { '{G}2', may.global_op() } }
+	end,
+	loc_vars = function(self, info_queue, card)
+		return { vars = { '{G}2', may.global_op() } }
+	end,
 	calculate = function(self, blind, context)
 		if not blind.disabled then
-			if context.after then 
+			if context.initial_scoring_step then 
 				no_suit = true
 				for k, v in pairs(G.play.cards) do 
 					if v:is_face(true) then 
@@ -574,7 +575,7 @@ SMODS.Blind {
 				end 
 				if no_suit then
 					G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
-						G.GAME.blind.chips = G.GAME.blind.chips ^ 2
+						G.GAME.blind.chips = to_big(G.GAME.blind.chips):arrow(may.global_op(), 2) 
 						G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
 						G.hand_text_area.blind_chips:juice_up()
 						SMODS.juice_up_blind()

@@ -154,16 +154,16 @@ function G.FUNCS.select_blind(e)
 	G.GAME.rounds_since_genesis = (G.GAME.rounds_since_genesis or 0) + 1
 	if not G.GAME.may_initialized_start_timers then
 		if may.conf.round_punishment then
-			may.add_round_timer(57, 'mythic_scale_warning')
-			may.add_round_timer(117, 'ethereal_scale_warning')
-			may.add_round_timer(147, 'prismatic_scale_warning')
-			may.add_round_timer(207, 'demiurgic_scale_warning')
+			may.add_round_timer(42, 'mythic_scale_warning')
+			may.add_round_timer(67, 'ethereal_scale_warning')
+			may.add_round_timer(87, 'prismatic_scale_warning')
+			may.add_round_timer(103, 'demiurgic_scale_warning')
 			--may.add_round_timer(297, 'transcendent_scale_warning')
 		
-			may.add_round_timer(60, 'mythic_scale')
-			may.add_round_timer(120, 'ethereal_scale')
-			may.add_round_timer(150, 'prismatic_scale')
-			may.add_round_timer(210, 'demiurgic_scale')
+			may.add_round_timer(45, 'mythic_scale')
+			may.add_round_timer(70, 'ethereal_scale')
+			may.add_round_timer(90, 'prismatic_scale')
+			may.add_round_timer(105, 'demiurgic_scale')
 			--may.add_round_timer(300, 'transcendent_scale')
 		end
 		G.GAME.may_initialized_start_timers = true
@@ -216,12 +216,15 @@ function get_blind_amount(ante)
 	local big0_3 = to_big(0.3)
 	local big0_35 = to_big(0.35)
 	local big0_5 = to_big(0.5)
+	
 	-- Fix decimal ante
 	local amount = to_big(vanf_gba(math.floor(ante)) * (big1 + (ante - math.floor(ante)))) 
-	if (G.GAME.may_instability or 0) > 0 and may.has_card('j_may_omniversal_catalyst') then
-		amount = to_big(amount):arrow(may.global_op(), to_big(big1 + (to_big(G.GAME.may_instability) * big0_1)))
+	
+	if (G.GAME.may_instability or 0) > 0 then
+		amount = to_big(amount):arrow(may.global_op(), to_big(big1 + (to_big(G.GAME.may_instability) * to_big(G.GAME.may_instability_operand or 0.05))))
 	    amount = FALLBACK(amount, ante)
 	end
+	
 	if may.conf.scaling then
 		ante = to_big(math.abs(ante or 1))
 		local mythic = to_big(G.GAME.may_mythic_scaling or 0)

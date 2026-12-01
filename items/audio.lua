@@ -244,7 +244,7 @@ SMODS.Sound({
 	path = "music/music_christmas_menu.ogg",
 	pitch = 1,
 	sync = true,
-	volume = 4,
+	volume = 1,
 	select_music_track = function()
 		return may.is_selected_menu_track("Golden Christmas") and (G.GAME and not G.GAME.blind) and 0
 	end,

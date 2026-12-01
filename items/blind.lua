@@ -549,10 +549,15 @@ SMODS.Blind {
 		self.config.can_debuff = false
 	end,
 	set_blind = function(self)
+		local count = #G.deck.cards
 		for k, v in pairs(G.playing_cards) do
-			if v.edition or v.seal or not SMODS.has_enhancement(v, 'c_base') and #G.deck.cards > 1 then 
+			if v.edition or v.seal or not SMODS.has_enhancement(v, 'c_base') then 
 				draw_card(v.area, G.discard, 100, 'up', false, v)
+				count = count - 1
 			end
+			if count <= 1 then 
+				break 
+			end 
 		end
 	end,
 	boss = {

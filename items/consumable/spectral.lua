@@ -12,7 +12,7 @@ SMODS.Consumable {
 			{
 				"Create {C:attention}#1#{} random", 
 				"{C:spectral}Spectral Cards{}", 
-				"{C:inactive}(Requires room){}"
+				"{C:inactive}Requires room{}"
 			}, 
 			{
 				"{C:inactive,E:1}Art by zikir8{}"
@@ -69,7 +69,7 @@ SMODS.Consumable {
 				"Create #1# {C:attention}copy{} of", 
 				"the {C:attention}last{} {C:spectral}Spectral Card{}", 
 				"{C:attention}used{} this run", 
-				"{C:inactive}(Aeon and hidden Spectrals excluded, requires room){}"
+				"{C:inactive}Aeon excluded, requires room{}"
 			}, 
 			{
 				"{C:inactive,E:1}Art by zikir8{}"
@@ -740,13 +740,13 @@ SMODS.Consumable {
 		name = "Morph",
 		text = {
 			"{C:attention}Select{} a {C:dark_edition}modified{} {C:attention}playing card{}", 
+			may.pager(45), 
 			"Create {C:dark_edition}Negative{} copies of",
 			"the {C:dark_edition}Modifier Cards{}", 
 			"{C:attention}corresponding{} to its {C:dark_edition}modifiers{},", 
 			"then {C:mult}remove{} them", 
 			may.pager(45),
-			"{C:inactive,s:0.7}Modifier Cards are still WIP, so some modifiers{}", 
-			"{C:inactive,s:0.7}will not be converted!{}"
+			"{C:inactive,s:0.7}Modifiers without a Modifier Card will not be converted!{}"
 		}
 	},
 	config = { extra = { odds = 2 } },
@@ -843,9 +843,15 @@ SMODS.Consumable {
 			play_sound('card1')
 			other:juice_up(0.3, 0.3)
 		return true end}))
-		other:set_ability('c_base', nil, true)
-		other:set_edition(nil)
-		other:set_seal(nil)
+		if enhancement then
+			other:set_ability('c_base', nil, true)
+		end
+		if edition then
+			other:set_edition(nil)
+		end
+		if seal then
+			other:set_seal(nil)
+		end
 		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.15, func = function()
 			other:flip()
 			play_sound('tarot1')
@@ -1093,7 +1099,8 @@ SMODS.Consumable {
 			    "the {C:attention}number of times{}",
 			    "{C:attention}most played{} {C:purple}Poker Hand{}",
 			    "{C:attention}was played{} this run",
-			    "{C:inactive}Will give $#1#{}"
+				may.pager(50),
+			    "{C:inactive}Will give{} {C:money}+$#1#{}"
 			},
 			{
 				"{C:inactive,E:1}Art by s_n_i_p_e_r.{}"
@@ -1126,8 +1133,10 @@ SMODS.Consumable {
 	loc_txt = {
 		name = "Potent",
 		text = {
-			"Create a {C:attention}random{} {C:chips}base{} {C:dark_edition}Fusable{} {C:attention}Joker{}", 
+			"Create a {C:attention}random{} {C:chips}base{} {C:dark_edition}Fusable{} {C:attention}Joker{}",
+			may.pager(45),
 			"{C:mult}-#1#{} {C:money}Interest Cap{}", 
+			may.pager(45),
 			"{C:inactive}Does not require room{}"
 		}
 	},
@@ -1440,7 +1449,8 @@ SMODS.Consumable {
 		name = "The Regality",
 		text = {
 			"Create {C:attention}#1#{}",
-			"{C:planet}Meteor Tags{}",
+			"{C:planet}Meteor Tag{}, {C:purple}Charm Tag{}",
+			"{C:spectral}Ethereal Tag{} and {C:attention}Standard Tag{}"
 		}
 	},
 	pos = { x = 2, y = 0 },
@@ -1450,7 +1460,7 @@ SMODS.Consumable {
 	no_grc = true,
 	hidden = true, 
 	soul_set = 'Tarot', 
-	config = { extra = { tags = 3 } },
+	config = { extra = { tags = 1 } },
 	soul_rate = 0.002,
 	attributes = {
 		'spectral_tarot',
@@ -1464,6 +1474,9 @@ SMODS.Consumable {
 	end,
 	loc_vars = function(self, info_queue, card)
 		info_queue[#info_queue + 1] = G.P_TAGS.tag_meteor
+		info_queue[#info_queue + 1] = G.P_TAGS.tag_charm
+		info_queue[#info_queue + 1] = G.P_TAGS.tag_ethereal
+		info_queue[#info_queue + 1] = G.P_TAGS.tag_standard
 		return { vars = { card.ability.extra.tags } }
 	end,
 	discovered = true,
@@ -1471,6 +1484,9 @@ SMODS.Consumable {
 		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.2, func = function()
 			for i = 1, card.ability.extra.tags do
 				add_tag(Tag('tag_meteor'))
+				add_tag(Tag('tag_charm'))
+				add_tag(Tag('tag_ethereal'))
+				add_tag(Tag('tag_standard'))
 			end
 			play_sound('tarot1')
 			card:juice_up(0.3, 0.5)
@@ -1805,7 +1821,7 @@ SMODS.Consumable {
 		name = "The Entombed",
 		text = {
 			"Sets {C:money}money{} to {C:money}Interest Cap{}",
-			may.pager(),
+			may.pager(50),
 			"{X:money,C:white}X#1#${} if {C:money}money{} is",
 			"above or equal to {C:money}Interest Cap{}",
 		}
@@ -2653,7 +2669,7 @@ for k, v in pairs(may.generic_spectral_planets) do
 			text = {
 				"Use the {C:planet}Jovian Moon{} and {C:planet}Saturnian Moon{}",
 				"of {C:attention}#1#{} then",
-				"{C:planet}level up{} {C:attention}#1#{} by {C:attention}#2#{}"
+				"{C:planet}level up{} {C:attention}#1#{} by {C:planet}+#2#{}"
 			}
 		},
 		pos = { x = v[4], y = v[5] },
@@ -2731,7 +2747,7 @@ SMODS.Consumable {
 		name = "Gray Hole",
 		text = {
 			"{C:planet}Level up{} a {C:attention}random{}", 
-			"{C:purple}Poker Hand{} by {C:attention}#1#{}"
+			"{C:purple}Poker Hand{} by {C:planet}+#1#{}"
 		}
 	},
 	pos = { x = 2, y = 2 },
@@ -2959,10 +2975,12 @@ SMODS.Consumable {
 	loc_txt = {
 		name = "Demetrius",
 		text = {
-			"{C:planet}Level up{} all {C:purple}Poker Hands{} by {C:attention}+#1#{}", 
-			"per {C:attention}Rankless{} or {C:attention}Suitless{} card in full deck", 
-			"{C:dark_edition}Stone Cards{} give {C:attention}+#2#{} levels instead", 
-			"{C:inactive}Currently +#3# levels{}", 
+			"{C:planet}Level up{} all {C:purple}Poker Hands{} by {C:planet}+#1#{}", 
+			"per {C:attention}Rankless{} or {C:attention}Suitless{} card in full deck",
+			may.pager(50),
+			"{C:dark_edition}Stone Cards{} give {C:planet}+#2#{} levels instead", 
+			may.pager(50),
+			"{C:inactive}Currently{} {C:planet}+#3#{} {C:inactive}levels{}", 
 		}
 	},
 	pos = { x = 4, y = 3 },
@@ -3037,24 +3055,24 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:dark_edition,E:1}Mines{} all cards {C:attention}held in hand{}", 
-				may.pager(70),
-				"Adds their {C:attention}base{} {C:chips}Chips{} and additional", 
-				"{C:chips}Chips{}/{C:mult}Mult{} {C:dark_edition}perma-bonuses{} to {C:attention}all{} {C:purple}Poker Hands{}", 
-				may.pager(70),
-				"{C:attention}Rankless{} or {C:attention}Suitless{} cards are {C:mult}destroyed{}", 
-				"and {C:planet}level up{} all {C:purple}Poker Hands{}", 
-				may.pager(70),
-				"{C:dark_edition,E:1}Mining{} hits are {C:attention}repeated{}", 
-				"if a card has {C:dark_edition}perma-retriggers{}", 
-				may.pager(70),
-				"{C:attention}Cards{} will have their {C:dark_edition}perma-bonuses{} {C:mult}reduced{}", 
+				may.pager(90),
+				"Adds their {C:attention}base{} {C:chips}Chips{} and {C:chips}Chips{}/{C:mult}Mult{} {C:dark_edition}perma-bonuses{} to {C:attention}all{} {C:purple}Poker Hands{}", 
+				may.pager(90),
+				"{C:attention}Rankless{} or {C:attention}Suitless{} cards are {C:mult}destroyed{} and {C:planet}level up{} all {C:purple}Poker Hands{}", 
+				may.pager(90),
+				"{C:dark_edition,E:1}Mining{} hits are {C:attention}repeated{} if a card has {C:dark_edition}perma-retriggers{}", 
+				may.pager(90),
+				"{C:attention}Cards{} will have their {C:dark_edition}perma-bonuses{} {C:mult}reduced{}",
 				"based on their {C:attention}operator{} {C:inactive}(excluding perma-retriggers){}", 
 				"{C:inactive,s:0.8}+5 > X0.5 > +2.5 ; X5 > -1 X0.5 > X2 ; ^5 > -1 ^0.5 > ^2{}",
-				may.pager(70),
+				may.pager(90),
+				"If {C:planet}Astronomy{} {C:green}V{} is redeemed, {C:chips}Chips{}/{C:mult}Mult{} bonuses will be applied using {C:may_prismatic}G{}", 
+				"{C:inactive}G = #1#{}", 
+				may.pager(90), 
 				"{C:inactive,s:0.8}Does not consider perma-bonuses beyond ^Chips/^Mult{}"
 			}, 
 			{
-				"{C:inactive,E:1}Originally from POLTERWORX/BOOK OF SHADOWS{}"
+				"{C:inactive,E:1}Originally from POLTERWORX{}"
 			}
 		}
 	},
@@ -3074,7 +3092,8 @@ SMODS.Consumable {
 		badges[1] = create_badge('Spectral Planet', get_type_colour(self or card.config, card), nil, 1.2)
 	end,
     loc_vars = function(self, info_queue, center)
-        return { vars = { localize(may.favhand(), 'poker_hands') } }
+		may.tut_tip(info_queue, 'global_op')
+        return { vars = { may.global_op() } }
     end,
 	can_use = function(self, card)
 		return may.canuse() and #G.hand.cards ~= 0
@@ -3157,37 +3176,37 @@ SMODS.Consumable {
 				table.insert(bonuses, {'level', -1, 1})
 			end
 			
-			for i = 1, (v.ability.perma_repetitions or 0) + 1 do
+			for i = 1, (not (SMODS.has_no_rank(v) or SMODS.has_no_suit(v)) and (v.ability.perma_repetitions or 0) or 0) + 1 do
 				G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.15, func = function() 
 					card:juice_up(0.3, 0.5)
 					if SMODS.has_no_rank(v) or SMODS.has_no_suit(v) then
 						v:flip()
-						play_sound('may_hoxxes_break'..math.random(2), 1 + math.random(-0.1, 0.1))
+						play_sound('may_hoxxes_break'..math.random(2), 1 + math.random(-0.05, 0.05))
 						v:juice_up(0.3, 0.5)
-						G.ROOM.jiggle = G.ROOM.jiggle + 2
+						G.ROOM.jiggle = G.ROOM.jiggle + 4
 					else
 						v:juice_up(0.3, 0.5)
-						G.ROOM.jiggle = G.ROOM.jiggle + 1
-						play_sound('may_hoxxes_hit'..math.random(4), 1 + math.random(-0.1, 0.1))
+						G.ROOM.jiggle = G.ROOM.jiggle + 2
+						play_sound('may_hoxxes_hit'..math.random(4), 1 + math.random(-0.05, 0.05))
 					end
 				return true end})) 
 				if #bonuses > 0 then
 					for k2, v2 in pairs(bonuses) do
 						if v2[1] == 'mult' then
 							if v2[2] == -1 then
-								may.hand_multchips_all(card, nil, false, nil, {-1, v2[3]})
+								may.hand_multchips_all(v, nil, false, nil, {may.has_card('v_may_astronomy_5') and may.global_op() or -1, v2[3]})
 								v.ability.perma_mult = (v.ability.perma_mult or 0) * 0.5
 								v.ability.perma_h_mult = (v.ability.perma_h_mult or 0) * 0.5
 								v2[3] = v2[3] * 0.5
 								delay(0.2)
 							elseif v2[2] == 0 then
-								may.hand_multchips_all(card, nil, false, nil, {0, v2[3]})
+								may.hand_multchips_all(v, nil, false, nil, {may.has_card('v_may_astronomy_5') and may.global_op() or 0, v2[3]})
 								v.ability.perma_x_mult = (v.ability.perma_x_mult or 0) * 0.5
 								v.ability.perma_h_x_mult = (v.ability.perma_h_x_mult or 0) * 0.5 
 								v2[3] = (v2[3] - 1) * 0.5 
 								delay(0.2)
 							elseif v[2] == 1 then
-								may.hand_multchips_all(card, nil, false, nil, {1, v2[3]})
+								may.hand_multchips_all(v, nil, false, nil, {may.has_card('v_may_astronomy_5') and may.global_op() or 1, v2[3]})
 								v.ability.perma_e_mult = (v.ability.perma_e_mult or 0) ^ 0.5
 								v.ability.perma_h_e_mult = (v.ability.perma_h_e_mult or 0) ^ 0.5 
 								v2[3] = (v2[3] - 1) ^ 0.5
@@ -3195,26 +3214,26 @@ SMODS.Consumable {
 							end
 						elseif v2[1] == 'chip' then 
 							if v2[2] == -1 then
-								may.hand_multchips_all(card, nil, false, {-1, v2[3]})
+								may.hand_multchips_all(v, nil, false, {may.has_card('v_may_astronomy_5') and may.global_op() or -1, v2[3]})
 								v.ability.perma_bonus = (v.ability.perma_bonus or 0) * 0.5
 								v.ability.perma_h_chips = (v.ability.perma_h_chips or 0) * 0.5 
 								v2[3] = v2[3] * 0.5
 								delay(0.2)
-							elseif v[2] == 0 then
-								may.hand_multchips_all(card, nil, false, {0, v2[3]})
+							elseif v2[2] == 0 then
+								may.hand_multchips_all(v, nil, false, {may.has_card('v_may_astronomy_5') and may.global_op() or 0, v2[3]})
 								v.ability.perma_x_chips = (v.ability.perma_x_chips or 0) * 0.5
 								v.ability.perma_h_x_chips = (v.ability.perma_h_x_chips or 0) * 0.5
 								v2[3] = (v2[3] - 1) * 0.5
 								delay(0.2)
-							elseif v[2] == 1 then
-								may.hand_multchips_all(card, nil, false, {1, v2[3]})
+							elseif v2[2] == 1 then
+								may.hand_multchips_all(v, nil, false, {may.has_card('v_may_astronomy_5') and may.global_op() or 1, v2[3]})
 								v.ability.perma_e_chips = (v.ability.perma_e_chips or 0) ^ 0.5
 								v.ability.perma_h_e_chips = (v.ability.perma_h_e_chips or 0) ^ 0.5
 								v2[3] = (v2[3] - 1) ^ 0.5
 								delay(0.2)
 							end
 						else
-							lvupallhands(v2[3], v2[4])
+							may.level_up_all_hands(v, false, v2[3])
 						end 
 					end
 				end

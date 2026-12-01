@@ -9,7 +9,7 @@ SMODS.Joker {
 				"{C:attention}After hand{} is played, create a {C:dark_edition}Negative{}",
 				"copy of {C:spectral}Grim{}",
 				may.pager(),
-				"Played {C:attention}Aces{} are retriggered {C:attention}#1# times{}",
+				"Played {C:attention}Aces{} are retriggered {C:attention}#1#{} times",
 				"and give "..may.hyp(4, 'mult', '^^^^#2#').." Mult",
 			},
 			may.add_fusion_text('Kepler\'s Dream', 'As Ultimatum', may.get_condition('as_ultimatum')),
@@ -86,19 +86,19 @@ SMODS.Joker {
 		text = {
 			{
 				"{C:attention}+#5#{} {C:dark_edition}Score Operator{} level when obtained",
-				"if {C:dark_edition}Score Operator{} level is {C:attention}less than 2{}", 
+				"if {C:dark_edition}Score Operator{} level is less than {C:attention}3{}", 
 				may.pager(85),
-				"Apply {C:attention}random{} {C:dark_edition}Editions{} to all {C:attention}played cards before scoring{}",
+				"Apply random {C:dark_edition}Editions{} to all {C:attention}played cards before scoring{}",
 				may.pager(85),
-				"{C:attention}Held in hand cards{} with {C:dark_edition}Editions{} give "..may.hyp(4, 'chips', '#6##7#').." Chips",
+				"{C:attention}Held in hand{} cards with {C:dark_edition}Editions{} give "..may.hyp(4, 'chips', '#6##7#').." Chips",
 				"where {C:attention}N{} is current {C:dark_edition}Score Operator{} level", 
 				may.pager(85),
 				"{C:green}#1# in #2#{} chance to {C:attention}increase{} {C:dark_edition}Score Operator{} level",
 				"by {C:attention}#3#{} after scoring",
 				may.pager(85),
-				"{C:mult}Only works #8# time{}", 
+				"Only works {C:mult}once{}", 
 				may.pager(85),
-				"{X:attention,C:white}^^^#4#{} Blind Size",
+				"{X:may_eee_chips,C:white}^^^#4#{} Blind Size",
 			},
             may.add_fusion_text('Diskus Distruktum', 'Rondo Discoteca', may.get_condition('rondo_discoteca')), 
 			{
@@ -122,23 +122,14 @@ SMODS.Joker {
 		'editions', 
 	}, 
 	loc_vars = function(self, info_queue, card)
-		may.fuse_tip(info_queue, 'world_destroyer', { may.ctu('Planet') })
 		local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Planet Ibiza")
 		return { vars = { normal, odds, card.ability.extra.mod, card.ability.extra.blindmult, card.ability.extra.obtained, '{N}', card.ability.extra.h_chips, card.ability.extra.active} }
 	end,
 	add_to_deck = function(self, card, from_debuff)
 		if not from_debuff then
-			may.change_blind_size(3, card.ability.extra.blindmult)
-			card:juice_up(0.3, 0.5)
-			if SMODS.Scoring_Calculations[G.GAME.current_scoring_calculation_key or "multiply"].order and SMODS.Scoring_Calculations[G.GAME.current_scoring_calculation_key or "multiply"].order < 2 then
+			if SMODS.Scoring_Calculations[G.GAME.current_scoring_calculation_key or "multiply"].order and SMODS.Scoring_Calculations[G.GAME.current_scoring_calculation_key or "multiply"].order < 3 then
 				change_operator(card.ability.extra.obtained)
 			end
-		end
-	end,
-	remove_from_deck = function(self, card, from_debuff)
-		if not from_debuff then
-			may.change_blind_size(3, -card.ability.extra.blindmult)
-			card:juice_up(0.3, 0.5)
 		end
 	end,
 	calculate = function(self, card, context)
@@ -200,7 +191,7 @@ SMODS.Joker {
 		name = {'Kepler\'s Dream', "{C:inactive,s:0.5}Omniversal Catalyst + Kepler{}"},
 		text = {
 			{
-				"{C:attention}Gives{} the {C:planet}level{} of played Poker Hand",
+				"{C:attention}Gives{} the {C:planet}level{} of played {C:purple}Poker Hand{}",
 				"as "..may.hyp(4, 'mult', '^^^^Mult'), 
 				"{C:inactive}Max of ^^^^1e300{}",
 			},
@@ -219,15 +210,8 @@ SMODS.Joker {
 	demicoloncompat = true,
 	endless = true,
 	attributes = {
-		'eeemult'
+		'hypermult'
 	}, 
-    loc_vars = function(self, info_queue, card)
-		local count = 1
-		for k, v in pairs(G.GAME.hands) do 
-			count = math.max(count, v.level)
-		end
-		may.fuse_tip(info_queue, 'kepler', { count })
-    end,
     calculate = function(self, card, context)
 		if context.joker_main or context.forcetrigger then
 			return {
@@ -244,7 +228,7 @@ SMODS.Joker {
 		name = {'Diskus Distruktum', "{C:inactive,s:0.5}Omniversal Catalyst + Diskus Dominus{}"},
 		text = {
             {
-			    "When {C:attention}Blind{} is {C:attention}selected{}, create", 
+			    "When {C:attention}Blind{} is selected, create", 
 				"{C:attention}#1#{} {C:dark_edition}Negative{} copies of {C:purple}The Wheel of Fortune{}",
 				"with {C:mult}0{} {C:money}sell value{}", 
 				may.pager(90),
@@ -254,7 +238,7 @@ SMODS.Joker {
 			    "{C:attention}Increases{} by "..may.hyp(4, 'mult', '+^^^^#4#').." at the {C:attention}end of round{} if", 
 				"{C:attention}this Joker{} has an {C:dark_edition}Edition{}",
 				may.pager(90), 
-				"{C:inactive}Currently ^^^^#5# Mult{}"
+				"{C:inactive}Currently "..may.hyp(4, 'mult', '^^^^#5#').." {C:inactive}Mult{}"
             }, 
             may.add_fusion_text('Planet Ibiza', 'Rondo Discoteca', may.get_condition('rondo_discoteca'))
 		}
@@ -360,7 +344,7 @@ SMODS.Joker {
                 "When a {C:tarot}Tarot Card{} is {C:attention}used{}", 
                 "{C:attention}most played{} {C:purple}Poker Hand{} gains {X:may_col_huge_operator_alt,C:white}^^^^#6#{} levels", 
 				may.pager(90),
-			    "{C:inactive}#3#, currently ^^^^#4# Chips, will gain +^^^^#5#{}",
+			    "{C:inactive}#3#, currently "..may.hyp(4, 'chips', '^^^^#4#').." {C:inactive}Chips, will gain "..may.hyp(4, 'chips', '+^^^^#5#'),
             }, 
 			may.add_fusion_text('Rock of Paramountcy', 'Zodium Calamitas', may.get_condition('zodium_calamitas')),
 			{
@@ -408,9 +392,9 @@ SMODS.Joker {
                     amount = amount + v:getQty()
                 end 
             end 
-            if 1 + (amount * card.ability.extra.EEEchip) > 1 then
+            if 1 + (amount * card.ability.extra.EEEEchip) > 1 then
 			    return {
-				    hyper_chips = {4, 1 + (amount * card.ability.extra.EEEchip)},
+				    hyper_chips = {4, 1 + (amount * card.ability.extra.EEEEchip)},
 				    card = card,			
 			    }
             end
@@ -426,7 +410,7 @@ SMODS.Joker {
                     return true end}))
                 end 
             end 
-            card.ability.extra.temp_scale = amount * card.ability.extra.EEEchip_gain
+            card.ability.extra.temp_scale = amount * card.ability.extra.EEEEchip_gain
             SMODS.scale_card(card, {
 				ref_table = card.ability.extra,
 				ref_value = "EEEEchip",
@@ -453,7 +437,7 @@ SMODS.Joker {
 			{
 				may.hyp(4, 'chips', '^^^^#1#').." Chips",
 				may.pager(90),
-                "When {C:attention}Blind{} is {C:attention}selected{},", 
+                "When {C:attention}Blind{} is selected,", 
 				"create a {C:dark_edition}Negative{} copy of {C:spectral}Medusa{} and {C:planet}Hi'iaka{}",
 				may.pager(90),
                 "After scoring, {C:mult}destroy{} all", 

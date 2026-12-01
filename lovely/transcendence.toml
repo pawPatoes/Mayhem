@@ -19,10 +19,10 @@ payload = '''
 		local notzero = to_big(G.ARGS.score_intensity.true_score) > to_big(0)
 		local reqs = to_big(G.ARGS.score_intensity.required_score+1)
 		
-		local req00 = math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(reqs*1e308), 5)),0.) or 0
+		local req00 = math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(reqs * 1e50), 5)),0.) or 0
 		local req0 = math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(reqs+1), 5)),0.) or 0
-		local req1 = math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(to_big(reqs):mul(to_big(10):exp(5))), 5)),0.)
-		local req2 = to_big(math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(reqs^1e100), 5)),0.)) or 0
+		local req1 = math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(reqs * 1e100), 5)),0.)
+		local req2 = to_big(math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(reqs ^ 1e100), 5)),0.)) or 0
 		local req3 = to_big(math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(reqs:arrow(2, may.tr_constants.goog)), 5)),0.)) or 0
 		local req4 = to_big(math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(reqs:arrow(3, may.tr_constants.goog)), 5)),0.)) or 0
 		local req5 = to_big(math.max(math.min(1, 0.1*math.log(G.ARGS.score_intensity.true_score/(reqs:arrow(4, may.tr_constants.goog)), 5)),0.)) or 0

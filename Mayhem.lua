@@ -47,7 +47,6 @@ may.items = {
 	'dynatext.lua',
 	
 	'consumable/upsidedown.lua',
-	--'consumable/ascended.lua',
 	'consumable/tarot.lua', 
 	'consumable/planet.lua',
 	'consumable/spectral.lua', 
@@ -74,7 +73,6 @@ may.items = {
 	'joker/ethereal.lua',
 	'joker/prismatic.lua',
 	'joker/demiurgic.lua', 
-	--'joker/opalescent.lua',
 	'joker/transcendent.lua',
 	
 	'vanillatweaks.lua',
@@ -91,7 +89,6 @@ may.items = {
 may.cross_mod = {
 	'enf',
 	'Fitxes',
-	--'Cryptid', 
 	'cartomancer', 
 	'GRM', 
 	'BlindEditions', 

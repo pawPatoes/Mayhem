@@ -223,7 +223,6 @@ multi_boxes[#multi_boxes+1] = desc_from_rows(box, nil, nil, bordertextbg_shader,
 '''
 match_indent = true
 
-
 ##smods pls fix
 [[patches]]
 [patches.pattern]
@@ -262,15 +261,6 @@ target = '''cardarea.lua'''
 pattern = '''self.config.type == 'consumeable' or'''
 position = "after"
 payload = '''self.config.type == 'voucher' or'''
-match_indent = true
-
-# Make Chips jiggle like Mult
-[[patches]]
-[patches.pattern]
-target = '''=[SMODS _ "src/game_object.lua"]'''
-pattern = '''calculation_keys = {'chips', 'h_chips', 'chip_mod', 'x_chips', 'xchips', 'Xchip_mod',},'''
-position = "after"
-payload = '''juice_on_update = true,'''
 match_indent = true
 
 # Ring Bonuses display

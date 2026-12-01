@@ -1,6 +1,6 @@
 -- Rare Jokers
 	
-SMODS.Joker {
+--[[SMODS.Joker {
 	key = 'jonas',
 	loc_txt = {
 		name = 'Jonas',
@@ -48,7 +48,7 @@ SMODS.Joker {
 		text = {
             {
 			    may.hyp(1, 'mult', '^#1#').." Mult if played",
-			    "hand is {C:attention}Royal Flush{}",
+			    "hand is {C:attention}Royal Flush{},",
 			    "{C:attention}otherwise{} hand will {C:mult}not score{}",
             }, 
             {
@@ -75,10 +75,8 @@ SMODS.Joker {
 	calculate = function(self, card, context)
 		if (context.joker_main and next(context.poker_hands['may_Royal Flush'])) or context.forcetrigger then
 			return {
-				Emult_mod = card.ability.extra.Emult,
-				card = card,
-				message = '^'..card.ability.extra.Emult..' Mult',
-				colour = G.C.MULT
+				e_mult = card.ability.extra.Emult,
+				message_card = card,
 			}
 		end
 		if context.debuff_hand and context.scoring_name ~= 'may_Royal Flush' then
@@ -92,7 +90,7 @@ SMODS.Joker {
     in_pool = function(self, args)
         return G.GAME.may_endless_mode, { allow_duplicates = false }
     end
-}
+}]] 
 
 SMODS.Joker {
 	key = 'canyon',
@@ -129,7 +127,7 @@ SMODS.Joker {
 		if context.remove_playing_cards and not context.blueprint then
             local num = 0
             for k, v in pairs(context.removed) do
-                if not v:is_face() then 
+                if v:may_is_number() then 
 					num = num + 1
 				end
             end
@@ -213,7 +211,7 @@ SMODS.Joker {
 			},
 		}
 	},
-	config = { extra = { x_chips = 0.02 } },
+	config = { extra = { x_chips = 0.01 } },
 	rarity = 3,
 	atlas = 'joker2',
 	pos = { x = 2, y = 9 },
@@ -346,7 +344,7 @@ SMODS.Joker {
         name = 'Pea',
         text = {
             {
-			    "{C:attention}Held in hand{} {C:dark_edition}Steel{} cards",
+			    "{C:attention}Held in hand{} {C:dark_edition}Steel Cards{}",
 			    "give {C:attention}played{} {C:purple}Poker Hand{} {X:mult,C:white}X#1#{} Mult",
 			    "after scoring",
 				may.pager(45),
@@ -672,7 +670,7 @@ SMODS.Joker {
 		text = {
 			{
 				may.hyp(1, 'mult', '^#1#').." Mult if",
-				"{C:attention}this Joker{} has an {C:dark_edition}Edition{}",
+				"this {C:attention}Joker{} has an {C:dark_edition}Edition{}",
 			},
 			may.add_fusion_text('Diskus Kollectum', 'Diskus Dominus', may.get_condition('diskus_dominus'))
 		}
@@ -695,10 +693,8 @@ SMODS.Joker {
 	calculate = function(self, card, context)
 		if (context.joker_main and card.edition) or context.forcetrigger then
 			return {
-				message = "^"..card.ability.extra.Emult.." Mult",
-				colour = G.C.MULT,
 				Emult_mod = card.ability.extra.Emult,
-				card = card
+				message_card = card
 			}
 		end
 	end
@@ -739,16 +735,14 @@ SMODS.Joker {
 				context.other_joker:juice_up(0.5, 0.5)
 			return true end}))
 			return {
-				message = "X"..card.ability.extra.Xchips.." Chips",
-				Xchip_mod = card.ability.extra.Xchips,
-				colour = G.C.CHIPS
+				x_chips = card.ability.extra.Xchips,
+				message_card = card
 			}
 		end
 		if context.forcetrigger then
 			return {
-				message = "X"..card.ability.extra.Xchips.." Chips",
-				Xchip_mod = card.ability.extra.Xchips,
-				colour = G.C.CHIPS
+				x_chips = card.ability.extra.Xchips,
+				message_card = card
 			}
 		end
 	end
@@ -838,15 +832,6 @@ SMODS.Joker {
 		'planet'
 	}, 
 	loc_vars = function(self, info_queue, card)
-		may.fuse_tip(info_queue, 'world_destroyer', { may.ctu('Planet') })
-        local amount = 0
-        if G.consumeables then
-            for k, v in pairs(G.consumeables.cards) do 
-                if v:gc().set == 'Planet' then 
-                    amount = amount + v:getQty()
-                end
-            end
-        end
         return {vars = {card.ability.extra.Xchips, card.ability.extra.Xchips_gain, 1 + (amount * card.ability.extra.Xchips)}}
     end,
     calculate = function(self, card, context)
@@ -950,7 +935,7 @@ SMODS.Joker {
 		text = {
             "Before scoring, all {C:attention}held copies{} of", 
             "the {C:planet}Planet Card{} corresponding to {C:attention}played{} {C:purple}Poker Hand{}",
-            "level up{} {C:attention}all{} other {C:purple}Poker Hands{} by {C:attention}#1#{}", 
+            "will {C:planet}level up{} {C:attention}all{} other {C:purple}Poker Hands{} by {C:attention}#1#{}", 
             "{C:inactive,E:1,s:0.7}\"Felush Euie\"???{}"
 		}
 	},
@@ -1025,9 +1010,7 @@ SMODS.Joker {
 					if SMODS.pseudorandom_probability(card, "may_ketchup", 1, card.ability.extra.odds, "Ketchup") then
 						return {
 							e_mult = card.ability.extra.Emult,
-							card = context.other_card,
-							message = '^'..card.ability.extra.Emult..' Mult',
-							colour = G.C.RED
+							message_card = card
 						}
 					end
 				end
@@ -1035,10 +1018,8 @@ SMODS.Joker {
 		end
 		if context.forcetrigger then
 			return {
-				Emult_mod = card.ability.extra.Emult,
-				card = context.other_card,
-				message = '^'..card.ability.extra.Emult..' Mult',
-				colour = G.C.RED
+				e_mult = card.ability.extra.Emult,
+				message_card = card
 			}
 		end
 	end, 
@@ -1055,7 +1036,7 @@ SMODS.Joker {
 			{
 				"If {C:attention}Joker Slots{} are {C:attention}fully occupied{},",
 				"played {C:diamonds}Diamonds{} have a {C:green}#1# in #2#{} chance",
-				"to give {C:money}+#3#{} Interest Cap before scoring",
+				"to give {C:money}+#3#{} Interest Cap after scoring",
 			},
 			{
 				"{C:inactive,E:1}Art & original idea by _TeKKen_{}"
@@ -1181,7 +1162,7 @@ SMODS.Joker {
 			{
 				"Played {C:clubs}Clubs{} have a {C:green}#1# in #2#{} chance",
 				"to give {C:purple}+#3#{} Card Selection Limit when scored",
-				"if {C:attention}Hand Size{} is {C:attention}bigger{} than {X:attention,C:white}X#4#{} {C:attention}Card Selection Limit{}",
+				"if {C:attention}Hand Size{} is {C:attention}bigger{} than {X:attention,C:white}X#4#{} {C:purple}Card Selection Limit{}",
 			},
 			{
 				"{C:inactive,E:1}Art & original idea by _TeKKen_{}"
@@ -1449,21 +1430,14 @@ SMODS.Joker {
 			{
 				"{C:attention}Retrigger{} all",
 				"played {C:attention}Aces #1#{} times",
+				may.pager(50),
+				"{C:inactive,E:1,s:0.7}The 4th retrigger is a mere illusion. Big Nacho is watching.{}"
 			},
 			may.add_fusion_text('Omniversal Catalyst', 'Acum', may.get_condition('acum'))
 		}
 	},
 	config = { extra = { repetitions = 3 } },
 	loc_vars = function(self, info_queue, card)
-		if G.GAME and G.GAME.blind then
-			local count = 0
-			for k, v in pairs(G.playing_cards) do
-				if v:get_id() == 14 then
-					count = count + 1
-				end
-			end
-			may.fuse_tip(info_queue, 'acum', { count })
-		end
 		return { vars = { card.ability.extra.repetitions } }
 	end,
 	rarity = 3,

@@ -670,12 +670,12 @@ end
 -- Description buttons
 G.FUNCS.may_open_repo = function(e)
 	play_sound('cardFan2', 1, 0.75)
-	love.system.openURL("https://codeberg.org/balatromayhem/mayhem")
+	love.system.openURL("https://codeberg.org/balatromayhem/mayhemlegacy")
 end
 
 G.FUNCS.may_open_latest_version = function(e)
 	play_sound('cardFan2', 1, 0.75)
-	love.system.openURL("https://codeberg.org/balatromayhem/mayhem/releases/latest")
+	love.system.openURL("https://codeberg.org/balatromayhem/mayhemlegacy/releases/latest")
 end
 
 G.FUNCS.may_open_wiki = function(e)
@@ -685,11 +685,15 @@ end
 
 G.FUNCS.may_open_discord = function(e)
 	play_sound('cardFan2', 1, 0.75)
-	love.system.openURL("https://discord.gg/esrGbYWHEQ")
+	love.system.openURL("https://discord.gg/ZSN4m8KX6N")
 end
 
 -- Adds a tutorial tooltip to info_queue
 function may.tut_tip(queue, key, extras)
+	if key == 'instability' then
+		may.tut_tip(queue, 'global_op')
+		extras = extras or {'{G}', (G.GAME.may_instability_operand or 0.05), 'Run Info'}
+	end 
 	queue[#queue + 1] = { key = "may_"..key.."_tutorial", set = "Other", vars = extras }
 end
 

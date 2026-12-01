@@ -19,10 +19,6 @@ may.misc_badges = {
 		text = {'Immutable'},
 		col = G.C.BLUE,
 	},]] 
-	WIP = {
-		text = {'WIP'}, 
-		col = SMODS.Gradients.may_col_wip_badge,
-	},
 	no_tree = {
 		text = {'Unfinished Fusion Chain'}, 
 		col = G.C.RED
@@ -30,10 +26,6 @@ may.misc_badges = {
 	default = {
 		text = {'Default'},
 		col = G.C.FILTER
-	}, 
-	endless = {
-		text = {'Endless'}, 
-		col = G.C.PURPLE,
 	}, 
 	reserve = {
 		text = {'Reservable'}, 
@@ -43,10 +35,21 @@ may.misc_badges = {
 		text = {'Indestructible', '(Fusing excluded)'}, 
 		col = G.C.BLACK
 	}, 
+	
+	tainted = {
+		text = {'Tainted'}, 
+		col = SMODS.Gradients.may_col_e_otherworldly,
+	}, 
+	
+	endless = {
+		text = {'Endless'}, 
+		col = G.C.PURPLE,
+	},  
 	post_transcendent = {
 		text = {'Post-Transcendent'}, 
 		col = SMODS.Gradients.may_col_instability
 	}, 
+	
 	mayday_2026 = {
 		text = {'Seasonal', 'MayDay 2026'}, 
 		col = may.C.score, 
@@ -67,7 +70,7 @@ may.misc_badges = {
 		should_apply = function()
 			return may.conf.cosmetic_badges
 		end
-	} 
+	}, 
 }
 
 local smcmb = SMODS.create_mod_badges

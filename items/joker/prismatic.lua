@@ -12,7 +12,7 @@ SMODS.Joker {
                 "held {C:planet}Planet Cards{} and gains "..may.hyp(3, 'chips', '+^^^#2#').." Chips", 
                 "per {C:mult}destroyed{} {C:planet}Planet Card{}", 
 				may.pager(),
-				"{C:inactive}Currently ^^^#3# Chips, will gain +^^^#4#{}"
+				"{C:inactive}Currently "..may.hyp(3, 'chips', '^^^#3#').." {C:inactive}Chips, will gain "..may.hyp(3, 'chips', '+^^^#4#')
             }, 
             may.add_fusion_text('Zodiac', 'Astral Expunger', may.get_condition('astral_expunger'))
 		}
@@ -36,7 +36,6 @@ SMODS.Joker {
 		'scaling'
 	}, 
     loc_vars = function(self, info_queue, card)
-		may.fuse_tip(info_queue, 'astral_expunger', { may.ctu('Tarot') })
         local amount = 0
         if G.consumeables then
             for k, v in pairs(G.consumeables.cards) do 
@@ -94,15 +93,15 @@ SMODS.Joker {
 		text = {
 			{
 				"{C:attention}+#5#{} {C:dark_edition}Score Operator{} level when obtained",
-				"if {C:dark_edition}Score Operator{} is {C:attention}less than 1{}",
+				"if {C:dark_edition}Score Operator{} is less than {C:attention}2{}",
 				may.pager(),
 				"Before scoring, {C:green}#1# in #2#{}",
 				"chance to {C:attention}increase{} {C:dark_edition}Score Operator{} level",
 				"by {C:attention}#3#{}",
 				may.pager(),
-				"{C:mult}Only works once{}", 
+				"Only works {C:mult}once{}", 
 				may.pager(),
-				"{X:attention,C:white}^^#4#{} Blind Size",
+				"{X:may_ee_chips,C:white}^^#4#{} Blind Size",
 			},
 			may.add_fusion_text('Wizard University', 'Planet Ibiza', may.get_condition('planet_ibiza')),
 			{
@@ -124,29 +123,14 @@ SMODS.Joker {
 		'eeblindsize'
 	}, 
 	loc_vars = function(self, info_queue, card)
-		local count = 0
-		for k, v in pairs(G.playing_cards or {}) do
-			if not SMODS.has_enhancement(v, 'c_base') then
-				count = count + 1
-			end
-		end
-		may.fuse_tip(info_queue, 'wizard_university', { count })
 		local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Aurora Rave")
 		return { vars = { normal, odds, card.ability.extra.mod, card.ability.extra.blindmult, card.ability.extra.obtained } }
 	end,
 	add_to_deck = function(self, card, from_debuff)
 		if not from_debuff then
-			may.change_blind_size(2, card.ability.extra.blindmult)
-			card:juice_up(0.3, 0.5)
-			if SMODS.Scoring_Calculations[G.GAME.current_scoring_calculation_key or "multiply"].order and SMODS.Scoring_Calculations[G.GAME.current_scoring_calculation_key or "multiply"].order < 1 then 
+			if SMODS.Scoring_Calculations[G.GAME.current_scoring_calculation_key or "multiply"].order and SMODS.Scoring_Calculations[G.GAME.current_scoring_calculation_key or "multiply"].order < 2 then 
 				change_operator(card.ability.extra.obtained)
 			end
-		end
-	end,
-	remove_from_deck = function(self, card, from_debuff)
-		if not from_debuff then
-			may.change_blind_size(2, -card.ability.extra.blindmult)
-			card:juice_up(0.3, 0.5)
 		end
 	end,
 	calculate = function(self, card, context)
@@ -186,7 +170,7 @@ SMODS.Joker {
 				"{C:attention}After hand{} is played, create a {C:dark_edition}Negative{}",
 				"copy of {C:spectral}Grim{}",
 				may.pager(),
-				"Played {C:attention}Aces{} are retriggered {C:attention}#1# times{}",
+				"Played {C:attention}Aces{} are retriggered {C:attention}#1#{} times",
 				"and give "..may.hyp(3, 'mult', '^^^#2#').." Mult",
 			},
 			may.add_fusion_text('Omniversal Catalyst', 'Acum Multiplexum', may.get_condition('acum_multiplexum')),
@@ -208,15 +192,6 @@ SMODS.Joker {
 		'retrigger'
 	}, 
 	loc_vars = function(self, info_queue, card)
-		if G.GAME and G.GAME.blind then
-			local count = 0
-			for k, v in pairs(G.playing_cards) do
-				if v:get_id() == 14 then
-					count = count + 1
-				end
-			end
-			may.fuse_tip(info_queue, 'acum', { count })
-		end
 		info_queue[#info_queue + 1] = G.P_CENTERS.c_grim
 		info_queue[#info_queue + 1] = { key = "e_negative_consumable", set = "Edition", config = { extra = 1 } }
 		return { vars = { card.ability.extra.repetitions, card.ability.extra.eee_mult } }
@@ -265,7 +240,7 @@ SMODS.Joker {
 		name = {'Kepler', "{C:inactive,s:0.5}Cosmos + Omniversal Catalyst{}"},
 		text = {
 			{
-				"{C:attention}Gives{} the {C:planet}level{} of played Poker Hand",
+				"{C:attention}Gives{} the {C:planet}level{} of played {C:purple}Poker Hand{}",
 				"as "..may.hyp(3, 'mult', '^^^Mult'),
 				"{C:inactive}Max of ^^1e300{}",
 			},
@@ -285,13 +260,6 @@ SMODS.Joker {
 	attributes = {
 		'eeemult'
 	}, 
-    loc_vars = function(self, info_queue, card)
-		local count = 1
-		for k, v in pairs(G.GAME.hands) do 
-			count = math.max(count, v.level)
-		end
-		may.fuse_tip(info_queue, 'kepler', { count })
-    end,
     calculate = function(self, card, context)
 		if context.joker_main then
 			return {
@@ -314,16 +282,16 @@ SMODS.Joker {
 		name = {'Diskus Dominus', "{C:inactive,s:0.5}Diskus Kollectum + Collector's Edition{}"},
 		text = {
 			{
-				"When {C:attention}Blind{} is {C:attention}selected{},",
+				"When {C:attention}Blind{} is selected,",
 				"create {C:attention}#1#{} {C:dark_edition}Negative{} copies of {C:purple}The Wheel of Fortune{}",
 				"with {C:mult}0{} {C:money}sell value{}", 
 				may.pager(65),
-				"{C:attention}Increases{} by {C:attention}#2#{} per {C:attention}card{} in {C:attention}played hand{}",
+				"{C:attention}Increases{} by {C:attention}#2#{} per {C:attention}card{} in played {C:attention}hand{}",
 				may.pager(65),
 				may.hyp(3, 'mult', '+^^^#3#').." Mult per {C:attention}Joker{} with an {C:dark_edition}Edition{}",
-				may.hyp(3, 'mult', '+^^^#4#').." Mult instead if {C:attention}this Joker{} has an {C:dark_edition}Edition{}",
+				may.hyp(3, 'mult', '+^^^#4#').." Mult instead if this {C:attention}Joker{} has an {C:dark_edition}Edition{}",
 				may.pager(65), 
-				"{C:inactive}Currently ^^^#5# Mult{}"
+				"{C:inactive}Currently "..may.hyp(3, 'mult', '^^^#5#').." {C:inactive}Mult{}"
 			},
 			may.add_fusion_text('Omniversal Catalyst', 'Diskus Distruktum', may.get_condition('diskus_distruktum')),
 		}
@@ -440,7 +408,6 @@ SMODS.Joker {
 	soul_pos = { x = 4, y = 8 },
 	config = { extra = { EEEchip = 1, EEEchip_gain = 0.5, EEEchip_gain2 = 0.1, } },
 	loc_vars = function(self, info_queue, card)
-		may.fuse_tip(info_queue, 'stones', { (G.GAME.may_stones_destroyed or 0) })
         info_queue[#info_queue + 1] = { key = "e_negative_consumable", set = "Edition", config = { extra = 1 } }
 		info_queue[#info_queue + 1] = G.P_CENTERS.c_may_medusa
 		info_queue[#info_queue + 1] = G.P_CENTERS.c_may_hiiaka
@@ -498,7 +465,7 @@ SMODS.Joker {
                 end 
             end
 		end
-        if (context.joker_main or context.forcetrigger) and card.ability.extra.EEchip > 1 then
+        if (context.joker_main or context.forcetrigger) and card.ability.extra.EEEchip > 1 then
             return {
                 eee_chips = card.ability.extra.EEEchip, 
                 card = card, 

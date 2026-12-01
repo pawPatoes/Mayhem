@@ -129,15 +129,16 @@ SMODS.Joker {
 		name = 'Daredevil',
 		text = {
 			{
-				"If Blind was {C:attention}beaten{} on your {C:attention}last{} hand,",
-				"{C:green}#1# in #2#{} chance to increase {C:dark_edition}Score Operator{}",
-				"level by {C:attention}#3#{} for the {C:attention}next{} round",
-				"{X:attention,C:white}X#4#{} Blind Size",
+				"When {C:attention}Blind{} is selected, set",
+				"{C:dark_edition}Score Operator{} to {C:may_prismatic}G{}", 
+				"{X:may_col_huge_operator_alt,C:white}#1#{} Blind Size", 
+				may.pager(),
+				"{C:inactive}G = #2#, currently #3# Blind Size{}"
 			},
 			may.add_fusion_text('Omniversal Catalyst', 'Party Time', may.get_condition('party_time'))
 		}
 	},
-	config = { extra = { odds = 10, mod = 1, blindmult = 10, active = false } },
+	config = { extra = { blindmult = 5 } },
 	pos = { x = 1, y = 7 },
 	cost = 14,
 	rarity = may.epic_key,
@@ -153,29 +154,14 @@ SMODS.Joker {
 		'xblindsize'
 	}, 
 	loc_vars = function(self, info_queue, card)
-        return {vars = { (G.GAME.probabilities.normal or 1), card.ability.extra.odds, card.ability.extra.mod, card.ability.extra.blindmult }}
+		may.tut_tip(info_queue, 'global_op')
+        return { vars = { '{G}(10 ^ ((G + 1) X 15))', may.global_op(), '{'..may.global_op()..'}'..(10 ^ ((may.global_op() + 1) * 15)) } }
     end,
-	add_to_deck = function(self, card, from_debuff)
-		if not from_debuff then
-			may.change_blind_size(0, card.ability.extra.blindmult)
-			card:juice_up(0.3, 0.5)
-		end
-	end,
-	remove_from_deck = function(self, card, from_debuff)
-		if not from_debuff then
-			may.change_blind_size(-3, card.ability.extra.blindmult)
-			card:juice_up(0.3, 0.5)
-		end
-	end,
     calculate = function(self, card, context)
-		if context.end_of_round and context.cardarea == G.jokers and (G.GAME.current_round.hands_left == 0 or #SMODS.find_card('j_cry_panopticon') ~= 0) and not context.blueprint then
-			if pseudorandom('may_daredevil') < G.GAME.probabilities.normal / card.ability.extra.odds then
-				change_operator(card.ability.extra.mod)
-				G.GAME.may_daredevil_active = (G.GAME.may_daredevil_active or 0) + 1
-				return {
-					message = 'Upgraded!',
-					card = card
-				}
+		if context.setting_blind then
+			G.GAME.blind.chips = to_big(G.GAME.blind.chips):arrow(may.global_op(), 10 ^ (may.global_op() * 15))
+			if may.get_score_operator() ~= may.global_op() then
+				may.change_operator(may.global_op() - may.get_score_operator())
 			end
 		end
 	end,
@@ -194,7 +180,7 @@ SMODS.Joker {
 			"{C:inactive}Currently X#3# Mult{}"
 		}
 	},
-	config = { extra = { Xmult = 0.3, Xmult_gain = 0.1,  } },
+	config = { extra = { Xmult = 0.3, Xmult_gain = 0.1, } },
 	rarity = may.epic_key,
 	atlas = 'joker1',
 	blueprint_compat = true,
@@ -339,7 +325,8 @@ SMODS.Joker {
 	loc_txt = {
 		name = '3D Joker',
 		text = {
-			"Played {C:attention}3s{} give "..may.hyp(1, 'mult', '^#1#').." Mult",
+			"Played {C:attention}3s{} give", 
+			may.hyp(1, 'mult', '^#1#').." Mult when scored",
 		}
 	},
 	config = { extra = { Emult = 1.13 } },
@@ -362,16 +349,14 @@ SMODS.Joker {
 			if context.other_card:get_id() == 3 then
 				return {
 					e_mult = card.ability.extra.Emult,
-					colour = G.C.RED,
-					card = context.other_card,	
+					message_card = card
 				}
 			end
 		end
 		if context.forcetrigger then
 			return {
-				Emult_mod = card.ability.extra.Emult,
-				colour = G.C.RED,
-				card = context.other_card,	
+				e_mult = card.ability.extra.Emult,
+				message_card = card	
 			}
 		end
 	end
@@ -443,7 +428,7 @@ SMODS.Joker {
 				"when scored per {C:attention}condition{} below that is {C:green}satisfied{}:",
 				may.pager(),
 				"Card has {C:dark_edition}Lime Seal{}, {C:dark_edition}Radioactive Edition{},",
-				"{C:clubs}Clubs{} suit, {C:dark_edition}Super Mult{}/{C:dark_edition}Grid{}/{C:dark_edition}Overgrown{} Enhancement",
+				"{C:clubs}Clubs{} suit, {C:dark_edition}Super Mult{} / {C:dark_edition}Grid{} / {C:dark_edition}Overgrown{} Enhancement",
 				may.pager(),
 				"{C:inactive}Base of X1{}",
 				may.pager(),

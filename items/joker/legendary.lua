@@ -21,7 +21,7 @@ SMODS.Joker {
 		text = {
 			{
 				"This Joker {C:attention}gains{} "..may.hyp(1, 'mult', '+^#1#').." Mult", 
-				"if hand is played while {C:attention}Joker Slots{}",
+				"before scoring if {C:attention}Joker Slots{}",
 				"are {C:mult}not{} {C:attention}fully occupied{}",
 				may.pager(40),
 				"{C:inactive}Currently ^#2# Mult{}",
@@ -70,10 +70,9 @@ SMODS.Joker {
 		end
 		if context.joker_main and card.ability.extra.Emult > 1 then
 			return {
-				Emult_mod = card.ability.extra.Emult,
+				e_mult = card.ability.extra.Emult,
 				message = "What's with these homies dissing my ^"..card.ability.extra.Emult.." Mult?",
 				card = card,
-				colour = G.C.RED,	
 			}
 		end
 		if context.forcetrigger then
@@ -99,9 +98,8 @@ SMODS.Joker {
 				"{X:money,C:white}+X#1#${} per owned {C:attention}Food Joker{}",
 				"{C:inactive}Excludes self, currently X#2#${}", 
 				may.pager(45), 
-				"{C:inactive,s:0.7,E:1}He is actually an omnipotent hypergod.{}", 
-				"{C:inactive,s:0.7,E:1}This is just his more passive form.{}", 
-				"{C:inactive,s:0.5,E:1}Maybe you can be the one to unleash his full power...{}"
+				"{C:inactive,s:0.7,E:1}His power knows no limits.{}", 
+				"{C:inactive,s:0.7,E:1}He also tastes like processed cheese.{}", 
 			}, 
 			{
 				"{C:inactive,E:1}Art by HuyCorn{}"
@@ -158,14 +156,13 @@ SMODS.Joker {
 			{
 				"When a {C:attention}Queen{} of {C:hearts}Hearts{} is {C:attention}discarded{},",
 				"create a {C:dark_edition}Negative{} copy of",
-				"the {C:attention}last consumable{} used this run",
+				"the {C:attention}last Consumable{} used this run",
 				"{C:inactive}Hidden Consumables excluded{}", 
 				may.pager(), 
                 "{C:inactive,E:1,s:0.7}Woof!{}"
 			},
 			{
-				"{C:inactive,E:1}Original character art by TheUnseenExplosion{}",
-				"{C:inactive,E:1}Original idea by TheUnseenExplosion{}",
+				"{C:inactive,E:1}Original art & idea by TheUnseenExplosion{}",
 			},
 		}
 	},
@@ -464,6 +461,7 @@ SMODS.Joker {
 			{
 				"If played hand contains {C:mult}only{} {C:spades}Spades{},",
 				"{C:attention}retrigger{} all scoring {C:attention}cards{}",
+				"{C:attention}#1#{} times", 
 				may.pager(45),
 				"{C:inactive,E:1,s:0.7}Meow!{}"
 			},
@@ -476,6 +474,7 @@ SMODS.Joker {
 	atlas = 'joker2',
 	blueprint_compat = true,
 	demicoloncompat = true,
+	config = { extra = { repetitions = 3 } }, 
 	pos = { x = 1, y = 0 },
 	soul_pos = { x = 2, y = 0 },
 	cost = 20,
@@ -483,18 +482,21 @@ SMODS.Joker {
 		'spades', 
 		'retrigger', 
 	}, 
+	loc_vars = function(self, info_queue, card)
+		return { vars = { card.ability.extra.repetitions } }
+	end,
 	calculate = function(self, card, context)
 		if context.cardarea == G.play and context.repetition and not context.repetition_only then
 			local can_retrigger = true
 			for k, v in pairs(G.play.cards) do
 				if not v:is_suit('Spades') then
-					can_upgrade = false
+					can_retrigger = false
 					break
 				end
 			end
 			if can_retrigger then
 				return {
-					repetitions = 1, 
+					repetitions = card.ability.extra.repetitions, 
 					card = card
 				}
 			end

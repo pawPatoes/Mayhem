@@ -6,7 +6,7 @@ SMODS.Seal {
 		name = 'Copper Seal',
 		label = 'Copper Seal',
 		text = {
-			"{C:mult}Destroy{} {C:attention}this card{}",
+			"{C:mult}Destroy{} this {C:attention}card{}",
 			"to create {C:attention}4{} random {C:attention}Consumables{}", 
 			"{C:inactive}Does not require room{}"
 		}
@@ -78,8 +78,8 @@ SMODS.Seal {
 		label = 'Inverted Seal',
 		text = {
 			"{C:green}#1# in 3{} chance to",
-			"apply {C:dark_edition}Negative{} to a {C:attention}random{}",
-			"held {C:attention}consumable{} at the {C:attention}end of round{}",
+			"apply {C:dark_edition}Negative{} to a random",
+			"held {C:attention}Consumable{} at the {C:attention}end of round{}",
 			"if this card is {C:attention}held in hand{}"
 		}
 	},
@@ -200,8 +200,8 @@ SMODS.Seal {
 		name = 'Silver Seal',
 		label = 'Silver Seal',
 		text = {
-			"{X:mult,C:white}X1.2{} Mult if {C:attention}held in hand{}",
-			"Additional {X:mult,C:white}+X0.3{} Mult for every card",
+			"{X:mult,C:white}X1.1{} Mult if {C:attention}held in hand{}",
+			"Additional {X:mult,C:white}+X0.1{} Mult for every card",
 			"with {C:attention}Silver Seal{} held in hand"
 		}
 	},
@@ -218,7 +218,7 @@ SMODS.Seal {
 				end
 			end
 			 return {
-				x_mult = 1.2 + (bonus * 0.3),
+				x_mult = 1.1 + (bonus * 0.1),
 				card = card
 			}
 		end
@@ -264,9 +264,9 @@ SMODS.Seal {
 		label = 'Yellow Seal',
 		text = {
 			"{C:green}#1# in 3{} chance to create a",
-			"{C:attention}random{} {C:spectral}Spectral{} card when",
+			"{C:attention}random{} {C:spectral}Spectral Card{} when",
 			"this card is {C:attention}retriggered{}",
-			"{C:inactive}(requires room){}"
+			"{C:inactive}Requires room{}"
 		}
 	},
 	atlas = 'seal',

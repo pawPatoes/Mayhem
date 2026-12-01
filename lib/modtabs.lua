@@ -62,13 +62,12 @@ may.setting_tips = {
 		"have {C:dark_edition}cosmetic badges{} that do {C:mult}not{}", 
 		"have any {C:chips}gameplay{} meaning {C:inactive}(e.g. Seasonal){}"
 	}, 
-	seasonal = {
+	season = {
 		"{C:attention,E:1}REQUIRES RESTART{}", 
 		" ",
-		"Toggles {C:tarot}cosmetic changes{} for certain", 
-		"ongoing {C:green}real life{} events", 
-		"{C:inactive}(e.g. Christmas, MayDay){}"
-	}, 
+		"Switches between {C:chips,E:1}seasons{},", 
+		"toggling {C:dark_edition}unique{} {C:green}visual changes{}"
+	},
 	debug = {
 		"{C:attention,E:1}REQUIRES RESTART{}", 
 		" ",
@@ -323,14 +322,17 @@ SMODS.current_mod.extra_tabs = function()
 									create_toggle{ col = true, label = "", scale = 0.85, w = 0, shadow = true, ref_table = may.conf, ref_value = "cosmetic_badges" },
 								}},
 							}},
-							(may.season ~= 'none' and {n = G.UIT.R, config = { align = "cm", padding = 0 }, nodes = {
-								{n = G.UIT.C, config = { align = "c", padding = 0 }, nodes = {
-									{ n = G.UIT.T, config = { text = 'Seasonal changes', scale = 0.35, colour = G.C.UI.TEXT_LIGHT, on_demand_tooltip = { text = may.setting_tips.seasonal } }},
-								}},
-								{n = G.UIT.C, config = { align = "cm", padding = 0.05 }, nodes = {
-									create_toggle{ col = true, label = "", scale = 0.85, w = 0, shadow = true, ref_table = may.conf, ref_value = "seasonal7" },
-								}},
-							}} or nil), 
+							{n = G.UIT.R, config = { align = "cm", padding = 0 }, nodes = {
+								create_option_cycle({
+									label = "Season Switcher",
+									scale = 0.7,
+									w = 6,
+									options = {"None", "MayDay", "Christmas"},
+									opt_callback = 'may_upd_season',
+									current_option = may.conf.season,
+									on_demand_tooltip = { text = may.setting_tips.season }
+								})
+							}},
 							{n = G.UIT.R, config = { align = "cm", padding = 0.1 }, nodes = {
 								{n = G.UIT.C, config = { align = "c", padding = 0 }, nodes = {
 									{ n = G.UIT.T, config = { text = 'Debug', scale = 0.35, colour = G.C.UI.TEXT_LIGHT, on_demand_tooltip = { text = may.setting_tips.debug } }},
@@ -765,6 +767,10 @@ end
 
 G.FUNCS.may_upd_hand_speed = function(e)
 	may.conf.hand_speed = e.to_key
+end
+
+G.FUNCS.may_upd_season = function(e)
+	may.conf.season = e.to_key
 end
 
 -- Deprecated
