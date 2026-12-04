@@ -494,7 +494,7 @@ function may.hand_mod_dollars_all(card, silent, arrow, mod)
 	end
 	if not silent then
 		G.GAME.may_override_monitor_colors = true
-		may.cosmetic_score_operator('', {0, 0, 0, 0})
+		may.cosmetic_score_operator('&', G.C.GREY)
 		G.E_MANAGER:add_event(Event({delay = 0.2, func = function()
 			ease_colour(G.C.UI_CHIPS, copy_table(G.C.GOLD), 0.1)
 		return true end}))
@@ -542,7 +542,7 @@ function may.hand_mod_score(card, hand, silent, arrow, mod)
 	end
 	if not silent then
 		G.GAME.may_override_monitor_colors = true
-		may.cosmetic_score_operator('', {0, 0, 0, 0})
+		may.cosmetic_score_operator('&', G.C.GREY)
 		G.E_MANAGER:add_event(Event({delay = 0.2, func = function()
 			ease_colour(G.C.UI_MULT, copy_table(may.C.score), 0.1)
 		return true end}))
@@ -588,7 +588,7 @@ function may.hand_mod_score_dollars_composite(card, hand, silent, score, dollars
 	end
 	if not silent then
 		G.GAME.may_override_monitor_colors = true
-		may.cosmetic_score_operator('', {0, 0, 0, 0})
+		may.cosmetic_score_operator('&', G.C.GREY)
 		G.E_MANAGER:add_event(Event({delay = 0.2, func = function()
 			if score then
 				ease_colour(G.C.UI_MULT, copy_table(may.C.score), 0.1)

@@ -129,15 +129,16 @@ SMODS.Joker {
 		name = 'Daredevil',
 		text = {
 			{
-				"If Blind was {C:attention}beaten{} on your {C:attention}last{} hand,",
-				"{C:green}#1# in #2#{} chance to increase {C:dark_edition}Score Operator{}",
-				"level by {C:attention}#3#{} for the {C:attention}next{} round",
-				"{X:attention,C:white}X#4#{} Blind Size",
+				"When {C:attention}Blind{} is selected, set",
+				"{C:dark_edition}Score Operator{} to {C:may_prismatic}G{}", 
+				"{X:may_col_huge_operator_alt,C:white}#1#{} Blind Size", 
+				may.pager(),
+				"{C:inactive}G = #2#, currently #3# Blind Size{}"
 			},
 			may.add_fusion_text('Omniversal Catalyst', 'Party Time', may.get_condition('party_time'))
 		}
 	},
-	config = { extra = { odds = 10, mod = 1, blindmult = 10, active = false } },
+	config = { extra = { blindmult = 5 } },
 	pos = { x = 1, y = 7 },
 	cost = 14,
 	rarity = may.epic_key,
@@ -153,29 +154,14 @@ SMODS.Joker {
 		'xblindsize'
 	}, 
 	loc_vars = function(self, info_queue, card)
-        return {vars = { (G.GAME.probabilities.normal or 1), card.ability.extra.odds, card.ability.extra.mod, card.ability.extra.blindmult }}
+		may.tut_tip(info_queue, 'global_op')
+        return { vars = { '{G}(10 ^ ((G + 1) X 15))', may.global_op(), '{'..may.global_op()..'}'..(10 ^ ((may.global_op() + 1) * 15)) } }
     end,
-	add_to_deck = function(self, card, from_debuff)
-		if not from_debuff then
-			may.change_blind_size(0, card.ability.extra.blindmult)
-			card:juice_up(0.3, 0.5)
-		end
-	end,
-	remove_from_deck = function(self, card, from_debuff)
-		if not from_debuff then
-			may.change_blind_size(-3, card.ability.extra.blindmult)
-			card:juice_up(0.3, 0.5)
-		end
-	end,
     calculate = function(self, card, context)
-		if context.end_of_round and context.cardarea == G.jokers and (G.GAME.current_round.hands_left == 0 or #SMODS.find_card('j_cry_panopticon') ~= 0) and not context.blueprint then
-			if pseudorandom('may_daredevil') < G.GAME.probabilities.normal / card.ability.extra.odds then
-				change_operator(card.ability.extra.mod)
-				G.GAME.may_daredevil_active = (G.GAME.may_daredevil_active or 0) + 1
-				return {
-					message = 'Upgraded!',
-					card = card
-				}
+		if context.setting_blind then
+			G.GAME.blind.chips = to_big(G.GAME.blind.chips):arrow(may.global_op(), 10 ^ (may.global_op() * 15))
+			if may.get_score_operator() ~= may.global_op() then
+				may.change_operator(may.global_op() - may.get_score_operator())
 			end
 		end
 	end,
@@ -194,7 +180,7 @@ SMODS.Joker {
 			"{C:inactive}Currently X#3# Mult{}"
 		}
 	},
-	config = { extra = { Xmult = 0.3, Xmult_gain = 0.1,  } },
+	config = { extra = { Xmult = 0.3, Xmult_gain = 0.1, } },
 	rarity = may.epic_key,
 	atlas = 'joker1',
 	blueprint_compat = true,
@@ -339,7 +325,8 @@ SMODS.Joker {
 	loc_txt = {
 		name = '3D Joker',
 		text = {
-			"Played {C:attention}3s{} give "..may.hyp(1, 'mult', '^#1#').." Mult",
+			"Played {C:attention}3s{} give", 
+			may.hyp(1, 'mult', '^#1#').." Mult when scored",
 		}
 	},
 	config = { extra = { Emult = 1.13 } },
@@ -362,16 +349,14 @@ SMODS.Joker {
 			if context.other_card:get_id() == 3 then
 				return {
 					e_mult = card.ability.extra.Emult,
-					colour = G.C.RED,
-					card = context.other_card,	
+					message_card = card
 				}
 			end
 		end
 		if context.forcetrigger then
 			return {
-				Emult_mod = card.ability.extra.Emult,
-				colour = G.C.RED,
-				card = context.other_card,	
+				e_mult = card.ability.extra.Emult,
+				message_card = card	
 			}
 		end
 	end
@@ -443,7 +428,7 @@ SMODS.Joker {
 				"when scored per {C:attention}condition{} below that is {C:green}satisfied{}:",
 				may.pager(),
 				"Card has {C:dark_edition}Lime Seal{}, {C:dark_edition}Radioactive Edition{},",
-				"{C:clubs}Clubs{} suit, {C:dark_edition}Super Mult{}/{C:dark_edition}Grid{}/{C:dark_edition}Overgrown{} Enhancement",
+				"{C:clubs}Clubs{} suit, {C:dark_edition}Super Mult{} / {C:dark_edition}Grid{} / {C:dark_edition}Overgrown{} Enhancement",
 				may.pager(),
 				"{C:inactive}Base of X1{}",
 				may.pager(),
@@ -542,4 +527,79 @@ SMODS.Joker {
 	remove_from_deck = function(self, card, from_debuff)
 		SMODS.change_voucher_limit(-card.ability.extra.slots)
 	end,
+}
+
+SMODS.Joker {
+	key = 'jerrys_bait_shop',
+	loc_txt = {
+		name = 'Jerry\'s Bait Shop',
+		text = {
+            {
+			    "{X:chips,C:white}X#1#{} Chips", 
+				may.pager(),
+				"Earn {C:money}$#2#{} when {C:attention}skipping{} a {C:attention}Booster Pack{},", 
+				"then {C:green}increase{} the amount by {C:money}+$#3#{} {C:inactive}(max $#4#){}", 
+				may.pager(),
+				"If {C:money}money{} gain is equal to {C:money}$#4#{},", 
+				"increase {X:chips,C:white}XChips{} by {X:chips,C:white}+X#5#{}", 
+				"when {C:attention}opening{} a {C:attention}Booster Pack{}",
+            }, 
+            {
+			    "{C:inactive,E:1}Art & idea by _TeKKen_{}"
+            },
+		}
+	},
+	config = { extra = { x_chips = 1.25, p_dollars = 0.25, p_dollars_gain = 0.25, max_p_dollars = 15, x_chips_gain = 0.05 } },
+	rarity = may.epic_key,
+	atlas = 'joker1',
+	pos = { x = 0, y = 10 },
+	blueprint_compat = true,
+	demicoloncompat = true,
+	cost = 12,
+	mayday_2026 = true,
+	attributes = {
+		'xchips',
+		'economy', 
+		'scaling'
+	}, 
+	loc_vars = function(self, info_queue, card)
+		return { vars = { card.ability.extra.x_chips, card.ability.extra.p_dollars, card.ability.extra.p_dollars_gain, card.ability.extra.max_p_dollars, card.ability.extra.x_chips_gain } }
+	end,
+	calculate = function(self, card, context)
+		if context.skipping_booster and context.cardarea == G.jokers then
+			local gain = card.ability.extra.p_dollars
+			if card.ability.extra.p_dollars < card.ability.extra.max_p_dollars then 
+				SMODS.scale_card(card, {
+					ref_table = card.ability.extra,
+                	ref_value = "p_dollars",
+                	scalar_value = "p_dollars_gain",
+					scaling_message = {
+                    	colour = G.C.MONEY, 
+						message = localize('k_upgrade_ex')
+					}
+            	})
+			end
+			return {
+				p_dollars = gain, 
+				card = card
+			}
+		end
+		if context.joker_main then 
+			return {
+				x_chips = card.ability.extra.x_chips, 
+				card = card
+			}
+		end 
+		if context.open_booster and card.ability.extra.p_dollars >= card.ability.extra.max_p_dollars then
+			SMODS.scale_card(card, {
+				ref_table = card.ability.extra,
+            	ref_value = "x_chips",
+                scalar_value = "x_chips_gain",
+				scaling_message = {
+                	colour = G.C.CHIPS, 
+					message = localize('k_upgrade_ex')
+				}
+        	})
+		end 
+	end 
 }

@@ -73,7 +73,7 @@ SMODS.Consumable {
 		text = {
 			"Create {C:attention}#1#{} random", 
 			"{C:planet}Planet Cards{}", 
-			"{C:inactive}(Requires room){}"
+			"{C:inactive}Requires room{}"
 		}
 	},
 	set_card_type_badge = function(self, card, badges)
@@ -138,7 +138,7 @@ SMODS.Consumable {
 			"Create #1# {C:attention}copy{} of", 
 			"the {C:attention}last{} {C:planet}Planet Card{}", 
 			"{C:attention}used{} this run", 
-			"{C:inactive}(Dysnomia excluded, requires room){}"
+			"{C:inactive}Dysnomia excluded, requires room{}"
 		}
 	}, 
 	loc_vars = function(self, info_queue, card)
@@ -280,6 +280,7 @@ SMODS.Consumable {
 	key = 'charon',
 	pos = { x = 1, y = 2 },
 	atlas = 'planet',
+	config = { extra = { level = 0.2 } }, 
 	set_card_type_badge = function(self, card, badges)
 		badges[1] = create_badge('Plutonian Moon', get_type_colour(self or card.config, card), nil, 1.2)
 	end,
@@ -288,64 +289,46 @@ SMODS.Consumable {
 	loc_txt = {
 		name = 'Charon',
 		text = {
-			"Add the {C:attention}Nominal Chips{} of all {C:attention}cards{}",
-			"{C:attention}held in hand{} to the {C:chips}Chips{} of",
-			"all {C:purple}Poker Hands{}",
-			"{C:inactive}Currently #1# Chips{}"
+			"{C:planet}Level up{} a random {C:purple}Poker Hand{} by {C:planet}+#1#{}",
+			"per card {C:attention}held in hand{}", 
+			may.pager(50),
+			"{C:inactive}Currently{} {C:planet}+#2#{} {C:inactive}levels{}"
 		}
 	},
 	can_use = function(self, card)
 		return may.canuse() and #G.hand.cards ~= 0
 	end,
 	loc_vars = function(self, info_queue, card)
-		local amt = 0
-		if G.hand and G.hand.cards then 
-			for k, v in pairs(G.hand.cards) do 
-				amt = amt + v:may_get_nominal_chips()
-			end
-		end
-		return { vars = { amt } }
+		return { vars = { card.ability.extra.level, #(G.hand or {cards = {}}).cards * card.ability.extra.level } }
 	end,
 	use = function(self, card)
-		local amount = 0
-		for k, v in pairs(G.hand.cards) do
-			if v:may_get_nominal_chips() then
-				amount = amount + v:may_get_nominal_chips()
-				card_eval_status_text(card, 'extra', nil, nil, nil, { message = (v:may_get_nominal_chips() > 0 and '+' or '-')..number_format(math.abs(v:may_get_nominal_chips())), colour = G.C.CHIPS, delay = 0.1, sound = 'chips1'})
-				G.E_MANAGER:add_event(Event({func = function()
-					v:juice_up(0.3, 0.4)
-				return true end}))
-			end
-		end
-		may.a((amount > 0 and '+' or '-')..number_format(math.abs(amount)), 2, 1.5, G.C.CHIPS, 'may_positive')
-		may.hand_multchips_all(card, nil, false, {-1, amount})
-		if Engulf and card.edition then 
-			for k, v in pairs(G.GAME.hands) do
-				Engulf.EditionHand(card, k, card.edition, 1, true)
-			end
-		end
-		delay(0.2)
+		level_up_hand(card, may.rndhand(), false, #G.hand.cards * card.ability.extra.level)
 		may.ch()
 	end,
 	bulk_use = function(self, card, area, copier, number)
-		local amount = 0
-		for k, v in pairs(G.hand.cards) do
-			if v:may_get_nominal_chips() then
-				amount = amount + v:may_get_nominal_chips()
-				card_eval_status_text(card, 'extra', nil, nil, nil, { message = (v:may_get_nominal_chips() > 0 and '+' or '-')..math.abs(v:may_get_nominal_chips()), colour = G.C.CHIPS, delay = 0.1, sound = 'chips1'})
-				G.E_MANAGER:add_event(Event({func = function()
-					v:juice_up(0.3, 0.4)
-				return true end}))
-			end
-		end
-		may.a((amount > 0 and '+' or '-')..math.abs(number_format(amount)), 2, 1.5, G.C.CHIPS, 'may_positive')
-		may.hand_multchips_all(card, nil, false, {-1, amount * number})
-		if Engulf and card.edition then 
-			for k, v in pairs(G.GAME.hands) do
-				Engulf.EditionHand(card, k, card.edition, number, true)
-			end
-		end
-		delay(0.2)
+		for i = 1, math.min(number, 1000) do 
+			level_up_hand(card, may.rndhand(), true, #G.hand.cards * card.ability.extra.level)
+		end 
+		may.h('Random Hands', '...', '...', '')
+		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.2, func = function()
+			play_sound('tarot1')
+			card:juice_up(0.8, 0.5)
+			G.TAROT_INTERRUPT_PULSE = true
+		return true end}))
+		may.hm('+', true)
+		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.2, func = function()
+			play_sound('tarot1')
+			card:juice_up(0.8, 0.5)
+			G.TAROT_INTERRUPT_PULSE = true
+		return true end}))
+		may.hc('+', true)
+		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.9, func = function()
+			play_sound('tarot1')
+			card:juice_up(0.8, 0.5)
+			G.TAROT_INTERRUPT_PULSE = true
+		return true end}))
+		may.hlv('+'..(#G.hand.cards * card.ability.extra.level), true)
+		delay(1.3)
 		may.ch()
 	end
 }
@@ -367,7 +350,8 @@ SMODS.Consumable {
 			"{C:planet}Planet Card{} {C:attention}corresponding{}",
 			"to {C:attention}most played{} {C:purple}Poker Hand{} and",
 			"shuffle them into your {C:attention}deck{}",
-			"{C:inactive}#1#{}",
+			may.pager(50),
+			"{C:inactive}Most played Poker Hand: #1#{}",
 		}
 	},
 	ignore_allplanets = true,
@@ -496,7 +480,8 @@ SMODS.Consumable {
 		name = 'Xiangliu',
 		text = {
 			"{C:planet}Levels up{} the {C:green}discovered{} {C:purple}Poker Hand{}", 
-			"with the {C:mult}lowest{} level by {C:attention}#1#{}", 
+			"with the {C:mult}lowest{} level by {C:planet}#1#{}", 
+			may.pager(50),
 			"{C:inactive}Will level up #2#{}", 
 			"{C:inactive,s:0.7}Prioritizes lower scoring hands{}"
 		}
@@ -575,90 +560,59 @@ SMODS.Consumable {
 	loc_txt = {
 		name = 'Haumea',
 		text = {
-			"Gain {X:green,C:white}X#1#{} the {C:money}Dollars{} of a",
-			"random {C:purple}Poker Hand{}",
-			"as {C:money}Money"
+			"Gain the combined {C:money}Dollars{} of",
+			"all {C:purple}Poker Hands{}",
+			"as {C:money}Money{}", 
+			may.pager(50),
+			"{C:inactive}Currently{} {C:money}+$#1#{}"
 		}
 	},
 	can_use = function(self, card)
-		return may.canuse() and G.GAME.round_resets.ante ~= 0
+		for k, v in pairs(G.GAME.hands) do 
+			if (v.dollars or 0) ~= 0 then 
+				return may.canuse()
+			end
+		end
+		return false 
 	end,
 	loc_vars = function(self, info_queue, card)
 		may.tut_tip(info_queue, 'hand_dollars')
-		return { vars = { card.ability.extra.mul } }
+		local amount = 0
+		for k, v in pairs(G.GAME.hands) do 
+			amount = amount + (v.dollars or 0)
+		end
+		return { vars = { amount } }
 	end,
 	use = function(self, card)
-		local hand = may.rndhand()
-		may.th(hand)
-		if G.GAME.hands[hand].dollars then
-			ease_dollars(G.GAME.hands[hand].dollars * card.ability.extra.mul)
-			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.9, func = function()
-				play_sound('timpani')
-				card:juice_up(0.3, 0.5)
-			return true end}))
-		else
-			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.4, func = function()
-                attention_text({
-                    text = localize('k_nope_ex'),
-                    scale = 1.3,
-                    hold = 1.4,
-                    major = card,
-                    backdrop_colour = G.C.SECONDARY_SET.Planet,
-                    align = (G.STATE == G.STATES.TAROT_PACK or G.STATE == G.STATES.SPECTRAL_PACK or G.STATE == G.STATES.SMODS_BOOSTER_OPENED) and 'tm' or 'cm',
-                    offset = { x = 0, y = (G.STATE == G.STATES.TAROT_PACK or G.STATE == G.STATES.SPECTRAL_PACK or G.STATE == G.STATES.SMODS_BOOSTER_OPENED) and -0.2 or 0 },
-                    silent = true
-                })
-                G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.06 * G.SETTINGS.GAMESPEED, blockable = false, blocking = false, func = function()
-                    play_sound('tarot2', 0.76, 0.4)
-                return true end}))
-                play_sound('tarot2', 1, 0.4)
-                card:juice_up(0.3, 0.5)
-            return true end}))
+		local amount = 0
+		for k, v in pairs(G.GAME.hands) do 
+			amount = amount + (v.dollars or 0)
 		end
-		may.ch()
+		ease_dollars(amount)
+		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.9, func = function()
+			play_sound('timpani')
+			card:juice_up(0.3, 0.5)
+		return true end}))
 		if Engulf and card.edition then 
-			Engulf.EditionHand(card, hand, card.edition, 1)
-			may.ch()
+			for k, v in pairs(G.GAME.hands) do
+				Engulf.EditionHand(card, hand, card.edition, 1, true)
+			end
 		end
 	end,
 	bulk_use = function(self, card, area, copier, number)
-		for i = 1, number, 1 do
-			amount = 0
-			local hand = may.rndhand()
-			if G.GAME.hands[hand].dollars then
-				amount = amount + (G.GAME.hands[hand].dollars * card.ability.extra.mul)
-			end
-			if Engulf and card.edition then 
-				Engulf.EditionHand(card, hand, card.edition, 1)
-				may.ch()
-			end 
+		local amount = 0
+		for k, v in pairs(G.GAME.hands) do 
+			amount = amount + (v.dollars or 0)
 		end
-		if amount > 0 then
-			may.a('+'..math.abs(number_format(amount))..' Dollars', 2, 1.5, G.C.MONEY, 'may_positive')
-			ease_dollars(amount)
-			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.9, func = function()
-				play_sound('timpani')
-				card:juice_up(0.3, 0.5)
-			return true end}))
-			may.ch()
-		else
-			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.4, func = function()
-                attention_text({
-                    text = localize('k_nope_ex'),
-                    scale = 1.3,
-                    hold = 1.4,
-                    major = card,
-                    backdrop_colour = G.C.SECONDARY_SET.Planet,
-                    align = (G.STATE == G.STATES.TAROT_PACK or G.STATE == G.STATES.SPECTRAL_PACK or G.STATE == G.STATES.SMODS_BOOSTER_OPENED) and 'tm' or 'cm',
-                    offset = { x = 0, y = (G.STATE == G.STATES.TAROT_PACK or G.STATE == G.STATES.SPECTRAL_PACK or G.STATE == G.STATES.SMODS_BOOSTER_OPENED) and -0.2 or 0 },
-                    silent = true
-                })
-                G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.06 * G.SETTINGS.GAMESPEED, blockable = false, blocking = false, func = function()
-                    play_sound('tarot2', 0.76, 0.4)
-                return true end}))
-                play_sound('tarot2', 1, 0.4)
-                card:juice_up(0.3, 0.5)
-            return true end}))
+		ease_dollars(amount * number)
+		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.9, func = function()
+			play_sound('timpani')
+			card:juice_up(0.3, 0.5)
+		return true end}))
+		if Engulf and card.edition then 
+			for k, v in pairs(G.GAME.hands) do
+				Engulf.EditionHand(card, hand, card.edition, number, true)
+			end
 		end
 	end,
 }
@@ -976,15 +930,11 @@ SMODS.Consumable {
 		text = {
 			"{C:mult}Destroys{} a selected {C:dark_edition}modified{} {C:attention}playing card{}",
 			"in exchange for {C:planet}Planet Cards{}",
-			may.pager(),
-			"Base of {C:mult}0{} {C:planet}Planets{}, additional {C:planet}Planets{}",
-			"given based on the {C:attention}rarity{}",
-			"of its {C:dark_edition}Enhancement{}, {C:dark_edition}Edition{} and/or {C:dark_edition}Seal{}",
-			"Increases {C:dark_edition}exponentially{} if card is",
-			"{C:green}heavily{} {C:dark_edition}modified{}",
-			may.pager(),
+			"based on the {C:money}sell value{} of the card", 
+			may.pager(50),
 			"{C:inactive}Currently #1# Planet Cards{}",
 			"{C:inactive}Does not require room{}",
+			"{C:inactive,s:0.7}No. of Planets = floor(Sell Value){}", 
 		} 
 	},
 	immutable = true,
@@ -1001,6 +951,7 @@ SMODS.Consumable {
 		badges[1] = create_badge('Dwarf Planet', get_type_colour(self or card.config, card), nil, 1.2)
 	end,
 	loc_vars = function(self, info_queue, card)
+		may.tut_tip(info_queue, 'sell_playing')
 		if Engulf and card.edition then 
 			info_queue[#info_queue + 1] = { key = "may_enf_varda", set = "Other" } 
 		end 
@@ -1013,7 +964,7 @@ SMODS.Consumable {
 				end
 			end
 		end
-		return { vars = { (selected and #G.hand.highlighted <= (card.area == G.hand and 2 or 1)) and may.varda_amount(selected) or 'NaN' } }
+		return { vars = { (selected and #G.hand.highlighted <= (card.area == G.hand and 2 or 1)) and math.floor(selected:may_playing_sell_value()) or 0 } }
 	end,
 	use = function(self, card)
 		local selected
@@ -1023,7 +974,7 @@ SMODS.Consumable {
 				break
 			end
 		end
-		local amount = may.varda_amount(selected)
+		local amount = math.floor(selected:may_playing_sell_value())
 		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.2, func = function()
 			play_sound('card3')
 			card:juice_up(0.3, 0.5)
@@ -1111,10 +1062,13 @@ SMODS.Consumable {
 	loc_txt = {
 		name = 'Hi\'iaka',
 		text = {
-			"{C:mult}Destroy{} all {C:attention}Suitless{} or {C:attention}Rankless{} cards in {C:attention}full deck{}",
-			"{X:chips,C:white}+X#1#{} Chips {C:attention}per{} destroyed {C:attention}card{} to",
-			"all {C:purple}Poker Hands{}",
-			"{C:inactive}Currently X#2# Chips{}",
+			"{C:mult}Destroy{} all {C:attention}Suitless{} or {C:attention}Rankless{}", 
+			"cards in {C:attention}full deck{}",
+			may.pager(50),
+			"{X:chips,C:white}+X#1#{} Chips per",
+			"{C:mult}destroyed{} {C:attention}card{} to all {C:purple}Poker Hands{}",
+			may.pager(50),
+			"{C:inactive}Currently{} {X:chips,C:white}X#2#{} {C:inactive}Chips{}",
 		}
 	},
 	can_use = function(self, card)
@@ -1259,7 +1213,7 @@ SMODS.Consumable {
 		end
 		return false, {allow_duplicates = false}
 	end
-}]]
+}
 
 SMODS.Consumable {
 	set = 'Planet',
@@ -1388,7 +1342,7 @@ SMODS.Consumable {
 	end,
 }
 
---[[SMODS.Consumable {
+SMODS.Consumable {
 	set = 'Planet',
 	key = 'mangas',
 	pos = { x = 1, y = 0 },
@@ -1450,7 +1404,7 @@ SMODS.Consumable {
 	},
 	pos = { x = 0, y = 3 },
 	atlas = 'planet',
-	config = { extra = { amount = 1.1 } },
+	config = { extra = { amount = 1.05 } },
 	unlocked = true,
 	discovered = true,
 	no_ring_display = true,
@@ -1494,12 +1448,13 @@ SMODS.Consumable {
 		text = {
 			"{X:purple,C:white}X#1#{} {C:may_demiurgic}Level{} Chips & Mult", 
 			"of most played {C:purple}Poker Hand{}", 
-			"{C:inactive}#2#{}"
+			may.pager(40),
+			"{C:inactive}Most played Poker Hand: #2#{}"
 		}
 	},
 	pos = { x = 6, y = 0 },
 	atlas = 'planet',
-	config = { extra = { amount = 1.15 } },
+	config = { extra = { amount = 1.1 } },
 	unlocked = true,
 	discovered = true,
 	no_ring_display = true,
@@ -1609,10 +1564,10 @@ SMODS.Consumable {
 		name = 'QUAC-N7',
 		text = {
 			"{C:mult}Level down{} {C:attention}most played{}", 
-			"{C:purple}Poker Hand{} by {C:attention}#1#{}", 
+			"{C:purple}Poker Hand{} by {C:planet}#1#{}", 
 			may.pager(45),
 			"{C:planet}Level up{} all {C:attention}other{}", 
-			"{C:purple}Poker Hands{} by {C:attention}#2#{}", 
+			"{C:purple}Poker Hands{} by {C:planet}#2#{}", 
 			may.pager(45),
 			"{C:inactive}Will level down #3#{}"
 		}
@@ -1649,7 +1604,7 @@ SMODS.Consumable {
 		name = 'Orcus',
 		text = {
 			"Set the {C:planet}level{} of", 
-			"a {C:attention}random{} {C:purple}Poker Hand{} to {C:mult}1{}",
+			"a {C:attention}random{} {C:purple}Poker Hand{} to {C:planet}1{}",
 			"and {C:green}distribute{} its {C:attention}former{} {C:planet}level{}", 
 			"across all other {C:green}discovered{} {C:purple}Poker Hands{}", 
 		}
@@ -1736,8 +1691,9 @@ SMODS.Consumable {
 		name = 'Vanth',
 		text = {
 			"{C:planet}Levels up{} each {C:purple}Poker Hand{}", 
-			"by {C:attention}+#1#{} for every time", 
+			"by {C:planet}+#1#{} for every time", 
 			"it was {C:attention}played{} this run", 
+			may.pager(40),
 			"{C:inactive}Max of +3 levels{}"
 		} 
 	},
@@ -1813,15 +1769,20 @@ SMODS.Consumable {
 	loc_txt = {
 		name = 'Moon',
 		text = {
-			"{C:mult}Destroy{} {C:attention}rightmost consumable{}", 
-			"and create {C:attention}#1#{} random", 
+			"{C:mult}Destroy{} {C:attention}rightmost{} held {C:planet}Planet Card{}", 
+			"and create {C:attention}#1#{} other random", 
 			"{C:planet}Planet Cards{} in its place", 
-			"if that {C:attention}consumable{} is a {C:planet}Planet Card{}", 
+			may.pager(50),
 			"{C:inactive}Does not require room, cannot destroy itself{}"
 		}
 	},
 	can_use = function(self, card)
-		return may.canuse() and #G.consumeables.cards > 0 and G.consumeables.cards[#G.consumeables.cards] ~= card and G.consumeables.cards[#G.consumeables.cards]:gc().set == 'Planet'
+		for k, v in pairs(G.consumeables.cards) do
+			if v ~= card and v:gc().set == 'Planet' and not SMODS.is_eternal(v) then
+				return may.canuse()
+			end
+		end
+		return false
 	end,
 	loc_vars = function(self, info_queue, card)
 		if Engulf and card.edition then 
@@ -1833,13 +1794,20 @@ SMODS.Consumable {
 		badges[1] = create_badge('Terran Moon', get_type_colour(self or card.config, card), nil, 1.2)
 	end,
 	use = function(self, card)
+		local destroy
+		for i = #G.consumeables.cards, 1, -1 do
+			if G.consumeables.cards[i] ~= card and G.consumeables.cards[i]:gc().set == 'Planet' and not SMODS.is_eternal(G.consumeables.cards[i]) then
+				destroy = G.consumeables.cards[i]
+				break
+			end
+		end
 		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.4, func = function() 
-			if G.consumeables.cards[#G.consumeables.cards] then 
-				G.consumeables.cards[#G.consumeables.cards]:juice_up(0.3, 0.5)
-				if G.consumeables.cards[#G.consumeables.cards]:getQty() > 1 then
-					G.consumeables.cards[#G.consumeables.cards]:setQty(G.consumeables.cards[#G.consumeables.cards]:getQty() - 1)
+			if destroy then 
+				destroy:juice_up(0.3, 0.5)
+				if destroy:getQty() > 1 then
+					destroy:setQty(destroy:getQty() - 1)
 				else
-					G.consumeables.cards[#G.consumeables.cards]:start_dissolve()
+					destroy:start_dissolve()
 				end
 				play_sound('card3')
 				card:juice_up(0.3, 0.5)
@@ -1874,9 +1842,10 @@ SMODS.Consumable {
 		name = 'Satellite',
 		text = {
 			{
-				"Create {C:attention}#1# random{} {C:chips}hand-specific{} {C:planet}Planet Cards{}",
+				"Create {C:attention}#1#{} random {C:chips}hand-specific{} {C:planet}Planet Cards{}",
 				"with {C:mult}0{} {C:money}sell value",
-				"{C:inactive}(Requires room){}",
+				may.pager(50),
+				"{C:inactive}Requires room{}",
 			}, 
 			{
 				"{C:inactive,E:1}Art by mags{}"
@@ -1950,7 +1919,7 @@ SMODS.Consumable {
 		name = 'Rings of Jupiter',
 		text = {
 			"{C:attention}Next{} {C:planet}leveled up{} {C:purple}Poker Hand{} gains", 
-			"{C:mult}+#1#{} {C:may_demiurgic}Level{} Mult and {C:chips}+#2#{} {C:may_demiurgic}Level{} Chips"
+			"{C:chips}+#2#{} {C:may_demiurgic}Level{} Chips and {C:mult}+#1#{} {C:may_demiurgic}Level{} Mult"
 		}
 	},
 	attributes = {
@@ -2010,7 +1979,7 @@ SMODS.Consumable {
 	key = 'rings_of_saturn',
 	pos = { x = 3, y = 2 },
 	atlas = 'planet',
-	config = { extra = { score = 1000, dollars = 0.1 } },
+	config = { extra = { x_score = 0.2, x_dollars = 0.05 } },
 	no_ring_display = true, 
 	set_card_type_badge = function(self, card, badges)
 		badges[1] = create_badge('Ring System', get_type_colour(self or card.config, card), nil, 1.2)
@@ -2020,7 +1989,8 @@ SMODS.Consumable {
 		name = 'Rings of Saturn',
 		text = {
 			"{C:attention}Next{} {C:planet}leveled up{} {C:purple}Poker Hand{} gains", 
-			"{C:may_score}+#1#{} Score and {C:money}+#2#{} Dollars"
+			"{X:may_score,C:white}+X#1#{} Score and {X:money,C:white}+X#2#{} Dollars", 
+			"{C:inactive,s:0.8}Stacks additively: 2 R.o.S. >> X#3# Score & X#4# Dollars{}"
 		}
 	},
 	attributes = {
@@ -2032,12 +2002,12 @@ SMODS.Consumable {
 	loc_vars = function(self, info_queue, card)
 		info_queue[#info_queue + 1] = { key = "may_hand_score_tutorial", set = "Other" }
 		info_queue[#info_queue + 1] = { key = "may_hand_dollars_tutorial", set = "Other" }
-		return { vars = { card.ability.extra.score, card.ability.extra.dollars } }
+		return { vars = { card.ability.extra.x_score, card.ability.extra.x_dollars, 1 + (card.ability.extra.x_score * 2), 1 + (card.ability.extra.x_dollars * 2) } }
 	end,
 	use = function(self, card)
 		G.GAME.may_ring_bonuses = G.GAME.may_ring_bonuses or {}
-		G.GAME.may_ring_bonuses.score = (G.GAME.may_ring_bonuses.score or 0) + card.ability.extra.score
-		G.GAME.may_ring_bonuses.dollars = (G.GAME.may_ring_bonuses.dollars or 0) + card.ability.extra.dollars
+		G.GAME.may_ring_bonuses.x_score = (G.GAME.may_ring_bonuses.x_score or 0) + card.ability.extra.x_score
+		G.GAME.may_ring_bonuses.x_dollars = (G.GAME.may_ring_bonuses.x_dollars or 0) + card.ability.extra.x_dollars
 		card_eval_status_text(card, 'extra', nil, nil, nil, { message = 'Activated!', colour = get_type_colour(self or card.config, card), delay = 0.45})
 		if Engulf and card.edition then
 			local added
@@ -2056,8 +2026,8 @@ SMODS.Consumable {
 	end,
 	bulk_use = function(self, card, area, copier, number)
 		G.GAME.may_ring_bonuses = G.GAME.may_ring_bonuses or {}
-		G.GAME.may_ring_bonuses.score = (G.GAME.may_ring_bonuses.score or 0) + (card.ability.extra.score * number)
-		G.GAME.may_ring_bonuses.dollars = (G.GAME.may_ring_bonuses.dollars or 0) + (card.ability.extra.dollars * number)
+		G.GAME.may_ring_bonuses.x_score = (G.GAME.may_ring_bonuses.x_score or 0) + (card.ability.extra.x_score * number)
+		G.GAME.may_ring_bonuses.x_dollars = (G.GAME.may_ring_bonuses.x_dollars or 0) + (card.ability.extra.x_dollars * number)
 		card_eval_status_text(card, 'extra', nil, nil, nil, { message = 'Activated!', colour = get_type_colour(self or card.config, card), delay = 0.45})
 		if Engulf and card.edition then
 			local added
@@ -2090,7 +2060,7 @@ SMODS.Consumable {
 		name = 'Rings of Uranus',
 		text = {
 			"{C:attention}Next{} {C:planet}leveled up{} {C:purple}Poker Hand{}", 
-			"is {C:planet}leveled up{} by an additional {C:attention}#1#{}"
+			"is {C:planet}leveled up{} by an additional {C:planet}+#1#{} levels"
 		}
 	},
 	attributes = {
@@ -2147,7 +2117,7 @@ SMODS.Consumable {
 	key = 'rings_of_neptune',
 	pos = { x = 0, y = 4 },
 	atlas = 'planet',
-	config = { extra = { mult = 4, chips = 25, } },
+	config = { extra = { mult = 4, chips = 25, g_mult = 0.1, g_chips = 0.2 } },
 	set_card_type_badge = function(self, card, badges)
 		badges[1] = create_badge('Ring System', get_type_colour(self or card.config, card), nil, 1.2)
 	end,
@@ -2156,7 +2126,12 @@ SMODS.Consumable {
 		name = 'Rings of Neptune',
 		text = {
 			"{C:attention}Next{} {C:planet}leveled up{} {C:purple}Poker Hand{} gains", 
-			"{C:mult}+#1#{} Mult and {C:chips}+#2#{} Chips"
+			"{C:chips}+#2#{} Chips and {C:mult}+#1#{} Mult", 
+			may.pager(), 
+			"If {C:planet}Astronomy{} {C:green}V{} is redeemed, instead", 
+			"adds "..may.hyp(4, 'chips', "+#3##5#").." Chips and "..may.hyp(4, 'mult', "+#3##4#").." Mult", 
+			"for the next {C:purple}Poker Hand{} {C:planet}leveled up{}", 
+			"{C:inactive,s:0.8}Stacks additively: 2 R.o.N. >> #3##7# Chips & #3##6# Mult{}"
 		}
 	},
 	attributes = {
@@ -2166,12 +2141,18 @@ SMODS.Consumable {
 		return may.canuse()
 	end,
 	loc_vars = function(self, info_queue, card)
-		return { vars = { card.ability.extra.mult, card.ability.extra.chips, } }
+		may.tut_tip(info_queue, 'global_op')
+		return { vars = { card.ability.extra.mult, card.ability.extra.chips, '{G}', card.ability.extra.g_mult, card.ability.extra.g_chips, 1 + (card.ability.extra.g_mult * 2), 1 + (card.ability.extra.g_chips * 2) } }
 	end,
 	use = function(self, card)
 		G.GAME.may_ring_bonuses = G.GAME.may_ring_bonuses or {}
-		G.GAME.may_ring_bonuses.mult = (G.GAME.may_ring_bonuses.mult or 0) + card.ability.extra.mult
-		G.GAME.may_ring_bonuses.chips = (G.GAME.may_ring_bonuses.chips or 0) + card.ability.extra.chips
+		if may.has_card('v_may_astronomy_5') then
+			G.GAME.may_ring_bonuses.g_mult = (G.GAME.may_ring_bonuses.g_mult or 0) + card.ability.extra.g_mult
+			G.GAME.may_ring_bonuses.g_chips = (G.GAME.may_ring_bonuses.g_chips or 0) + card.ability.extra.g_chips
+		else
+			G.GAME.may_ring_bonuses.mult = (G.GAME.may_ring_bonuses.mult or 0) + card.ability.extra.mult
+			G.GAME.may_ring_bonuses.chips = (G.GAME.may_ring_bonuses.chips or 0) + card.ability.extra.chips
+		end
 		card_eval_status_text(card, 'extra', nil, nil, nil, { message = 'Activated!', colour = get_type_colour(self or card.config, card), delay = 0.45})
 		if Engulf and card.edition then
 			local added
@@ -2190,8 +2171,13 @@ SMODS.Consumable {
 	end,
 	bulk_use = function(self, card, area, copier, number)
 		G.GAME.may_ring_bonuses = G.GAME.may_ring_bonuses or {}
-		G.GAME.may_ring_bonuses.mult = (G.GAME.may_ring_bonuses.mult or 0) + (card.ability.extra.mult * number)
-		G.GAME.may_ring_bonuses.chips = (G.GAME.may_ring_bonuses.chips or 0) + (card.ability.extra.chips * number)
+		if may.has_card('v_may_astronomy_5') then
+			G.GAME.may_ring_bonuses.g_mult = (G.GAME.may_ring_bonuses.g_mult or 0) + (card.ability.extra.g_mult * number) 
+			G.GAME.may_ring_bonuses.g_chips = (G.GAME.may_ring_bonuses.g_chips or 0) + (card.ability.extra.g_chips * number)
+		else
+			G.GAME.may_ring_bonuses.mult = (G.GAME.may_ring_bonuses.mult or 0) + (card.ability.extra.mult * number)
+			G.GAME.may_ring_bonuses.chips = (G.GAME.may_ring_bonuses.chips or 0) + (card.ability.extra.chips * number)
+		end
 		card_eval_status_text(card, 'extra', nil, nil, nil, { message = 'Activated!', colour = get_type_colour(self or card.config, card), delay = 0.45})
 		if Engulf and card.edition then
 			local added
@@ -2250,8 +2236,9 @@ for k, v in pairs(may.jovian_moons) do
 					"{X:chips,C:white,E:1}#4#{} {C:inactive,E:2}&{} {X:mult,C:white,E:1}#5#{}"
 				},
 				{
-					"Give {C:attention}#1#{} {C:mult}+#2#{} {C:may_demiurgic}Level{} Mult", 
-					"and {C:chips}+#3#{} {C:may_demiurgic}Level{} Chips"
+					"Add {C:chips}+#3#{} {C:may_demiurgic}Level{} Chips", 
+					"and {C:mult}+#2#{} {C:may_demiurgic}Level{} Mult", 
+					"to {C:purple}#1#{}", 
 				},
 			}
 		},
@@ -2328,8 +2315,9 @@ for k, v in pairs(may.saturnian_moons) do
 					"{X:money,C:white,E:1}#4#{} {C:inactive,E:2}&{} {X:may_score,C:white,E:1}#5#{}"
 				}, 
 				{
-					"Give {C:attention}#1#{} {C:money}+#2#{} Dollars",
-					"and {C:may_score}+#3#{} Score"
+					"Add {C:money}+#2#{} Dollars",
+					"and {C:may_score}+#3#{} Score", 
+					"to {C:purple}#1#{}"
 				},
 			}
 		},

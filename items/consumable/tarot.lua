@@ -8,9 +8,11 @@ SMODS.Consumable {
 		text = {
 			{
 				"Select a {C:dark_edition}modified{} {C:attention}playing card{}",
-				"{C:mult}Destroy it{} and create {C:attention}#1# random{}",
+				may.pager(50),
+				"{C:mult}Destroy{} it and create {C:attention}#1#{} random",
 				"{C:spectral}Spectral Cards{}",
-				"{C:inactive}(requires room){}"
+				may.pager(50),
+				"{C:inactive}Requires room{}"
 			},
 			{
 				"{C:inactive,E:1}Original idea by _TeKKen_{}", 
@@ -67,8 +69,10 @@ SMODS.Consumable {
             {
 			    "{C:mult}Remove{} the {C:dark_edition}Enhancements{} of all",
 			    "cards {C:attention}held in hand{}",
-			    "{C:money}+#1# Interest{} {C:attention}per{} affected {C:attention}card{}",
-			    "{C:inactive}Currently +#2#{}"
+				may.pager(50),
+			    "{C:money}+#1#{} Interest per affected {C:attention}card{}",
+				may.pager(50),
+			    "{C:inactive}Currently{} {C:money}+#2#{} {C:inactive}Interest{}"
             }, 
             {
                 "{C:inactive,E:1}Art by T3rragon{}"
@@ -134,8 +138,9 @@ SMODS.Consumable {
 		name = "The Blade",
 		text = {
 			{
-				"Enhances up to {C:attention}#1#{} selected card in {C:attention}hand{}",
-				"into a {C:attention}Jagged{} card"
+				"Enhances {C:attention}#1#{}", 
+				"selected card into",
+				"a {C:attention}Jagged Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by T3rragon{}"
@@ -164,8 +169,9 @@ SMODS.Consumable {
 		name = "The Spirit",
 		text = {
 			{
-				"Enhances up to {C:attention}#1#{} selected card in {C:attention}hand{}",
-				"into a {C:attention}Fortune{} card"
+				"Enhances {C:attention}#1#{}", 
+				"selected card into",
+				"a {C:attention}Fortune Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by zikir8"
@@ -198,8 +204,9 @@ SMODS.Consumable {
 		name = "The Volcano",
 		text = {
 			{
-				"Enhances up to {C:attention}#1#{} selected card in {C:attention}hand{}",
-				"into a {C:attention}Magma{} card"
+				"Enhances {C:attention}#1#{}", 
+				"selected card into",
+				"a {C:attention}Magma Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by T3rragon{}"
@@ -228,8 +235,9 @@ SMODS.Consumable {
 		name = "The Spreadsheet",
 		text = {
 			{
-				"Enhances up to {C:attention}#1#{} selected cards in {C:attention}hand{}",
-				"into {C:attention}Grid{} cards"
+				"Enhances {C:attention}#1#{}", 
+				"selected card to",
+				"{C:attention}Grid Cards{}"
 			},
 			{
 				"{C:inactive,E:1}Art by Violet{}"
@@ -260,7 +268,7 @@ SMODS.Consumable {
 			{
 				"Enhances #1# {C:attention}random{} card", 
                 "held in {C:attention}hand{}",
-				"into a {C:attention}Super Mult{} card"
+				"into a {C:attention}Super Mult Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by T3rragon{}"
@@ -292,8 +300,9 @@ SMODS.Consumable {
 		name = "The Vines",
 		text = {
 			{
-				"Enhances up to {C:attention}#1#{} selected cards in {C:attention}hand{}",
-				"into {C:attention}Overgrown{} cards"
+				"Enhances {C:attention}#1#{}", 
+				"selected card to",
+				"{C:attention}Overgrown Cards{}"
 			},
 			{
 				"{C:inactive,E:1}Art by Violet{}"
@@ -322,8 +331,9 @@ SMODS.Consumable {
 		name = "The Pickaxe",
 		text = {
 			{
-				"Enhances a {C:attention}random{} card held in {C:attention}hand{}",
-				"into a {C:attention}Platinum{} card"
+				"Enhances a {C:attention}random{} card", 
+				"{C:attention}held in hand{}",
+				"into a {C:attention}Platinum Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by T3rragon{}"
@@ -359,8 +369,9 @@ SMODS.Consumable {
 		name = "The Torch",
 		text = {
 			{
-				"Enhances up to {C:attention}#1#{} selected card in {C:attention}hand{}",
-				"into a {C:attention}Scorched{} card"
+				"Enhances {C:attention}#1#{}", 
+				"selected card into",
+				"a {C:attention}Scorched Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by T3rragon{}"
@@ -389,8 +400,9 @@ SMODS.Consumable {
 		name = "The Gem",
 		text = {
 			{
-				"Enhances #1# selected card in {C:attention}hand{}",
-				"into a {C:attention}Crystal{} card"
+				"Enhances {C:attention}#1#{}", 
+				"selected card into",
+				"a {C:attention}Crystal Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by T3rragon{}"
@@ -419,8 +431,9 @@ SMODS.Consumable {
 		name = "The Box",
 		text = {
 			{
-				"Enhances up to {C:attention}#1#{} selected cards in {C:attention}hand{}",
-				"into {C:attention}Cardboard{} cards"
+				"Enhances {C:attention}#1#{}", 
+				"selected card to",
+				"{C:attention}Cardboard Cards{}"
 			},
 			{
 				"{C:inactive,E:1}Art by T3rragon{}"
@@ -449,8 +462,9 @@ SMODS.Consumable {
 		name = "The Void",
 		text = {
 			{
-				"Enhances a {C:attention}random{} card held in {C:attention}hand{}",
-				"into a {C:attention}Shadow{} card"
+				"Enhances a {C:attention}random{} card", 
+				"{C:attention}held in hand{}",
+				"into a {C:attention}Shadow Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by Violet{}"
@@ -482,8 +496,9 @@ SMODS.Consumable {
 		name = "The Mecha",
 		text = {
 			{
-				"Enhances #1# selected card in {C:attention}hand{}",
-				"into a {C:attention}Titanium{} card"
+				"Enhances {C:attention}#1#{}", 
+				"selected card into",
+				"a {C:attention}Titanium Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by T3rragon{}"
@@ -512,9 +527,9 @@ SMODS.Consumable {
 		name = "The Axiom",
 		text = {
 			{
-				"Enhances #1# {C:attention}random{} card", 
-                "held in {C:attention}hand{}",
-				"into a {C:attention}Geometric{} card"
+				"Enhances a {C:attention}random{} card", 
+				"{C:attention}held in hand{}",
+				"into a {C:attention}Geometric Card{}"
 			},
 			{
 				"{C:inactive,E:1}Art by XZ0204"
@@ -525,10 +540,9 @@ SMODS.Consumable {
 	atlas = 'tarot',
 	cost = 3,
 	unlocked = true,
-    config = { extra = { cards = 1, target = 'm_may_geometric'} }, 
+    config = { extra = { target = 'm_may_geometric'} }, 
 	loc_vars = function(self, info_queue, card)
 		info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.target]
-        return { vars = { card.ability.extra.cards } }
 	end,
 	can_use = function(self, card)
 		return may.canuse() and #G.hand.cards ~= 0

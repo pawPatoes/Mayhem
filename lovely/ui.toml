@@ -223,7 +223,6 @@ multi_boxes[#multi_boxes+1] = desc_from_rows(box, nil, nil, bordertextbg_shader,
 '''
 match_indent = true
 
-
 ##smods pls fix
 [[patches]]
 [patches.pattern]
@@ -264,15 +263,6 @@ position = "after"
 payload = '''self.config.type == 'voucher' or'''
 match_indent = true
 
-# Make Chips jiggle like Mult
-[[patches]]
-[patches.pattern]
-target = '''=[SMODS _ "src/game_object.lua"]'''
-pattern = '''calculation_keys = {'chips', 'h_chips', 'chip_mod', 'x_chips', 'xchips', 'Xchip_mod',},'''
-position = "after"
-payload = '''juice_on_update = true,'''
-match_indent = true
-
 # Ring Bonuses display
 [[patches]] 
 [patches.pattern]
@@ -288,9 +278,13 @@ if ((_c.set == 'Planet' or _c.show_ring_display) and not _c.no_ring_display) and
 				(G.GAME.may_ring_bonuses.mult or 0),
 				(G.GAME.may_ring_bonuses.lev_chips or 0),
 				(G.GAME.may_ring_bonuses.lev_mult or 0),
-				(G.GAME.may_ring_bonuses.dollars or 0),
-				(G.GAME.may_ring_bonuses.score or 0),
+				1 + (G.GAME.may_ring_bonuses.x_dollars or 0),
+				1 + (G.GAME.may_ring_bonuses.x_score or 0),
 				(G.GAME.may_ring_bonuses.levels or 0),
+				1 + (G.GAME.may_ring_bonuses.g_chips or 0),
+				1 + (G.GAME.may_ring_bonuses.g_mult or 0),
+				'{G}',
+				may.global_op(), 
 			 } }
 			break
 		end

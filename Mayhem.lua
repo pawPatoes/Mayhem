@@ -4,9 +4,6 @@ may = may or {}
 
 -- Bulk load modules
 
-assert(SMODS.load_file("items/color.lua"))()
-print('MAYHEM: ITEM color.lua loaded!')
-
 may.libs = {
 	'init.lua',
 	'fusion.lua',
@@ -35,6 +32,7 @@ for k, v in ipairs(may.libs) do
 	print('MAYHEM: LIB '..v..' loaded!')
 end
 
+-- color.lua is loaded in init.lua for priority reasons
 may.items = {
 	'audio.lua',
 	'attribute.lua',
@@ -49,7 +47,6 @@ may.items = {
 	'dynatext.lua',
 	
 	'consumable/upsidedown.lua',
-	--'consumable/ascended.lua',
 	'consumable/tarot.lua', 
 	'consumable/planet.lua',
 	'consumable/spectral.lua', 
@@ -76,7 +73,6 @@ may.items = {
 	'joker/ethereal.lua',
 	'joker/prismatic.lua',
 	'joker/demiurgic.lua', 
-	--'joker/opalescent.lua',
 	'joker/transcendent.lua',
 	
 	'vanillatweaks.lua',
@@ -93,7 +89,6 @@ may.items = {
 may.cross_mod = {
 	'enf',
 	'Fitxes',
-	--'Cryptid', 
 	'cartomancer', 
 	'GRM', 
 	'BlindEditions', 

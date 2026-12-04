@@ -4,7 +4,7 @@ SMODS.DynaTextEffect {
 	key = 'transcendent_name', 
 	func = function(dynatext, index, letter)
 		letter.offset.y = (math.sin((index * 20) + G.TIMERS.REAL * 2) * 20)
-		letter.offset.x = (letter.offset.x or 0) + (math.sin(-((index * 50) + G.TIMERS.REAL)) * 0.8)
+		letter.offset.x = (letter.offset.x or 0) + (math.sin(-((index * 50) + G.TIMERS.REAL)) * 0.4)
 	end
 }
 

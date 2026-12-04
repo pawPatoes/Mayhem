@@ -15,10 +15,10 @@ SMODS.Voucher {
 	unlocked = true,
 	voucher_sellable = true,
 	redeem = function(self, card)
-		G.GAME.rare_mod = G.GAME.rare_mod*2
+		G.GAME.rare_mod = G.GAME.rare_mod * 2
 	end,
 	unredeem = function(self, card)
-		G.GAME.rare_mod = G.GAME.rare_mod/2
+		G.GAME.rare_mod = G.GAME.rare_mod / 2
 	end,
 }
 
@@ -41,12 +41,12 @@ SMODS.Voucher {
 	unlocked = true,
 	voucher_sellable = true,
 	redeem = function(self, card)
-		G.GAME.rare_mod = G.GAME.rare_mod*3
-		G.GAME.uncommon_mod = G.GAME.uncommon_mod*2
+		G.GAME.rare_mod = G.GAME.rare_mod * 3
+		G.GAME.uncommon_mod = G.GAME.uncommon_mod * 2
 	end,
 	unredeem = function(self, card)
-		G.GAME.rare_mod = G.GAME.rare_mod/3
-		G.GAME.uncommon_mod = G.GAME.uncommon_mod/2
+		G.GAME.rare_mod = G.GAME.rare_mod / 3
+		G.GAME.uncommon_mod = G.GAME.uncommon_mod / 2
 	end,
 }
 
@@ -245,7 +245,7 @@ SMODS.Voucher {
 	cost = 10,
 	unlocked = true,
 	calculate = function(self, card, context)
-		if context.level_up_hand and to_big(context.amount) > to_big(0)	then
+		if context.level_up_hand and to_big(context.amount) > to_big(0) then
 			may.hand_multchips(context.other_card, context.hand, context.instant, {-1, (15 * context.amount)}, {-1, (5 * context.amount)})
 		end
 	end
@@ -442,7 +442,7 @@ SMODS.Voucher {
 	loc_txt = {
 		name = "Increment",
 		text = {
-			"Played {C:attention}cards gain{}",
+			"Played {C:attention}cards{} gain",
 			"{C:mult}+#1#{} Mult {C:attention}before scoring{}",
 		}
 	},
@@ -469,9 +469,9 @@ SMODS.Voucher {
 	loc_txt = {
 		name = "Increase",
 		text = {
-			"Played {C:attention}cards gain{}",
+			"Played {C:attention}cards{} gain",
 			"{C:chips}+#1#{} Chips {C:attention}before scoring{}",
-			"{C:attention}Increases{} by {C:chips}#2#{} {C:attention}per card{} played",
+			"{C:attention}Increases{} by {C:chips}+#2#{} {C:attention}per card{} played",
 		}
 	},
 	pos = { x = 3, y = 2 },
@@ -661,7 +661,7 @@ SMODS.Voucher {
 		name = "Outerspacial",
 		text = {
 			"Future {C:planet}Celestial Packs{}", 
-            "have {C:attention}+1{} {C:green}card{} and {C:green}choice{}"
+            "have {C:green}+1{} {C:attention}card{} and {C:attention}choice{}"
 		}
 	},
 	pos = { x = 4, y = 3 },
@@ -725,7 +725,7 @@ SMODS.Voucher {
 		text = {
 			"Future {C:attention}Standard Packs{}", 
             "and {C:money}Premium Packs{}",
-            "have {C:attention}+2{} {C:green}cards{} and {C:attention}+1{} {C:green}choice{}"
+            "have {C:green}+2{} {C:attention}cards{} and {C:green}+1{} {C:attention}choice{}"
 		}
 	},
 	pos = { x = 0, y = 4 },

@@ -116,7 +116,7 @@ function may.ease_interest(arrow, mod, silent)
 	mod = to_big(mod)
 	G.GAME.interest_amount = to_number(to_big(G.GAME.interest_amount or 0):arrow(arrow, mod))
 	if not silent then
-		local handarea = G.HUD:get_UIE_by_ID('hand_text_area')
+		local handarea = G.HUD:get_UIE_by_ID('dollar_text_UI')
 		delay(0.5)
 		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
 			local op = may.generate_arrow_text(arrow)
@@ -141,7 +141,7 @@ function may.ease_interest_cap(arrow, mod, silent)
 	mod = to_big(mod)
 	G.GAME.interest_cap = to_number(to_big(G.GAME.interest_cap or 0):arrow(arrow, mod))
 	if not silent then
-		local handarea = G.HUD:get_UIE_by_ID('hand_text_area')
+		local handarea = G.HUD:get_UIE_by_ID('dollar_text_UI')
 		delay(0.5)
 		G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
 			local op = may.generate_arrow_text(arrow)
@@ -198,12 +198,7 @@ function may.ease_instability(arrow, mod, silent)
 				cover_colour = SMODS.Gradients.may_col_instability,
 				align = 'cm',
 			})
-			if ((arrow == -1 and to_big(mod) > to_big(0)) or (arrow >= 0 and to_big(mod) > to_big(1))) then
-			    play_sound('may_instability_increase')
-			else
-				play_sound('may_demitrigger', 0.75)
-				play_sound('may_forcetrigger', 0.5)
-			end 
+			play_sound('may_instability_increase')
 			play_sound('generic1')
 			G.ROOM.jiggle = G.ROOM.jiggle + 2
 		return true end}))
@@ -216,7 +211,7 @@ function may.hypermoney(arrow, amount, silent)
 		G.E_MANAGER:add_event(Event({trigger = 'after', func = function()
 			G.GAME.dollars = to_big(G.GAME.dollars):arrow(arrow, amount)
 			if not Talisman.config_file.disable_anims then
-				G.ROOM.jiggle = G.ROOM.jiggle + (arrow/5)
+				G.ROOM.jiggle = G.ROOM.jiggle + (arrow / 5)
 				local dollar_UI = G.HUD:get_UIE_by_ID('dollar_text_UI')
 				local text = may.generate_arrow_text(arrow)..tostring(math.abs(amount))..localize('$')
 				dollar_UI.config.object:update()
@@ -471,9 +466,9 @@ end
 function may.op_from_rarity(key)
 	local tab = {
 		{'may_mythic', 1},
-		{'may_ethereal', 1},
-		{'may_prismatic', 2}, 
-		{'may_demiurgic', 3},
+		{'may_ethereal', 2},
+		{'may_prismatic', 3}, 
+		{'may_demiurgic', 4},
 	}
 	for k, v in pairs(tab) do
 		if v[1] == key then 
@@ -972,20 +967,20 @@ function Card:may_get_suit()
 end
 
 function may.varda_amount(card)
-	local ret = 0
+	local ret = 2
 	local exp = 0
 	if not SMODS.has_enhancement(card, 'c_base') then 
 		exp = exp + 1
-		ret = ret + math.max(0, math.max(0, math.ceil(1.4 - (G.P_CENTERS[card.config.center.key].weight or 1))) ^ 1.3) 
+		ret = ret + math.max(0, math.max(0, math.ceil(1.6 - (G.P_CENTERS[card.config.center.key].weight or 1))) ^ 1.3) 
 	end
 	if card.edition then
 		exp = exp + 1
 		ret = math.ceil(ret * 1.1)
-		ret = ret + math.max(0, math.ceil((math.max(0, (20 - (G.P_CENTERS[card.edition.key].weight or 15)) * 0.2)) ^ 1.1))
+		ret = ret + math.max(0, math.ceil((math.max(0, (25 - (G.P_CENTERS[card.edition.key].weight or 15)) * 0.2)) ^ 1.15))
 	end
 	if card.seal then
 		exp = exp + 1
-		ret = ret == 0 and 1 or math.ceil(ret * 1.45)
+		ret = ret == 0 and 1 or math.ceil(ret * 1.5)
 	end
 	return math.floor(math.floor(ret) ^ (1 + exp * 0.085))
 end
@@ -1020,3 +1015,7 @@ function Card:may_playing_sell_value()
 	end 
 	return may.round(ret)
 end
+
+function may.is_selected_menu_track(name)
+	return may.menu_music_choices[may.conf.menu_music] == name
+end 

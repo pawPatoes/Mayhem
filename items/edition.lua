@@ -6,7 +6,7 @@ SMODS.Edition {
 		name = "Shimmering",
 		label = "Shimmering",
 		text = {
-			"{C:mult}+15{} Mult and {C:chips}+10{} Chips"
+			"{C:chips}+10{} Chips and {C:mult}+15{} Mult"
 		}
 	},
 	shader = 'shimmering',
@@ -14,7 +14,7 @@ SMODS.Edition {
 	badge_colour = HEX('ffc9ff'),
 	sound = { sound = "may_e_shimmering", per = 1, vol = 0.9 },
 	unlocked = true,
-	config = { mult = 15, chips = 15 },
+	config = { mult = 15, chips = 10 },
 	in_shop = true,
 	weight = 10,
 	extra_cost = 4,
@@ -70,9 +70,9 @@ SMODS.Edition {
 		name = "Laminated",
 		label = "Laminated",
 		text = {
-			"{C:mult}+3{} Mult and {C:chips}+10{} Chips",
-			"{C:attention}per{} {C:dark_edition}Laminated{} card in card area",
-			"{C:inactive}Currently +#1# Mult and +#2# Chips{}",
+			"{C:chips}+10{} Chips and {C:mult}+3{} Mult",
+			"per {C:dark_edition}Laminated{} card in card area",
+			"{C:inactive}Currently{} {C:chips}+#2#{} {C:inactive}Chips and{} {C:mult}+#1#{} {C:inactive}Mult{}",
 		}
 	},
 	shader = 'laminated',
@@ -125,13 +125,15 @@ SMODS.Edition {
 		text = {
 			"{X:mult,C:white}+X0.15{} Mult per {C:attention}Steel Card{}",
 			"in full deck",
+			may.pager(60),
 			"{C:money}+$0.5{} per {C:attention}Gold Card{}",
 			"in full deck",
-			"{C:inactive}Currently X#1# Mult and +$#2#{}",
+			may.pager(60),
+			"{C:inactive}Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult and{} {C:money}+$#2#{}",
 			" ", 
 			"{C:inactive}Shader by Superb Thing{}", 
 			" ", 
-			"{X:purple,C:white,E:2}Endless{}"
+			"{X:purple,C:white,E:1}Endless{}"
 		}
 	},
 	shader = 'alloy',
@@ -186,7 +188,7 @@ SMODS.Edition {
 		name = "Amber",
 		label = "Amber",
 		text = {
-			"{C:mult}-5{} Mult and {C:chips}+75{} Chips"
+			"{C:chips}+75{} Chips and {C:mult}-5{} Mult"
 		}
 	},
 	shader = 'amber',
@@ -245,7 +247,7 @@ SMODS.Edition {
 		text = {
 			"{C:money}+$0.2{} per {C:attention}owned card{}",
 			"with an {C:dark_edition}Edition{}",
-			"{C:inactive}Currently +$#1#{}",
+			"{C:inactive}Currently{} {C:money}+$#1#{}",
 			" ", 
 			"{C:inactive}Shader by Superb Thing{}"
 		}
@@ -311,12 +313,12 @@ SMODS.Edition {
 		name = "Dichromatic",
 		label = "Dichromatic",
 		text = {
-			may.hyp(1, 'mult', '^1.3').." Mult",
 			"{X:chips,C:white}X0.2{} Chips",
+			may.hyp(1, 'mult', '^1.3').." Mult",
 			" ",
 			"{C:inactive}Shader by Superb Thing{}", 
 			" ", 
-			"{X:purple,C:white,E:2}Endless{}"
+			"{X:purple,C:white,E:1}Endless{}"
 		}
 	},
 	shader = 'dichromatic',
@@ -332,8 +334,8 @@ SMODS.Edition {
 	calculate = function(self, card, context)
 		if context.pre_joker or (context.main_scoring and context.cardarea == G.play) then
 			return {
-				e_mult = 1.3,
 				x_chips = 0.2,
+				e_mult = 1.3,
 			}
 		end
 	end, 
@@ -352,7 +354,7 @@ SMODS.Edition {
 			" ", 
 			"{C:inactive}Shader by Superb Thing{}", 
 			" ", 
-			"{X:purple,C:white,E:2}Endless{}"
+			"{X:purple,C:white,E:1}Endless{}"
 		}
 	},
 	shader = 'inverted',
@@ -398,7 +400,7 @@ SMODS.Edition {
 		text = {
 			"{C:attention}Retrigger{} this card",
 			" ", 
-			"{X:purple,C:white,E:2}Endless{}"
+			"{X:purple,C:white,E:1}Endless{}"
 		}
 	},
 	shader = 'radioactive',
@@ -431,7 +433,7 @@ SMODS.Edition {
 		name = "Hypnotic",
 		label = "Hypnotic",
 		text = {
-			"{C:mult,X:grey}=(Chips^1.3){} Mult",
+			"{C:mult,X:gray}=(Chips^1.3){} Mult",
 			" ",
 			"{C:inactive,E:1}Shader by Oiiman{}"
 		}
@@ -497,7 +499,7 @@ SMODS.Edition{
 		name = "Print",
 		label = "Print",
 		text = {
-			"Card is {C:money}80% cheaper{}"
+			"Card is {X:money,C:white}80%{} cheaper"
 		}
 	},
 	shader = 'print',
@@ -570,11 +572,14 @@ SMODS.Edition {
 		name = "Twilight",
 		label = "Twilight",
 		text = {
-			"{C:purple}+#1#{} Mult & Chips", 
-			"Scales {C:dark_edition}exponentially{} and {C:green}globally{}", 
+			"{C:purple}+#1#{} Chips & Mult", 
+			may.pager(60),
+			"Scales up {C:dark_edition}exponentially{} and {C:green}globally{}", 
 			"when any card with {C:dark_edition}Twilight Edition{}", 
 			"is triggered", 
-			"Does {C:mult}not{} {C:green}scale{} on {C:attention}playing cards{}", 
+			may.pager(60),
+			"Does {C:mult}not{} {C:green}scale{}", 
+			"when triggered by {C:attention}playing cards{}", 
 			" ",
 			"{C:inactive,E:1}Shader by Oiiman{}"
 		}
@@ -659,14 +664,14 @@ SMODS.Edition {
 		name = "Light",
 		label = "Light",
 		text = {
-			"{C:purple}+150{} Mult & Chips",
-			"{X:purple,C:white}X15{} Mult & Chips",
-			may.hyp(1, 'multchips', '^1.5').." Mult & Chips",
+			"{C:purple}+150{} Chips & Mult",
+			"{X:purple,C:white}X15{} Chips & Mult",
+			may.hyp(1, 'multchips', '^1.5').." Chips & Mult",
 			"{C:attention}Retrigger{} this card",
 			" ",
 			"{C:inactive,E:1}Shader by Oiiman{}", 
 			" ", 
-			"{X:purple,C:white,E:2}Endless{}"
+			"{X:purple,C:white,E:1}Endless{}"
 		}
 	},
 	shader = 'light',
