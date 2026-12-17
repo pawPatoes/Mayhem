@@ -36,7 +36,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Garnet Stake',
 		text = {
-			'{C:attention}-1 Hand Size{}'
+			'{C:mult}-1{} Hand'
 		},
 		sticker = {
 			name = 'Garnet Sticker',
@@ -53,7 +53,7 @@ SMODS.Stake {
 	colour = G.C.RED,
 	above_stake = 'may_amethyst',
 	modifiers = function()
-		G.GAME.starting_params.hand_size = (G.GAME.starting_params.hand_size or 8) - 1
+		G.GAME.starting_params.hands = (G.GAME.starting_params.hands or 4) - 1
 	end,
 	shiny = true,
 }
@@ -64,7 +64,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Cryolite Stake',
 		text = {
-			'{C:mult}-0.1{} {C:money}Interest{}'
+			'{C:mult}-0.1{} Interest'
 		},
 		sticker = {
 			name = 'Cryolite Sticker',
@@ -92,7 +92,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Cinnabar Stake',
 		text = {
-			'{C:attention}Big Blind{} gives {X:money,C:white}X0.8${}',
+			'{C:attention}Big Blind{} gives {X:money,C:white}X0.95${}',
 			'when {C:attention}selected{}'
 		},
 		sticker = {
@@ -111,7 +111,7 @@ SMODS.Stake {
 	above_stake = 'may_cryolite',
 	calculate = function(self, context)
 		if context.setting_blind and G.GAME.blind:get_type() == 'Big' then
-			may.hypermoney(0, 0.8, false)
+			may.hypermoney(0, 0.95, false)
 		end
 	end,
 	shiny = true,
@@ -123,7 +123,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Peridot Stake',
 		text = {
-			'{X:attention,C:white}X1.5{} {C:attention}Boss Blind{} size'
+			'{X:attention,C:white}X1.3{} {C:attention}Boss Blind{} Size'
 		},
 		sticker = {
 			name = 'Peridot Sticker',
@@ -141,7 +141,7 @@ SMODS.Stake {
 	above_stake = 'may_cinnabar',
 	calculate = function(self, context)
 		if context.setting_blind and G.GAME.blind.boss then
-			G.GAME.blind.chips = G.GAME.blind.chips * 1.5
+			G.GAME.blind.chips = G.GAME.blind.chips * 1.3
 			G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
 			G.hand_text_area.blind_chips:juice_up()
 			play_sound('may_blind_size')
@@ -157,7 +157,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Pyrite Stake',
 		text = {
-			'{C:mult}-1{} {C:green}Booster Pack{} in shop'
+			'{C:mult}-1{} {C:attention}Booster Pack{} in shop'
 		},
 		sticker = {
 			name = 'Pyrite Sticker',
@@ -185,7 +185,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Opal Stake',
 		text = {
-			'{C:mult}-5{} {C:money}Interest Cap{}'
+			'{C:mult}-5{} Interest Cap'
 		},
 		sticker = {
 			name = 'Opal Sticker',
@@ -213,7 +213,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Onyx Stake',
 		text = {
-			'{C:mult}-1{} {C:attention}Card Slot{} in shop'
+			'{C:mult}-1{} {C:attention}card slot{} in shop'
 		},
 		sticker = {
 			name = 'Onyx Sticker',
@@ -241,8 +241,9 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Jasper Stake',
 		text = {
-			'{C:attention}Ante{} is {C:attention}increased by 1{}',
-			'every {C:attention}3 Boss Blinds{} selected',
+			'{C:attention}Ante{} is increased by', 
+			'an additional {C:attention}+1{}',
+			'every {C:attention}3{} Boss Blind selected',
 		},
 		sticker = {
 			name = 'Jasper Sticker',
@@ -275,8 +276,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Uranium Stake',
 		text = {
-			'{C:attention}UltraBlinds{} can appear',
-			'after {C:attention}Ante 5{}'
+			''
 		},
 		sticker = {
 			name = 'Uranium Sticker',
@@ -305,9 +305,9 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Citrine Stake',
 		text = {
-			'{C:mult}Fixed{} {C:green}1 in 5{} chance',
-			'to {C:mult}unredeem{} a {C:attention}random{} {C:green}Voucher{}',
-			'when {C:attention}blind{} is {C:attention}selected{}'
+			'{C:mult}Fixed{} {C:green}1 in 8{} chance',
+			'to {C:mult}unredeem{} a random {C:green}Voucher{}',
+			'when {C:attention}Blind{} is selected'
 		},
 		sticker = {
 			name = 'Citrine Sticker',
@@ -325,7 +325,7 @@ SMODS.Stake {
 	above_stake = 'may_uranium',
 	calculate = function(self, context)
 		if context.setting_blind then
-			if SMODS.pseudorandom_probability(card, "may_citrine_stake", 1, 5, "Citrine Stake") then
+			if SMODS.pseudorandom_probability(card, "may_citrine_stake", 1, 8, "Citrine Stake") then
 				if G.vouchers and #G.vouchers.cards > 0 then
 					local voucher = pseudorandom_element(G.vouchers.cards, pseudoseed('may_citrine_stake'))
 					local area
@@ -400,7 +400,7 @@ SMODS.Stake {
 		name = 'Topaz Stake',
 		text = {
 			'{C:attention}Playing cards{} may appear',
-			'{C:attention}in shop{} by default'
+			'in {C:attention}shop{} by default'
 		},
 		sticker = {
 			name = 'Topaz Sticker',
@@ -417,7 +417,7 @@ SMODS.Stake {
 	colour = G.C.ORANGE,
 	above_stake = 'may_rhodonite',
 	modifiers = function()
-		G.GAME.playing_card_rate = 15
+		G.GAME.playing_card_rate = 10
 	end,
 	shiny = true,
 }
@@ -428,8 +428,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Vanadinite Stake',
 		text = {
-			'{C:attention}Skipping{} Blinds gives',
-			'{C:mult}-0.1{} {C:money}Interest{}'
+			''
 		},
 		sticker = {
 			name = 'Vanadinite Sticker',
@@ -459,9 +458,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Xanthiosite Stake',
 		text = {
-			'{C:planet}Planet Cards{} {C:mult}no longer{}',
-			'appear in {C:attention}shop{}',
-			'by default'
+			''
 		},
 		sticker = {
 			name = 'Xanthiosite Sticker',
@@ -477,7 +474,7 @@ SMODS.Stake {
 	unlocked = true,
 	colour = G.C.GREEN,
 	above_stake = 'may_vanadinite',
-	-- 	WHY CANT YOU CHANGE CONSUMABLE RATES WITH MODIFIER
+	-- WHY CANT YOU CHANGE CONSUMABLE RATES WITH MODIFIER
 	calculate = function(self, context)
 		if context.setting_blind and not G.GAME.may_xanthiosite_apllied then
 			G.GAME.planet_rate = 0
@@ -493,7 +490,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Placheite Stake',
 		text = {
-			'{X:money,C:white}X0.85${} when a',
+			'{X:money,C:white}X0.95${} when a',
 			'{C:green}Booster Pack{} is {C:attention}opened{}'
 		},
 		sticker = {
@@ -512,7 +509,7 @@ SMODS.Stake {
 	above_stake = 'may_xanthiosite',
 	calculate = function(self, context)
 		if context.open_booster then
-			may.hypermoney(0, 0.85, false)
+			may.hypermoney(0, 0.95, false)
 		end
 	end,
 	shiny = true,
@@ -524,8 +521,8 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Jacinth Stake',
 		text = {
-			'When {C:attention}Big Blind{} is {C:attention}selected{}',
-			'create and shuffle {C:attention}2{} random',
+			'When {C:attention}Big Blind{} is selected',
+			'create and shuffle a random',
 			'{C:mult}unmodified{} {C:attention}playing cards{} into',
 			'your {C:attention}deck{}',
 		},
@@ -545,7 +542,7 @@ SMODS.Stake {
 	above_stake = 'may_placheite',
 	calculate = function(self, context)
 		if context.setting_blind and G.GAME.blind:get_type() == 'Big' then
-			for i=1, 2, 1 do
+			for i = 1, 1, 1 do
 				G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.1, func = function()
 					local new = create_playing_card(nil, G.play, nil, i ~= 1, {G.C.SECONDARY_SET.Planet})
 					new:juice_up()
@@ -573,8 +570,8 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Malachite Stake',
 		text = {
-			'When {C:attention}Boss Blind{} is {C:attention}selected{},',
-			'{C:mult}lose{} 1 {C:attention}empty Joker Slot{}'
+			'When {C:attention}Boss Blind{} is selected,',
+			'{C:mult}lose{} 1 empty {C:attention}Joker Slot{}'
 		},
 		sticker = {
 			name = 'Malachite Sticker',
@@ -636,7 +633,7 @@ SMODS.Stake {
 		name = 'Moonstone Stake',
 		text = {
 			'{C:mult}Fixed{} {C:green}1 in 10{} chance',
-			'to {C:mult}exit{} the {C:green}shop{} {C:attention}after rerolling{}'
+			'to {C:mult}exit{} the {C:green}shop{} after {C:attention}rerolling{}'
 		},
 		sticker = {
 			name = 'Moonstone Sticker',
@@ -696,7 +693,7 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Beryl Stake',
 		text = {
-			'{C:attention}Blind requirements{} are increased',
+			'{C:attention}Blind Size{} is increased',
 			'by {X:attention,C:white}X1.1{} after scoring'
 		},
 		sticker = {
@@ -732,8 +729,8 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Azurite Stake',
 		text = {
-			'You can {C:mult}only select{}',
-			'{C:attention}1 card{} from any {C:green}Booster Pack{}',
+			'You can {C:mult}only{} select',
+			'{C:attention}1{} card from any {C:attention}Booster Pack{}',
 		},
 		sticker = {
 			name = 'Azurite Sticker',
@@ -763,10 +760,8 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Pink Diamond Stake',
 		text = {
-			'{C:dark_edition,E:2,u:dark_edition}Diamond Stake{}',
-			'  ',
-			'{C:attention}Randomize{} played {C:attention}cards after scoring{}',
-			'{C:inactive}Suit and rank only{}'
+			'{C:attention}Randomize{} played {C:attention}cards{} after scoring',
+			'{C:inactive}Suit and Rank only{}'
 		},
 		sticker = {
 			name = 'Pink Diamond Sticker',
@@ -796,8 +791,6 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Yellow Diamond Stake',
 		text = {
-			'{C:dark_edition,E:2,u:dark_edition}Diamond Stake{}',
-			'  ',
 			'{C:attention}Shuffle{} all {C:attention}Jokers{}',
 			'{C:attention}before scoring{}'
 		},
@@ -832,8 +825,6 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'Black Diamond Stake',
 		text = {
-			'{C:dark_edition,E:2,u:dark_edition}Diamond Stake{}',
-			'  ',
 			'{C:attention}Skipping{} a {C:green}Booster Pack{}',
 			'{C:mult}removes{} all {C:attention}other{} {C:green}Booster Packs{}',
 			'and {C:green}Vouchers{} from current shop'
@@ -871,11 +862,9 @@ SMODS.Stake {
 	loc_txt = {
 		name = 'White Diamond Stake',
 		text = {
-			'{C:dark_edition,E:2,u:dark_edition}Diamond Stake{}',
-			'  ',
-			'{C:attention}Using{} a {C:attention}consumable{} {C:mult}removes{}',
-			'all {C:attention}other held consumables{} of',
-			'the {C:attention}same consumable type{}'
+			'Using a {C:attention}Consumable{} {C:mult}removes{}',
+			'all other held {C:attention}Consumables{} of',
+			'the same {C:attention}Consumable{} type'
 		},
 		sticker = {
 			name = 'White Diamond Sticker',

@@ -24,7 +24,7 @@ payload = '''
 		"Mr. Nacho exists in real life, and is a bag of cheap tortilla chips from a German discount hypermarket.", 
 		"AAAA was the first Joker added to Mayhem, and used to be Uncommon.", 
 		"Mayhem was supposed to be vanilla+, and was called Stupidum.", 
-		"Universal Collapse has had 7 sprites in its history, 3 of which were never actually added.",
+		"Universal Collapse has had 7 sprites in its history, 3 of which were never actually implemented.",
 		"If you like Mayhem's music, you should check out Balatro XD Mods OST on the repository.",
 		"Update 0.0.2 alone took 2 months to develop, and practically doubled the mod.",
 		"1.0.0 is actually 0.0.3, however I changed the versioning system. It also took 4 months to develop.",
@@ -65,7 +65,6 @@ payload = '''
 		"Mayhem used to have a 2nd, much more broken gameset called Eternum. It was removed since it sucked.",
 		"The 2nd Transcendence ambiance has been unchanged since launch, minus a few small changes.",
 		"Endless Mode used to activate instantly when selecting a Blind after Ante 9; the Voucher didn't exist.",
-		"Mayhem had BOOK OF SHADOWS cross-mod in the pre-release days.",
 		"I found Alptraum in the Geometry Dash audio library.", 
 		"There was a Tag in in the 0.0.2 versions that literally gave you a Perishable lategame Joker for free.", 
 		"Genesis used to multiply your Ante. That was removed since it made the mod practically impossible.", 
@@ -96,10 +95,11 @@ payload = '''
 		local font = love.graphics.getFont()
 		local textWidth = font:getWidth(text)
 		local textHeight = font:getHeight()
-		love.graphics.print(text, rectX+rectWidth/2, rectY+rectHeight/2, 0, size, size, textWidth/2, textHeight/2)
+		love.graphics.print(text, rectX+rectWidth / 2, rectY+rectHeight / 2, 0, size, size, textWidth / 2, textHeight / 2)
 	end 
 	
-	centered_text(0, -65, realw, realh, "MAYHEM", 1)
+	centered_text(0, -125, realw, realh, "Mayhem Legacy", 1)
+	centered_text(0, -65, realw, realh, "Thank you for everything.", 1) 
 	centered_text(0, 120, realw, realh, (MAY_fun_fact or "ERROR (something actually broke, please report this)") , 1)
 '''
 match_indent = true
@@ -126,7 +126,7 @@ if not may then
 		MAYHEM: Unidentified installation error. Please make sure that Mayhem and its dependencies are installed correctly.
 		Here are some other possible causes:
 		- Unsupported Steamodded version. Make sure Steamodded is on a stable and supported version. It is recommended you use the version packaged in the Dependencies ZIP on Mayhem's release page.
-		- Nested folders. Your Mods folder should contain folders which then contain the files for each mod. Do not install mods in the following way: Mods/Mayhem 1.4.0/Mayhem/...; this is wrong and will result in a crash. 
+		- Nested folders. Your Mods folder should contain folders which then contain the files for each mod. Do not install mods in the following way: Mods/Mayhem Legacy/Mayhem Legacy/...; this is wrong and will result in a crash. 
 		- Unsupported Lovely version. Make sure Lovely Injector is up to date. 
 		- Leftover ZIP files. Steamodded can load mods from ZIP files, so make sure you haven't left any ZIP files in your mods folder. 
 		- A mod may have interfered with Mayhem on launch or is a stated conflict. Please remove any mods you might consider problematic. 

@@ -7,7 +7,7 @@ SMODS.Consumable {
 		name = 'EASTER_EGG',
 		text = {
 			{
-				"Create {C:attention}#1# random{} {X:mult,C:white}Rare{} {C:attention}Joker{}",
+				"Create {C:attention}#1#{} random {X:mult,C:white}Rare{} {C:attention}Joker{}",
 				"if you have used {C:attention}#2#{} {C:money}Yotta Cards{} this run,",
 				"then {C:attention}increase{} {C:mult}requirement{} by {X:retrocards,C:white}X#3#{}", 
 				may.pager(55),
@@ -287,7 +287,7 @@ SMODS.Consumable {
 		text = {
 			{
 				"Create {C:attention}#1#{} {C:dark_edition}Negative{} copies of",
-				"the {C:attention}last consumable{} {C:money}sold{} this run", 
+				"the last {C:attention}Consumable{} {C:money}sold{} this run", 
 				"with {C:mult}$0{} {C:money}sell value{}", 
 				"if you have {C:mult}skipped{} {C:attention}#2# Booster Packs{},", 
 				"then {C:attention}increase{} {C:mult}requirement{} by {X:retrocards,C:white}X#3#{}", 
@@ -387,7 +387,7 @@ SMODS.Consumable {
 			{
 				"Gives all {C:purple}Poker Hands{} "..may.hyp(4, 'chips', "#8##1#").." Chips",
 				"if you have used {C:attention}#2#{} copies of", 
-				"{C:tarot}The Wheel of Fortune{} used this run,",
+				"{C:tarot}The Wheel of Fortune{} this run,",
 				"then {C:attention}increase{} {C:mult}requirement{} by {X:retrocards,C:white}X#3#{}", 
 				may.pager(55),
 				"{C:inactive}#4# WoFs used this run{}", 
@@ -452,7 +452,7 @@ SMODS.Consumable {
 		name = 'G{s:1.3}LIT{}CH{s:0.7}HH{}{s:1.3}CH{}',
 		text = {
 			{
-				"Create {C:attention}#1# random{} playing cards",
+				"Create {C:attention}#1#{} random playing cards",
 				"with {C:dark_edition}ERROR Seal{} and shuffle them into your deck", 
 				"if you have used {C:attention}#2#{} {C:retrocards}Retro Cards{} this run,", 
 				"then {C:attention}increase{} {C:mult}requirement{} by {X:retrocards,C:white}X#3#{}", 
@@ -534,7 +534,7 @@ SMODS.Consumable {
 		name = 'WRONG_WARP',
 		text = {
 			{
-				"Create {C:attention}#1# random Tags{}",
+				"Create {C:attention}#1#{} random {C:attention}Tags{}",
 				"if you have {C:attention}skipped #2#{} Blinds,", 
 				"then {C:attention}increase{} {C:mult}requirement{} by {X:retrocards,C:white}X#3#{}", 
 				may.pager(55),
@@ -663,7 +663,7 @@ SMODS.Consumable {
 		name = 'BOSSFIGHT',
 		text = {
 			{
-				"Gives {C:attention}#1# Ethereal Tags{}",
+				"Gives {C:attention}#1#{} {C:spectral}Ethereal Tags{}",
 				"if you have {C:green}defeated{} {C:attention}#2# Boss Blinds{},",
 				"then {C:attention}increase{} {C:mult}requirement{} by {X:retrocards,C:white}X#3#{}", 
 				may.pager(55),

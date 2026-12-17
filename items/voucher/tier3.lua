@@ -85,8 +85,8 @@ SMODS.Voucher {
 		name = "Quasar",
 		text = {
 			{
-				"{C:attention}Quintuple{} the {C:may_demiurgic}Level{} {C:purple}Mult & Chips{}",
-				"of {C:attention}all{} {C:purple}Poker Hands{}",
+				"{C:purple}Poker Hands{} gain {X:may_score,C:white}X1.02{} Score", 
+				"when {C:planet}leveled up{}"
 			},
 			{
 				"{C:inactive,E:1}Art by zikir8{}"
@@ -99,17 +99,11 @@ SMODS.Voucher {
 	cost = 15,
 	unlocked = true,
 	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = { key = "may_level_multchips_tutorial", set = "Other" }
-		return { vars = {} }
+		may.tut_tip(info_queue, 'hand_score')
 	end,
-	redeem = function(self, card)
-		may.hand_lvl_multchips_all(card, false, {0, 5}, {0, 5})
-		may.ch()
-		may.refresh_score_operator()
-	end, 
-	unredeem = function(self, card)
-		may.hand_lvl_multchips_all(card, false, {0, 0.2}, {0, 0.2})
-		may.ch()
-		may.refresh_score_operator()
-	end 
+	calculate = function(self, card, context)
+		if context.level_up_hand and to_big(context.amount) > to_big(0) then
+			may.hand_mod_score(context.other_card, context.hand, context.instant, 0, 1.02 ^ context.amount)
+		end
+	end
 }

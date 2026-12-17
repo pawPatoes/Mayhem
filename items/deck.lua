@@ -5,7 +5,7 @@ SMODS.Back {
 	key = "orange_deck",
 	atlas = 'deck',
 	pos = { x = 2, y = 1 },
-	config = {hand_size = 1},
+	config = { hand_size = 1 },
 	loc_txt = {
 		name = "Orange Deck",
 		text = {
@@ -19,7 +19,7 @@ SMODS.Back {
 	key = "purple_deck",
 	atlas = 'deck',
 	pos = { x = 0, y = 2 },
-	config = {choices = 1},
+	config = { choices = 1 },
 	loc_txt = {
 		name = "Purple Deck",
 		text = {
@@ -37,11 +37,11 @@ SMODS.Back {
 	key = "pink_deck",
 	atlas = 'deck',
 	pos = { x = 4, y = 1 },
-	config = {size = 0.8},
+	config = { size = 0.8 },
 	loc_txt = {
 		name = "Pink Deck",
 		text = {
-			"{X:attention,C:white}X0.8{} Blind size"
+			"{X:attention,C:white}X0.8{} Blind Size"
 		},
 	},
 	apply = function(self)
@@ -71,12 +71,12 @@ SMODS.Back {
 	key = "brown_deck",
 	atlas = 'deck',
 	pos = { x = 1, y = 0 },
-	config = {mult = 5},
+	config = { mult = 5 },
 	loc_txt = {
 		name = "Brown Deck",
 		text = {
 			"Playing cards give {C:mult}+Mult{}", 
-			"equal to {X:attention,C:white}20%{} of their", 
+			"equal to {X:attention,C:white}X0.2{} their", 
 			"{C:attention}Nominal Chips{} when scored"
 		},
 	},
@@ -120,7 +120,7 @@ SMODS.Back {
 	key = "turquoise_deck",
 	atlas = 'deck',
 	pos = { x = 3, y = 2 },
-	config = {discount = 25},
+	config = { discount = 25 },
 	loc_txt = {
 		name = "Turquoise Deck",
 		text = {
@@ -172,7 +172,7 @@ SMODS.Back {
 		name = "Monochrome Deck",
 		text = {
 			"Start run with {C:attention}2{} {C:dark_edition,T:e_negative}Negative{}",
-			"copies of a {C:attention}random{} {X:green,C:white}Uncommon{} {C:attention}Joker{}"
+			"copies of a random {X:green,C:white}Uncommon{} {C:attention}Joker{}"
 		},
 	},
 	apply = function(self)
@@ -205,37 +205,114 @@ SMODS.Back {
 			"{X:attention,C:white}X1.65{} Blind Size"
 		},
 	}, 
-}
-
---[[SMODS.Back {
-	name = "AAAA Deck",
-	key = "aaaa_deck",
-	atlas = 'joker1',
-	pos = { x = 4, y = 5 },
-	config = {rank = 'Ace'},
-	loc_txt = {
-		name = "AAAA Deck",
-		text = {
-			"Start run with {C:attention,T:j_may_aaaa}AAAA{}",
-			"and a deck of only {C:attention}Aces{}",
-		},
-	},
 	apply = function(self)
-		G.E_MANAGER:add_event(Event({func = function()
-			for k, v in ipairs(G.playing_cards) do
-				assert(SMODS.change_base(v, nil, self.config.rank))
-			end
-		return true end}))
-		G.E_MANAGER:add_event(Event({func = function()
-			local card2 = create_card('Joker', G.jokers, nil, nil, nil, nil, 'j_may_aaaa', 'may_aaaa_deck')
-			G.jokers:emplace(card2)
-			card2:add_to_deck()
-			play_sound('holo1')
-		return true end}))
+		G.GAME.starting_params.ante_scaling = G.GAME.starting_params.ante_scaling * self.config.size_mod
 	end
 }
 
 SMODS.Back {
+	name = "AAAA Deck",
+	key = "aaaa_deck",
+	atlas = 'deck',
+	pos = { x = 3, y = 3 },
+	loc_txt = {
+		name = "AAAA Deck",
+		text = {
+			"Starting deck is composed of", 
+			"{C:attention}10{} Aces of {C:spades}Spades{}", 
+			"{X:attention,C:white}X4.4{} Blind Size",
+		},
+	},
+	mayday_2026 = true,
+	apply = function(self)
+		G.E_MANAGER:add_event(Event({func = function()
+			G.GAME.starting_params.ante_scaling = G.GAME.starting_params.ante_scaling * 4.4
+			for k, v in ipairs(G.playing_cards) do
+				assert(SMODS.destroy_cards(v, { instant = true })) 
+			end
+		return true end}))
+		for i = 1, 10 do 
+			G.E_MANAGER:add_event(Event({func = function()
+				SMODS.add_card({ set = 'Base', rank = 'Ace', suit = 'Spades', area = G.deck })
+			return true end})) 
+		end
+	end
+}
+
+SMODS.Back {
+	name = "Anniversary Deck",
+	key = "anniversary_deck",
+	atlas = 'deck',
+	pos = { x = 4, y = 3 },
+	config = { joker_slot = 3 }, 
+	loc_txt = {
+		name = "Anniversary Deck",
+		text = {
+			"{C:attention}+3{} Joker Slots", 
+			"{C:attention}Blind Sizes{} are increased by {X:may_col_huge_operator_alt,C:white}+#1#1{}", 
+			"per {C:mult}empty{} {C:attention}Joker Slot{} after Round {C:attention}6{}", 
+			"Create a copy of {C:attention,T:j_may_anniversary_cake}Anniversary Cake{}", 
+			"when {C:attention}Boss Blind{} is defeated",
+			"{C:inactive}Does not require room{}",
+		},
+	},
+	mayday_2026 = true,
+	loc_vars = function(self, info_queue, card)
+		info_queue = info_queue or {}
+		may.tut_tip(info_queue, 'global_op')
+		return { vars = { '{G}' } }
+	end, 
+	calculate = function(self, back, context)
+		if context.end_of_round and context.game_over == false and context.main_eval and context.beat_boss then 
+			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+				local card2 = SMODS.add_card({ key = 'j_may_anniversary_cake' })
+				play_sound('may_cake_activate')
+				card2:juice_up(0.3, 0.5)
+			return true end}))
+		end
+		if context.setting_blind and G.GAME.round >= 6 then 
+			if G.GAME.round == 6 then
+				may.a('Blind Size increase activated!', '4', 1, may.C.score, 'may_instability_threshold')
+			end 
+			if #G.jokers.cards < G.jokers.config.card_limit then
+				G.GAME.blind.chips = to_big(G.GAME.blind.chips):arrow(may.global_op(), 1 + (G.jokers.config.card_limit - #G.jokers.cards)) 
+				G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+			end
+		end
+	end
+}
+
+SMODS.Back {
+	name = "Power Deck",
+	key = "power_deck",
+	atlas = 'deck',
+	pos = { x = 5, y = 1 },
+	loc_txt = {
+		name = "Power Deck",
+		text = {
+			"Base {C:purple}Chips & Mult{}", 
+			"are increased by", 
+			may.hyp(4, 'multchips', '#1#'), 
+			"{C:inactive,s:0.7}No effect if Ante is negative{}"
+		},
+	},
+	mayday_2026 = true,
+	loc_vars = function(self, info_queue, card)
+		info_queue = info_queue or {}
+		may.tut_tip(info_queue, 'global_op')
+		return { vars = { '{G}(1 + Ante X 0.2)' } }
+	end, 
+	calculate = function(self, back, context)
+		if context.initial_scoring_step and G.GAME.round_resets.ante > 0 then 
+			return {
+				hyper_chips = {may.global_op(), 1 + (G.GAME.round_resets.ante * 0.2)}, 
+				hyper_mult = {may.global_op(), 1 + (G.GAME.round_resets.ante * 0.2)},
+			}
+		end
+	end
+}
+
+--[[SMODS.Back {
 	name = "Osmium deck",
 	key = "osmium_deck",
 	atlas = 'placeholder',
@@ -256,7 +333,7 @@ SMODS.Back {
 			G.consumeables:change_size(-3)
 		return true end}))
 	end,
-}]]
+}
 
 SMODS.Back {
 	name = "Centurion Deck",
@@ -267,14 +344,8 @@ SMODS.Back {
 	loc_txt = {
 		name = "Centurion Deck",
 		text = {
-			"Start run with {C:attention,T:v_may_increment}Increment{},",
-			"{C:attention,T:v_may_increase}Increase{}, {C:attention,T:v_may_stardust}Stardust{}",
-			"and {C:attention,T:v_may_meteor}Meteor{}",
-			"All {C:purple}Poker Hands{} start at",
-			"{C:planet}Level{} {C:attention}3{} and with",
-			"{X:purple,C:white}X2{} Mult & Chips",
-			"{X:attention,C:white}X10{} {C:attention}Boss Blind{} Size",
-		},
+			"Mr. Tee Bee Ay", 
+		} 
 	},
 	apply = function(self)
 		G.E_MANAGER:add_event(Event({func = function()
@@ -294,7 +365,7 @@ SMODS.Back {
 			delay(0.4)
 		end
 	end
-}
+}]] 
 
 SMODS.Back {
 	name = "Phantasm Deck",
@@ -367,11 +438,11 @@ SMODS.Back {
 	loc_txt = {
 		name = "Iron Deck",
 		text = {
-			"{C:mult}-1 Discard{}", 
+			"{C:mult}-1{} Discard", 
 			"{C:purple}Poker Hands{} formed", 
-			"with {C:attention}at least 5 cards{}", 
+			"with at least {C:attention}5{} cards", 
 			"start with {X:purple,C:white}X3{}", 
-			"{C:may_demiurgic}Level{} Mult & Chips"
+			"{C:may_demiurgic}Level{} Chips & Mult"
 		},
 	},
 	apply = function(self)
@@ -438,8 +509,8 @@ SMODS.Back {
 	loc_txt = {
 		name = "Twilight Deck",
 		text = {
-			"{C:purple}+2 Card Selection Limit{}",
-			"and {C:attention}+2 Hand size{}", 
+			"{C:purple}+2{} Card Selection Limit",
+			"and {C:attention}+2{} Hand Size", 
 			"{C:mult}Discard{} all cards {C:attention}held{}", 
 			"{C:attention}in hand{} after scoring",
 		},
@@ -490,12 +561,12 @@ SMODS.Back {
 	end
 }]] 
 
-SMODS.Back {
+--[[SMODS.Back {
 	name = "Test Deck",
 	key = "test_deck",
 	atlas = 'deck',
 	pos = { x = 0, y = 0 },
-	config = { vouchers = { 'v_may_reconfigure', 'v_grabber' } },
+	config = { vouchers = { 'v_may_reconfigure', 'v_may_astronomy_5' } },
 	loc_txt = {
 		name = "Test Deck",
 		text = {
@@ -506,7 +577,7 @@ SMODS.Back {
 	},
 	apply = function(self)
 		G.E_MANAGER:add_event(Event({trigger = 'after',delay = 0.15,func = function() 
-			level_up_hand(nil, 'High Card', true, to_big(to_big(1e100):arrow(1, 10)):arrow(5005, to_big(to_big(1e100):arrow(1, 10))))
+			level_up_hand(nil, 'High Card', true, 1e25)
 			ease_dollars(9999)
 			--add_skill_xp(99999)
 			--for i = 1, 25 do 
@@ -515,11 +586,12 @@ SMODS.Back {
 			--end
 			SMODS.add_card({ key = 'j_may_acum' })
 			for i = 1, 5 do
-				SMODS.add_card({ key = 'c_may_erasure', area = G.consumeables })
-				SMODS.add_card({ key = 'c_aura' })
-				SMODS.add_card({ key = 'c_talisman' })
-				SMODS.add_card({ key = 'c_may_pickaxe' })
+				SMODS.add_card({ key = 'c_may_paladin', area = G.consumeables })
+				SMODS.add_card({ key = 'c_may_hoxxes' })
+				SMODS.add_card({ key = 'c_may_reign', area = G.consumeables })
+				SMODS.add_card({ key = 'c_tower' })
 			end
 		return true end})) 
+		may.hand_multchips_all(card, nil, false, nil, {2, 11})
 	end, 
-}
+}]] 

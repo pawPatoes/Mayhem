@@ -5,7 +5,7 @@
 -- Inspired by POLTERWORX, no code used however
 function may.cosmetic_score_operator(text, color, sound, no_juice)
 	-- man
-	local op = G.HUD:get_UIE_by_ID('hand_text_area').children[1].children[2].UIBox:get_UIE_by_ID('hand_operator_container').children[1] 
+	local op = G.HUD:get_UIE_by_ID('hand_operator_container').children[1] 
 	G.E_MANAGER:add_event(Event({trigger = 'immediate', func = function()
 	    G.GAME.may_cosmetic_op = true
 		if text then
@@ -49,7 +49,7 @@ function may.refresh_score_operator(delay, immediate)
 		G.E_MANAGER:add_event(Event({delay = f_delay, trigger = 'immediate', func = function()
 			if G.GAME.may_cosmetic_op then
 			    play_sound('button', 1.1, 0.75)
-			    G.HUD:get_UIE_by_ID('hand_text_area').children[1].children[2].UIBox:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(0.8, 0.5)
+			    G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(0.8, 0.5)
 			    G.GAME.may_cosmetic_op = nil
 			    G.FUNCS.SMODS_scoring_calculation_function(G.HUD:get_UIE_by_ID('hand_text_area'))
                 G.HUD:get_UIE_by_ID('hand_operator_container').UIBox:recalculate()
@@ -625,7 +625,7 @@ function SMODS.set_scoring_calculation(key)
 			play_sound('may_demitrigger', 1, 0.85)
 		end
 		-- man
-	    G.HUD:get_UIE_by_ID('hand_text_area').children[1].children[2].UIBox:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(0.8, 0.5)
+	    G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(0.8, 0.5)
     return true end}))
 end
 
@@ -670,12 +670,12 @@ end
 -- Description buttons
 G.FUNCS.may_open_repo = function(e)
 	play_sound('cardFan2', 1, 0.75)
-	love.system.openURL("https://codeberg.org/balatromayhem/mayhem")
+	love.system.openURL("https://codeberg.org/balatromayhem/mayhemlegacy")
 end
 
 G.FUNCS.may_open_latest_version = function(e)
 	play_sound('cardFan2', 1, 0.75)
-	love.system.openURL("https://codeberg.org/balatromayhem/mayhem/releases/latest")
+	love.system.openURL("https://codeberg.org/balatromayhem/mayhemlegacy/releases/latest")
 end
 
 G.FUNCS.may_open_wiki = function(e)
@@ -685,19 +685,21 @@ end
 
 G.FUNCS.may_open_discord = function(e)
 	play_sound('cardFan2', 1, 0.75)
-	love.system.openURL("https://discord.gg/esrGbYWHEQ")
+	love.system.openURL("https://discord.gg/ZSN4m8KX6N")
 end
 
 -- Adds a tutorial tooltip to info_queue
 function may.tut_tip(queue, key, extras)
+	if key == 'instability' then
+		may.tut_tip(queue, 'global_op')
+		extras = extras or {'{G}', (G.GAME.may_instability_operand or 0.05), 'Run Info'}
+	end 
 	queue[#queue + 1] = { key = "may_"..key.."_tutorial", set = "Other", vars = extras }
 end
 
--- Adds a fusion tooltip to info_queue
+-- Deprecated
 function may.fuse_tip(queue, key, extras)
-	if G.GAME and not G.title_top then 
-		queue[#queue + 1] = { key = "may_"..key.."_fusion_tip", set = "Other", vars = extras }
-	end
+	return
 end
 
 function may.get_operator_text_hand_ui()

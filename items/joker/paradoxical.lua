@@ -40,10 +40,6 @@ SMODS.Joker {
 				may.pager(), 
 				"Must {C:attention}own{} this Joker for {C:attention}5{} {C:inactive}(#7#){} Rounds to {C:attention}fuse{} it", 
 				may.pager(), 
-				"{X:may_col_huge_operator_alt,C:white}+#3#0.1{} Blind Size per {C:may_instability}Instability{}", 
-				may.pager(), 
-				"{C:inactive}G = #6#{}",
-				may.pager(), 
 				"{C:inactive,s:0.7,E:1}#5#{}", 
 			}, 
 			may.add_fusion_text('many Jokers', 'more powerful counterparts', 'Varies'),
@@ -54,7 +50,7 @@ SMODS.Joker {
 		}
 	},
 	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = { key = "may_global_op_tutorial", set = "Other" }
+		may.tut_tip(info_queue, 'instability')
 		return { vars = { G.GAME.may_instability or 0, G.GAME.may_instability_threshold or 8, '{G}', G.GAME.may_instability_increase or 10, may.omniversal_catalyst_messages[math.random(#may.omniversal_catalyst_messages)], may.global_op(), math.max(0, 5 - card.ability.extra.rounds) } }
 	end,
 	config = { extra = { rounds = 0 } },
@@ -71,10 +67,6 @@ SMODS.Joker {
 	indestructible = true,
 	pos = { x = 5, y = 4 },
 	cost = 100,
-	attributes = {
-		'hyperblindsize', 
-		'eblindsize'
-	}, 
 	calculate = function(self, card, context)
 		if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
 			card.ability.extra.rounds = card.ability.extra.rounds + 1
@@ -104,16 +96,15 @@ SMODS.Joker {
 		text = {
             {
 			    "{C:money}Selling{} {C:attention}Jokers{} gives", 
-				"{C:attention}all{} {C:purple}Poker Hands{} "..may.hyp(4, 'multchips', '#4##1#').." Chips & Mult", 
+				"{C:attention}all{} {C:purple}Poker Hands{} "..may.hyp(4, 'multchips', '#3##1#').." Chips & Mult", 
 				may.pager(60),
                 "Held copies of {C:may_paradoxical}Omniversal Catalyst{} give", 
-                may.hyp(4, 'multchips', '#4##2#').." Chips & Mult", 
+                may.hyp(4, 'multchips', '#3##2#').." Chips & Mult", 
 				may.pager(60),
                 "At {C:attention}the end of round{}, add {C:may_instability}Instability{}", 
 				"to {C:attention}both operands{}", 
 				may.pager(60),
-				"{C:inactive}Instability is currently #3#{}", 
-				"{C:inactive}G = #5#{}", 
+				"{C:inactive}G = #4#{}", 
 				may.pager(60), 
                 "{C:inactive,E:1,s:0.7}i am evil now{}"
             }, 
@@ -146,7 +137,7 @@ SMODS.Joker {
 	endless = true, 
 	loc_vars = function(self, info_queue, card)
         info_queue[#info_queue + 1] = G.P_CENTERS.j_may_omniversal_catalyst
-		return { vars = { card.ability.extra.hyper_multchips, card.ability.extra.hyper_multchips2, (G.GAME.may_instability or 0), '{G}', may.global_op() } }
+		return { vars = { card.ability.extra.hyper_multchips, card.ability.extra.hyper_multchips2, '{G}', may.global_op() } }
 	end,
 	calculate = function(self, card, context)
 		if context.selling_card and context.card.ability.set == "Joker" and not context.blueprint then 

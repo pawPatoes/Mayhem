@@ -135,7 +135,7 @@ SMODS.Enhancement {
 		name = 'Overgrown Card',
 		text = {
 			{
-				"Apply a {C:attention}random{} {C:dark_edition}Edition{}", 
+				"Apply a random {C:dark_edition}Edition{}", 
 				"to this card", 
 				"when it is {C:attention}discarded{}",
 				"then {C:mult}remove{} this {C:dark_edition}Enhancement{}",
@@ -168,7 +168,7 @@ SMODS.Enhancement {
 	loc_txt = {
 		name = 'Platinum Card',
 		text = {
-			"{C:money}+0.1{} Interest at the", 
+			"{C:money}+1{} Interest Cap at the", 
             "end of round",
             "if {C:attention}held in hand{}",
 		}
@@ -184,7 +184,14 @@ SMODS.Enhancement {
 	end,
 	calculate = function(self, card, context)
 		if context.playing_card_end_of_round and context.cardarea == G.hand then
-			may.ease_interest(-1, 0.1)
+			return {
+				card = card, 
+				message = '+1 Interest Cap', 
+				colour = G.C.MONEY,
+				func = function()
+					may.ease_interest_cap(-1, 1)
+				end 
+			} 
 		end
 	end,
     in_pool = function(self, args)
@@ -267,8 +274,8 @@ SMODS.Enhancement {
 		name = 'Cardboard Card',
 		text = {
             {
-			    "If {C:attention}held in hand{} after hand is played, {C:attention}give{} all {C:attention}other{}",
-			    "{C:attention}Cardboard{} cards {C:attention}held in hand{}",
+			    "If {C:attention}held in hand{} after hand is played, give all other",
+			    "{C:dark_edition}Cardboard Cards{} {C:attention}held in hand{}",
 			    "{C:chips}+Chips{} equal to {X:green,C:white}X3{} their {C:attention}Nominal Chips{}"
             }, 
             {
@@ -381,9 +388,8 @@ SMODS.Enhancement {
 		name = 'Geometric Card',
 		text = {
             {
-			    "Gives a quarter of the {C:attention}square-root{}", 
-                "of played {C:purple}Poker Hand{} {C:planet}level{}", 
-                "as {X:mult,C:white}XMult{}"
+			    "Gives {X:mult,C:white}XMult{} equal to", 
+				"{X:mult,C:white}#1#{}"
             }, 
             {
                 '{C:inactive,E:1}Art by HuyCorn{}'
@@ -395,10 +401,13 @@ SMODS.Enhancement {
 	weight = 0.25,
 	discovered = true,
 	atlas = 'enhancement',
+	loc_vars = function(self, info_queue, card)
+		return { vars = { '(played hand level ^ 0.1)' } }
+	end,
 	calculate = function(self, card, context)
 		if context.cardarea == G.play and context.main_scoring then
 			return {
-				x_mult = math.sqrt(G.GAME.hands[context.scoring_name].level) * 0.25
+				x_mult = G.GAME.hands[context.scoring_name].level ^ 0.1
 			}
 		end
 	end
@@ -412,7 +421,7 @@ SMODS.Enhancement {
 			'{C:money}+$5{} per held', 
             '{C:mult}non-{}{C:dark_edition}Negative{} {C:purple}Tarot Card{}', 
 			'before scoring if {C:attention}card{} scores',
-            '{C:inactive}Currently +$#1#{}'
+            '{C:inactive}Currently{} {C:money}+$#1#{}'
 		}
 	},
 	pos = { x = 12, y = 0 },

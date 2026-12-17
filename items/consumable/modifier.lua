@@ -5385,7 +5385,7 @@ SMODS.Consumable {
 			{
 				"Each card with {C:dark_edition}ERROR Seal{}", 
 				"{C:attention}held in hand{} gives", 
-				"{C:may_ethereal,E:1}unknown{} bonuses",
+				"{C:may_ethereal,E:1}random{} bonuses",
 				"{C:inactive}Currently #1# ????s{}",
 			}, 
 		}

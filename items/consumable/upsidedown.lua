@@ -14,7 +14,8 @@ SMODS.Consumable {
 			{
 				"{C:mult}Destroy{} all owned {C:attention}copies{} of most",
 				"{C:attention}recently used{} {C:tarot}Tarot Card{}",
-				"{C:money}+$#1#{} {C:attention}per{} destroyed {C:attention}card{}",
+				may.pager(),
+				"{C:money}+$#1#{} per {C:mult}destroyed{} {C:attention}card{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -32,6 +33,27 @@ SMODS.Consumable {
 	soul_rate = 0,
 	upsd_base = 'c_fool',
 	loc_vars = function(self, info_queue, card)
+		local fool_c = G.GAME.last_tarot and G.P_CENTERS[G.GAME.last_tarot] or nil
+        local last_tarot = fool_c and localize { type = 'name_text', key = fool_c.key, set = fool_c.set } or localize('k_none')
+        local colour = not fool_c and G.C.RED or G.C.SECONDARY_SET.upside_down_tarots
+        if fool_c then
+            info_queue[#info_queue + 1] = fool_c
+        end
+        local main_end = {
+            {
+                n = G.UIT.C,
+                config = { align = "bm", padding = 0.02 },
+                nodes = {
+                    {
+                        n = G.UIT.C,
+                        config = { align = "m", colour = colour, r = 0.05, padding = 0.05 },
+                        nodes = {
+                            { n = G.UIT.T, config = { text = ' ' .. last_tarot .. ' ', colour = G.C.UI.TEXT_LIGHT, scale = 0.3, shadow = true } },
+                        }
+                    }
+                }
+            }
+        }
 		return { vars = { card.ability.extra.dollars } }
 	end,
 	can_use = function(self, card)
@@ -66,7 +88,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Remove{} {C:attention}Lucky{} {C:dark_edition}Enhancement{} from",
-				"{C:attention}all cards held in hand{}",
+				"all cards {C:attention}held in hand{}",
+				may.pager(),
 				"{C:attention}Affected{} cards gain {C:money}+$#1#{}"
 			},
 			{
@@ -75,7 +98,7 @@ SMODS.Consumable {
 		}
 	},
 	pos = { x = 8, y = 5 },
-	config = { extra = { dollars = 3, target_enhancement = 'm_lucky' } },
+	config = { extra = { bonus = 3, target_enhancement = 'm_lucky' } },
 	atlas = 'upside_down',
 	cost = 6,
 	unlocked = true,
@@ -85,7 +108,8 @@ SMODS.Consumable {
 	soul_rate = 0,
 	upsd_base = 'c_magician',
 	loc_vars = function(self, info_queue, card)
-		return { vars = { card.ability.extra.dollars } }
+		info_queue[#info_queue + 1] = G.P_CENTERS[target_enhancement]
+		return { vars = { card.ability.extra.bonus } }
 	end,
 	can_use = function(self, card)
 		for k, v in pairs(G.hand.cards) do
@@ -120,7 +144,7 @@ SMODS.Consumable {
 			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.1, func = function() 
 				play_sound('may_permabonus', percent)
 				targets[i]:juice_up(0.3, 0.3)
-				targets[i].ability.perma_p_dollars = (targets[i].ability.perma_p_dollars or 0) + card.ability.extra.dollars
+				targets[i].ability.perma_p_dollars = (targets[i].ability.perma_p_dollars or 0) + card.ability.extra.bonus
 			return true end}))
 		end
 		for i=1, #targets, 1 do
@@ -266,7 +290,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Remove{} {C:attention}Mult{} {C:dark_edition}Enhancement{} from",
-				"{C:attention}all cards held in hand{}",
+				"all cards {C:attention}held in hand{}",
+				may.pager(),
 				"{C:attention}Affected{} cards gain {X:chips,C:white}+X#1#{} Chips"
 			},
 			{
@@ -284,7 +309,8 @@ SMODS.Consumable {
 	hidden = true,
 	soul_rate = 0,
 	upsd_base = 'c_empress', 
-	loc_vars = function(self, info_queue, card)
+	loc_vars = function(self, info_queue, card) 
+		info_queue[#info_queue + 1] = G.P_CENTERS[target_enhancement]
 		return { vars = { card.ability.extra.bonus } }
 	end,
 	can_use = function(self, card)
@@ -438,7 +464,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Remove{} {C:attention}Bonus{} {C:dark_edition}Enhancement{} from",
-				"{C:attention}all cards held in hand{}",
+				"all cards {C:attention}held in hand{}",
+				may.pager(),
 				"{C:attention}Affected{} cards gain {X:mult,C:white}+X#1#{} Mult"
 			},
 			{
@@ -457,6 +484,7 @@ SMODS.Consumable {
 	soul_rate = 0,
 	upsd_base = 'c_heirophant', 
 	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS[target_enhancement]
 		return { vars = { card.ability.extra.bonus } }
 	end,
 	can_use = function(self, card)
@@ -515,7 +543,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Remove{} {C:attention}Wild{} {C:dark_edition}Enhancement{} from",
-				"{C:attention}all cards held in hand{}",
+				"all cards {C:attention}held in hand{}",
+				may.pager(),
 				"{C:attention}Affected{} cards gain {X:mult,C:white}+X#1#{} {C:attention}held in hand{} Mult"
 			},
 			{
@@ -534,6 +563,7 @@ SMODS.Consumable {
 	soul_rate = 0,
 	upsd_base = 'c_lovers', 
 	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS[target_enhancement]
 		return { vars = { card.ability.extra.bonus } }
 	end,
 	can_use = function(self, card)
@@ -592,7 +622,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Remove{} {C:attention}Steel{} {C:dark_edition}Enhancement{} from",
-				"{C:attention}all cards held in hand{}",
+				"all cards {C:attention}held in hand{}",
+				may.pager(),
 				"{C:attention}Affected{} cards gain {C:mult}+#1#{} Mult"
 			},
 			{
@@ -611,6 +642,7 @@ SMODS.Consumable {
 	soul_rate = 0,
 	upsd_base = 'c_chariot', 
 	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS[target_enhancement]
 		return { vars = { card.ability.extra.bonus } }
 	end,
 	can_use = function(self, card)
@@ -669,7 +701,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Remove{} {C:attention}Glass{} {C:dark_edition}Enhancement{} from",
-				"{C:attention}all cards held in hand{}",
+				"all cards {C:attention}held in hand{}",
+				may.pager(),
 				"{C:attention}Affected{} cards gain {C:chips}+#1#{} Chips"
 			},
 			{
@@ -688,6 +721,7 @@ SMODS.Consumable {
 	soul_rate = 0,
 	upsd_base = 'c_justice', 
 	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS[target_enhancement]
 		return { vars = { card.ability.extra.bonus } }
 	end,
 	can_use = function(self, card)
@@ -785,7 +819,7 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Remove{} the {C:dark_edition}Edition{} of a",
-				"{C:attention}random Joker{}",
+				"random {C:attention}Joker{}",
 				"{C:money}+#1#{} Interest Cap"
 			},
 			{
@@ -840,7 +874,8 @@ SMODS.Consumable {
 		name = 'StrertS',
 		text = {
 			{
-				"{C:attention}Randomize ranks{} of all {C:attention}selected cards{}",
+				"{C:attention}Randomize ranks{} of all selected {C:attention}cards{}",
+				may.pager(),
 				"{C:attention}Most played{} {C:purple}Poker Hand{} gains {C:mult}+#1#{} Mult",
 				"{C:attention}per{} selected {C:attention}card{}",
 			},
@@ -860,6 +895,7 @@ SMODS.Consumable {
 	soul_rate = 0,
 	upsd_base = 'c_strength', 
 	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS[target_enhancement]
 		return { vars = { card.ability.extra.bonus } }
 	end,
 	can_use = function(self, card)
@@ -915,7 +951,7 @@ SMODS.Consumable {
 		name = 'HannaH MaM',
 		text = {
 			{
-				"{C:attention}Duplicate{} all {C:attention}selected playing cards{}",
+				"{C:attention}Duplicate{} all selected {C:attention}playing cards{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -956,10 +992,12 @@ SMODS.Consumable {
 		name = 'DeaeD',
 		text = {
 			{
-				"{C:attention}Randomize{} all {C:attention}suit and rank matching{} instances of a",
-				"{C:attention}selected playing{} card from full deck",
+				"{C:attention}Randomize{} all {C:attention}suit and rank{} matching instances of a",
+				"selected {C:attention}playing card{} from full deck",
+				may.pager(),
 				"{C:money}+$#1#{}",
-				"{C:inactive}Selected card must not be rankless or suitless{}",
+				may.pager(),
+				"{C:inactive}Selected card must not be rankless and/or suitless{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -1005,7 +1043,7 @@ SMODS.Consumable {
 				"the {C:money}sell value{} of a random {C:attention}Joker{},", 
 				"then earn the {C:money}sell value{} of", 
 				"all held {C:attention}Consumables{} {X:green,C:white}X#1#{} as {C:money}money{}",
-				"{C:inactive}Currently +$#2#{}"
+				"{C:inactive}Currently{} {C:money}+$#2#{}"
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -1063,7 +1101,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Remove{} {C:attention}Gold{} {C:dark_edition}Enhancement{} from",
-				"{C:attention}all cards held in hand{}",
+				"all cards {C:attention}held in hand{}",
+				may.pager(),
 				"{C:attention}Affected{} cards gain {X:chips,C:white}+X0.3{} {C:attention}held in hand{} Chips"
 			},
 			{
@@ -1082,6 +1121,7 @@ SMODS.Consumable {
 	soul_rate = 0,
 	upsd_base = 'c_devil', 
 	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS[target_enhancement]
 		return { vars = { card.ability.extra.bonus } }
 	end,
 	can_use = function(self, card)
@@ -1140,7 +1180,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Remove{} {C:attention}Stone{} {C:dark_edition}Enhancement{} from",
-				"{C:attention}all cards held in hand{}",
+				"all cards {C:attention}held in hand{}",
+				may.pager(),
 				"{C:attention}Affected{} cards gain {C:money}+#1#{} {C:attention}held in hand{} dollars"
 			},
 			{
@@ -1159,6 +1200,7 @@ SMODS.Consumable {
 	soul_rate = 0,
 	upsd_base = 'c_tower', 
 	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS[target_enhancement]
 		return { vars = { card.ability.extra.bonus } }
 	end,
 	can_use = function(self, card)
@@ -1217,8 +1259,9 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:attention}Randomize{} the {C:attention}suit{} of all",
-				"{C:attention}Diamond{} cards {C:attention}held in hand{}",
-				"Convert all {C:attention}other cards{} held in hand into {C:attention}Clubs{}"
+				"{C:diamonds}Diamond{} cards {C:attention}held in hand{}",
+				may.pager(),
+				"Convert all other {C:attention}cards{} held in hand into {C:clubs}Clubs{}"
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -1305,8 +1348,9 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:attention}Randomize{} the {C:attention}suit{} of all",
-				"{C:attention}Club{} cards {C:attention}held in hand{}",
-				"Convert all {C:attention}other cards{} held in hand into {C:attention}Hearts{}"
+				"{C:clubs}Club{} cards {C:attention}held in hand{}",
+				may.pager(),
+				"Convert all other {C:attention}cards{} held in hand into {C:hearts}Hearts{}"
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -1393,8 +1437,9 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:attention}Randomize{} the {C:attention}suit{} of all",
-				"{C:attention}Heart{} cards {C:attention}held in hand{}",
-				"Convert all {C:attention}other cards{} held in hand into {C:attention}Spades{}"
+				"{C:hearts}Heart{} cards {C:attention}held in hand{}",
+				may.pager(),
+				"Convert all other {C:attention}cards{} held in hand into {C:spades}Spades{}"
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -1481,7 +1526,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Destroy{} a {C:attention}random non-fusion Joker{}",
-				"Create {C:attention}#1# random{} {C:dark_edition}Negative{} {C:tarot}Tarot Cards{}"
+				may.pager(),
+				"Create {C:attention}#1#{} random {C:dark_edition}Negative{} {C:tarot}Tarot Cards{}"
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -1492,7 +1538,7 @@ SMODS.Consumable {
 	atlas = 'upside_down',
 	cost = 6,
 	unlocked = true,
-	config = { extra = { tarots = 4 } },
+	config = { extra = { tarots = 8 } },
 	discovered = true,
     no_grc = true,
 	hidden = true,
@@ -1543,8 +1589,9 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:attention}Randomize{} the {C:attention}suit{} of all",
-				"{C:attention}Spade{} cards {C:attention}held in hand{}",
-				"Convert all {C:attention}other cards{} held in hand into {C:attention}Diamonds{}"
+				"{C:spades}Spade{} cards {C:attention}held in hand{}",
+				may.pager(),
+				"Convert all other {C:attention}cards{} held in hand into {C:diamonds}Diamonds{}"
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -1652,7 +1699,7 @@ for k, v in pairs(may.upside_down_planets) do
 			text = {
 				{
 					"{C:mult}Level down{} {C:purple}#1#{}",
-					"{C:planet}Level up{} {C:purple}#2#{} by {C:attention}3{}",
+					"{C:planet}Level up{} {C:purple}#2#{} by {C:planet}+3{}",
 				},
 				{
 					"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -1707,7 +1754,8 @@ SMODS.Consumable {
 		name = "FamiimaF",
 		text = {
 			{
-				"{C:mult}Destroys{} all {C:attention}face cards{} held in {C:attention}hand{}",
+				"{C:mult}Destroys{} all {C:attention}face{} cards {C:attention}held in hand{}",
+				may.pager(),
 				"{C:attention}+1{} Hand Size",
 			},
 			{
@@ -1759,7 +1807,8 @@ SMODS.Consumable {
 		name = "GrrG",
 		text = {
 			{
-				"{C:mult}Destroys{} all {C:attention}Aces{} in {C:attention}full deck{}",
+				"{C:mult}Destroys{} all {C:attention}Aces held in hand{}",
+				may.pager(),
 				"{C:attention}-1{} Ante",
 			},
 			{
@@ -1789,7 +1838,7 @@ SMODS.Consumable {
 	use = function(self, card, area, copier)
 		local targets = {}
         G.E_MANAGER:add_event(Event({trigger = 'after',delay = 0.15,func = function() 
-		    for _, card in ipairs(G.playing_cards) do
+		    for _, card in ipairs(G.hand.cards) do
 			    if card:get_id() == 14 then
 				    card:start_dissolve(nil, true)
 				    table.insert(targets, card)
@@ -1811,8 +1860,9 @@ SMODS.Consumable {
 		name = "IncantnacnI",
 		text = {
 			{
-				"{C:mult}Destroys{} all {C:attention}numbered cards{} held in {C:attention}hand{}",
-				"{C:attention}+2{} Consumable Slots",
+				"{C:mult}Destroys{} all {C:attention}numbered{} cards {C:attention}held in hand{}",
+				may.pager(),
+				"{C:attention}+1{} Consumable Slot",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -1847,7 +1897,7 @@ SMODS.Consumable {
 				    table.insert(targets, v)
 			    end
 		    end
-		    G.consumeables:change_size(2)
+		    G.consumeables:change_size(1)
 		    SMODS.calculate_context({ remove_playing_cards = true, removed = targets })
             play_sound('may_event')
         return true end}))
@@ -1864,6 +1914,7 @@ SMODS.Consumable {
 			{
 				"{C:mult}Removes{} {C:attention}Gold Seal{} from", 
 				"all cards in {C:attention}full deck{}",
+				may.pager(),
 				"Gives all {C:attention}cards{} held in hand", 
 				"random {C:dark_edition}Enhancements{}",
 			},
@@ -1940,8 +1991,9 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:attention}Select{} a {C:attention}playing card{} with an {C:dark_edition}Edition{}",
-				"{C:mult}Remove it's{} {C:dark_edition}Edition{} and {C:planet}level up{}",
-				"{C:attention}3 random{} {C:purple}Poker Hands{} by {C:attention}10{}",
+				may.pager(),
+				"{C:mult}Remove{} its {C:dark_edition}Edition{} and {C:planet}level up{}",
+				"{C:attention}3{} random {C:purple}Poker Hands{} by {C:planet}+10{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -2002,8 +2054,9 @@ SMODS.Consumable {
 		name = "WraarW",
 		text = {
 			{
-				"{C:mult}Destroy{} {C:attention}all{} {X:rare,C:white}Rare{} {C:attention}Jokers{}",
-				"{C:green}+2{} {C:chips}Hands{} and {C:mult}Discards{}",
+				"{C:mult}Destroy{} all {X:rare,C:white}Rare{} {C:attention}Jokers{}",
+				may.pager(),
+				"{C:green}+2{} {C:chips}hands{} and {C:mult}discards{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -2055,8 +2108,10 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:attention}Select{} a {C:attention}playing card{}",
-				"{C:mult}Destroys{} all {C:attention}cards{} in {C:attention}full deck{} with {C:attention}that card's suit{}",
-				"{X:money,C:white}X2${}",
+				"{C:mult}Destroys{} all {C:attention}cards{} in {C:attention}full deck{}", 
+				"with that card's suit {C:attention}suit{}",
+				may.pager(),
+				"{X:money,C:white}X1.5${}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -2092,7 +2147,7 @@ SMODS.Consumable {
 				table.insert(targets, card)
 			end
 		end
-		may.hypermoney(0, 2)
+		may.hypermoney(0, 1.5)
         G.E_MANAGER:add_event(Event({trigger = 'after',delay = 0.15,func = function() 
             play_sound('may_event')
         return true end}))
@@ -2109,7 +2164,9 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:attention}Select{} a {C:attention}playing card{}",
-				"{C:mult}Destroys{} all {C:attention}cards{} in {C:attention}full deck{} with {C:attention}that card's rank{}",
+				"{C:mult}Destroys{} all {C:attention}cards{} in {C:attention}full deck{} with", 
+				"that card's {C:attention}rank{}",
+				may.pager(),
 				"{C:attention}Redeem{} a {C:attention}random{} {C:green}Voucher{}",
 			},
 			{
@@ -2165,7 +2222,8 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Removes{} {C:dark_edition}Negative{} from {C:attention}all{} {C:attention}Jokers{}",
-				"Creates {C:attention}10{} {C:attention}random{} {C:dark_edition}Negative{} {C:dark_edition}Modifier Cards{}",
+				may.pager(),
+				"Creates {C:attention}10{} random {C:dark_edition}Negative{} {C:dark_edition}Modifier Cards{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -2224,9 +2282,11 @@ SMODS.Consumable {
 		name = "ImmoommI",
 		text = {
 			{
-				"{C:attention}Duplicates{} up to {C:attention}5 selected cards{}",
+				"{C:attention}Duplicates{} up to {C:attention}5{} selected playing cards",
+				may.pager(),
 				"{X:mult,C:white}+X0.5{} Mult to {C:attention}most played{}", 
-				"{C:planet}Poker Hand{} per {C:attention}selected card{}",
+				"{C:planet}Poker Hand{} per selected {C:attention}card{}",
+				may.pager(),
 				"{C:inactive}Will upgrade #1#{}",
 			},
 			{
@@ -2272,6 +2332,7 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Destroys{} all {C:attention}duplicate Jokers{}",
+				may.pager(),
 				"{C:attention}Creates{} a {C:attention}random{} {X:"..may.epic_key..",C:white}Epic{} {C:attention}Joker{}",
 				"{C:inactive}Does not require room{}"
 			},
@@ -2338,7 +2399,8 @@ SMODS.Consumable {
 			{
 				"{C:mult}Removes{} {C:attention}Red Seal{} from", 
 				"all cards in {C:attention}full deck{}",
-				"Gives all {C:attention}Jokers random{} {C:dark_edition}Editions{}",
+				may.pager(),
+				"Gives all {C:attention}Jokers{} random {C:dark_edition}Editions{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -2405,7 +2467,8 @@ SMODS.Consumable {
 		name = "HeH",
 		text = {
 			{
-				"{C:mult}Removes{} {C:dark_edition}Polychrome{} from all Jokers",
+				"{C:mult}Removes{} {C:dark_edition}Polychrome{} Edition from all Jokers",
+				may.pager(),
 				"{C:money}+1{} Interest",
 			},
 			{
@@ -2459,7 +2522,8 @@ SMODS.Consumable {
 			{
 				"{C:mult}Removes{} {C:attention}Blue Seal{} from",
 				"all cards in {C:attention}full deck{}",
-				"Applies {C:dark_edition}Negative{} to a {C:attention}random Joker{}",
+				may.pager(),
+				"Applies {C:dark_edition}Negative{} to a random {C:attention}Joker{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -2529,7 +2593,9 @@ SMODS.Consumable {
 		name = "MeddeM",
 		text = {
 			{
-				"{C:mult}Removes{} {C:attention}Purple Seal{} from all cards in {C:attention}deck{}",
+				"{C:mult}Removes{} {C:attention}Purple Seal{} from",
+				"all cards in {C:attention}full deck{}",
+				may.pager(),
 				"{X:money,C:white}X1.2${}",
 			},
 			{
@@ -2581,8 +2647,9 @@ SMODS.Consumable {
 		name = "CrypyrC",
 		text = {
 			{
-				"{C:mult}Destroys{} all {C:attention}duplicates{}",
-				"of a {C:attention}random playing card{}",
+				"{C:mult}Destroys{} all suit and rank {C:attention}duplicates{}",
+				"of a random {C:attention}playing card{}",
+				may.pager(),
 				"{C:money}+5{} Interest Cap",
 			},
 			{
@@ -2632,8 +2699,9 @@ SMODS.Consumable {
 		text = {
 			{
 				"{C:mult}Destroys{} all {X:legendary,C:white}Legendary{} {C:attention}Jokers{}",
+				may.pager(),
 				"{C:attention}Creates{} {C:attention}random{} {C:dark_edition}Negative{} {X:may_epic,C:white}Epic{} {C:attention}Jokers{}",
-				"for {C:attention}every destroyed Joker{}",
+				"for every {C:mult}destroyed{} {C:attention}Joker{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"
@@ -2696,8 +2764,9 @@ SMODS.Consumable {
 		name = "BlalB HooH",
 		text = {
 			{
-				"{C:mult}Levels down{} {C:attention}all Poker Hands{} by 1",
-				"Creates {C:attention}#1#{} random {C:attention}Tags",
+				"{C:mult}Levels down{} {C:attention}all{} {C:purple}Poker Hands{}",
+				may.pager(),
+				"Creates {C:attention}#1#{} random {C:attention}Tags{}",
 			},
 			{
 				"{C:inactive,E:1}Art by _TeKKen_{}"

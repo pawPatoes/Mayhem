@@ -8,7 +8,7 @@ SMODS.Consumable {
 		text = {
 			{
 				"During a {C:attention}Blind{}, use for", 
-				"{X:money,C:white}X1.3${} and {X:may_col_huge_operator_alt,C:white}#1#10{} Blind Size",
+				"{X:money,C:white}X1.2${} and {X:may_col_huge_operator_alt,C:white}#1#20{} Blind Size",
 				"{C:inactive}G = #2#{}"
 			},
 			{
@@ -41,9 +41,9 @@ SMODS.Consumable {
 	soul_rate = 0.01,
 	soul_set = 'Spectral',
 	use = function(self, card, area, copier)
-		may.hypermoney(0, 1.3, false)
+		may.hypermoney(0, 1.2, false)
 		G.E_MANAGER:add_event(Event({trigger = 'before', func = function()
-			G.GAME.blind.chips = to_big(G.GAME.blind.chips):arrow(may.global_op(), 10)
+			G.GAME.blind.chips = to_big(G.GAME.blind.chips):arrow(may.global_op(), 20)
 			G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
 			G.hand_text_area.blind_chips:juice_up()
 			play_sound('may_blind_size')
@@ -64,7 +64,8 @@ SMODS.Consumable {
 				"Use to {C:mult}destroy{} all held {C:planet}Planet Cards{}", 
 				"and give {C:attention}all{} {C:purple}Poker Hands{} "..may.hyp(4, 'multchips', "+#2#0.2").." Chips & Mult", 
 				"per {C:money}$0.5{} of {C:money}sell value{} destroyed cards had", 
-				"{C:inactive}Currently #1# Chips & Mult {}"
+				may.pager(),
+				"{C:inactive}Currently{} "..may.hyp(4, 'multchips', "#2##1#").." {C:inactive}Chips & Mult{}"
 			},
 			{
 				"Rarely appears in place of {C:planet}Planet Cards{}", 
@@ -93,7 +94,7 @@ SMODS.Consumable {
 				end 
 			end 
 		end
-		return { vars = { may.generate_arrow_text(may.global_op())..tostring(1 + ((amount * 2) * 0.2)), '{G}' } }
+		return { vars = { tostring(1 + ((amount * 2) * 0.2)), '{G}' } }
 	end, 
 	can_use = function(self, card)
 		for k, v in pairs(G.consumeables.cards) do
@@ -134,7 +135,7 @@ SMODS.Consumable {
 		name = "Potestas",
 		text = {
 			{
-				"{C:attention}Select a Joker{}, then use to", 
+				"Select a {C:attention}Joker{}, then use to", 
 				"{C:mult}destroy{} it for various", 
 				"{C:dark_edition}Score Operator{} {C:green}increases{}", 
 				may.pager(),
@@ -213,10 +214,11 @@ SMODS.Consumable {
 		text = {
 			{
 				"Use to create {C:attention}2{} {C:dark_edition}Negative{}",
-				"copies of {C:attention}each unique consumable{}",
-				"and {C:mult}pay{} {X:money,C:white}X3{} the consumable's default {C:money}price{}", 
+				"copies of each held unique {C:attention}Consumable{}",
+				"and {C:mult}pay{} {X:money,C:white}X3{} the Consumable's default {C:money}price{}", 
+				may.pager(),
 				"{C:inactive}Other Speculums excluded{}", 
-				"{C:inactive}Will lose $#1#{}"
+				"{C:inactive}Will lose{} {C:money}$#1#{}"
 			},
 			{
 				"Rarely appears in place of {C:dark_edition}Modifier Cards{}", 
@@ -293,12 +295,13 @@ SMODS.Consumable {
 		name = "Arnitikos",
 		text = {
 			{
-				"Use to {C:mult}destroy{} selected {C:attention}consumables{}", 
-				"and gain {C:attention}+1 Joker{} and {C:attention}Consumable Slot{}", 
-				"but {C:mult}lose{} {C:attention}1 Hand Size{}", 
+				"Use to {C:mult}destroy{} selected {C:attention}Consumables{}", 
+				"and gain {C:attention}+1{} Joker and Consumable Slot", 
+				"but {C:mult}lose{} {C:attention}1{} Hand Size", 
 				"per {C:money}$3{} of {C:money}sell value{} destroyed cards had",
+				may.pager(), 
 				"{C:inactive}Hand Size cannot go below 1{}",
-				"{C:inactive}Currently +/-#1#{}", 
+				"{C:inactive}Currently{} {C:dark_edition}+/-#1#{}", 
 			},
 			{
 				"Rarely appears in place of {C:tarot}Tarot Cards{}", 

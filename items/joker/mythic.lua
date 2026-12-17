@@ -6,7 +6,7 @@ SMODS.Joker {
 		name = {'Wizard University', "{C:inactive,s:0.5}Mana Orb + Hierarchy{}"},
 		text = {
 			{
-				"When {C:attention}hand is played{}, add",
+				"Before scoring, add",
 				"random {C:dark_edition}Editions{} to all cards {C:attention}held in hand{}",
 				"with an {C:dark_edition}Enhancement{} or {C:dark_edition}Seal{}",
 				may.pager(),
@@ -28,13 +28,6 @@ SMODS.Joker {
 	soul_pos = { x = 8, y = 3 },
 	config = { extra = { Echip = 1.25 } },
 	loc_vars = function(self, info_queue, card)
-		local count = 0
-		for k, v in pairs(G.playing_cards or {}) do
-			if not SMODS.has_enhancement(v, 'c_base') then
-				count = count + 1
-			end
-		end 
-		may.fuse_tip(info_queue, 'wizard_university', { count })
 		return { vars = { card.ability.extra.Echip } }
 	end,
 	cost = 100,
@@ -64,19 +57,15 @@ SMODS.Joker {
 		if context.individual and context.cardarea == G.play then
 			if context.other_card.edition then
 				return {
-					Echip_mod = card.ability.extra.Echip,
-					card = card,
-					message = '^'..card.ability.extra.Echip..' Chips',
-					colour = G.C.CHIPS
-				}
+					e_chips = card.ability.extra.Echip,
+					card = context.other_card,
+				} 
 			end
 		end
 		if context.forcetrigger then
 			return {
-				Echip_mod = card.ability.extra.Echip,
+				e_chips = card.ability.extra.Echip,
 				card = card,
-				message = '^'..card.ability.extra.Echip..' Chips',
-				colour = G.C.CHIPS
 			}
 		end
 	end
@@ -94,7 +83,7 @@ SMODS.Joker {
 				may.pager(),
 				may.hyp(1, 'mult', '+^#2#').." Mult per {C:attention}Joker{} with an {C:dark_edition}Edition{}",
 				may.pager(), 
-				"{C:inactive}Currently ^#3# Mult{}"
+				"{C:inactive}Currently "..may.hyp(1, 'mult', '^#3#').." {C:inactive}Mult{}"
 			},
 			may.add_fusion_text('Collectionist', 'Diskus Kollectum', may.get_condition('diskus_kollectum')),
 		},	
@@ -196,7 +185,6 @@ SMODS.Joker {
 		'scaling'
 	}, 
 	loc_vars = function(self, info_queue, card)
-		may.fuse_tip(info_queue, 'stones', { (G.GAME.may_stones_destroyed or 0) })
         info_queue[#info_queue + 1] = { key = "e_negative_consumable", set = "Edition", config = { extra = 1 } }
 		info_queue[#info_queue + 1] = G.P_CENTERS.c_may_medusa
 		return { vars = { card.ability.extra.Echip, tostring(card.ability.extra.Echip_gain) } }

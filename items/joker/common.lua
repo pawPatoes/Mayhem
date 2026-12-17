@@ -7,13 +7,13 @@ SMODS.Joker {
 		text = {
 			{
 				"{C:attention}Gains{} {C:chips}+#1#{} Chips when a {C:attention}playing card{}",
-				"with any {C:attention}Enhancement, Edition or Seal{} is {C:attention}scored{}",
+				"with any {C:dark_edition}Enhancement{}, {C:dark_edition}Edition{} or {C:dark_edition}Seal{} is {C:attention}scored{}",
 				"{C:inactive}Currently {C:chips}+#2#{} {C:inactive}Chips{}"
 			},
 			may.add_fusion_text('Mana Orb', 'Wizard University', may.get_condition('wizard_university')) 
 		}
 	},
-	config = { extra = { chips_gain = 5, chips = 0 } },
+	config = { extra = { chips_gain = 3, chips = 0 } },
 	rarity = 1,
 	atlas = 'joker1',
 	pos = { x = 5, y = 0 },
@@ -28,40 +28,26 @@ SMODS.Joker {
 		'editions'
 	}, 
 	loc_vars = function(self, info_queue, card)
-		local count = 0
-		for k, v in pairs(G.playing_cards or {}) do
-			if not SMODS.has_enhancement(v, 'c_base') then
-				count = count + 1
-			end
-		end
-		may.fuse_tip(info_queue, 'wizard_university', { count })
 		return { vars = { card.ability.extra.chips_gain, card.ability.extra.chips } }
 	end,
 	calculate = function(self, card, context)
-		if context.individual and context.cardarea == G.play and not context.blueprint then
-			if context.other_card.config.center ~= G.P_CENTERS.c_base or context.other_card.edition or context.other_card.ability.seal then
-				card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chips_gain
-				return {
-					colour = G.C.CHIPS,
-					message_card = card,
-					message = "Upgraded!"
-				}
+		if (context.individual and context.cardarea == G.play and not context.blueprint) or context.forcetrigger then
+			if (context.other_card.config.center ~= G.P_CENTERS.c_base or context.other_card.edition or context.other_card.ability.seal) or context.forcetrigger then
+				SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "chips",
+                    scalar_value = "chips_gain",
+					scaling_message = {
+                        colour = G.C.CHIPS, 
+						message = localize('k_upgrade_ex')
+					}
+                })
 			end
 		end
-		if context.cardarea == G.jokers and context.joker_main then
+		if context.joker_main then
 			return {
-				chip_mod = card.ability.extra.chips,
+				chips = card.ability.extra.chips,
 				message_card = card,
-				colour = G.C.CHIPS,
-				message = '+'.. card.ability.extra.chips .. ' Chips',
-			}
-		end
-		if context.forcetrigger then
-			card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chips_gain
-			return {
-				colour = G.C.CHIPS,
-				message_card = card,
-				message = "Upgraded!"
 			}
 		end
 	end
@@ -73,7 +59,7 @@ SMODS.Joker {
 		name = 'Fading Joker',
 		text = {
 			"{X:mult,C:white}X#1#{} Mult",
-			"{C:mult}Self destructs{} after {C:attention}#2#{} rounds"
+			"{C:mult}Self destructs{} in {C:attention}#2#{} rounds"
 		}
 	},
 	config = { extra = { Xmult = 3, rounds = 3 } },
@@ -94,13 +80,11 @@ SMODS.Joker {
 			return {
 				Xmult_mod = card.ability.extra.Xmult,
 				card = card,
-				colour = G.C.RED,
-				message = 'X'.. card.ability.extra.Xmult .. ' Mult',
             }
 		end
-		if context.end_of_round and context.cardarea == G.jokers and not context.blueprint then
+		if (context.end_of_round and context.cardarea == G.jokers and not context.blueprint) or context.forcetrigger then
 			card.ability.extra.rounds = card.ability.extra.rounds - 1
-			if card.ability.extra.rounds < 1 then
+			if card.ability.extra.rounds < 1 or context.forcetrigger then
 				G.E_MANAGER:add_event(Event({func = function()
 					self = card
                     play_sound('tarot1')
@@ -119,34 +103,7 @@ SMODS.Joker {
 				}
 			end
 			return {
-				message = card.ability.extra.rounds.."/3",
-				card = card
-			}
-		end
-		-- we do a little trolling
-		if context.forcetrigger then
-			card.ability.extra.rounds = card.ability.extra.rounds - 1
-			if card.ability.extra.rounds < 1 then
-				G.E_MANAGER:add_event(Event({func = function()
-					self = card
-                    play_sound('tarot1')
-					message = "Faded!"
-					self:juice_up(0.3, 0.4)
-					self.states.drag.is = true
-					self.children.center.pinch.x = true
-					G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, blockable = false, func = function()
-						G.jokers:remove_card(self)
-						self:remove()
-						self = nil
-					return true end})) 
-				return true end}))
-				return {
-					message = 'Faded!',
-					card = card
-				}
-			end
-			return {
-				message = card.ability.extra.rounds.."/3",
+				message = card.ability.extra.rounds.." / 3",
 				card = card
 			}
 		end
@@ -183,23 +140,20 @@ SMODS.Joker {
 			if SMODS.pseudorandom_probability(card, "may_dead_pixel", 1, card.ability.extra.odds, "Dead Pixel") then	
 				return {
 					Xmult_mod = card.ability.extra.Xmult,
-					message = "X"..card.ability.extra.Xmult.." Mult",
-					colour = G.C.MULT
+					message_card = card
 				}
 			else
 				return {
 					mult_mod = card.ability.extra.mult,
-					message = "+"..card.ability.extra.mult.." Mult",
-					colour = G.C.MULT
+					message_card = card
 				}
 			end
 		end
 		if context.forcetrigger then
-			-- we do a little trolling part 2
+			-- we do a little trolling
 			return {
 				Xmult_mod = card.ability.extra.Xmult,
-				message = "X"..card.ability.extra.Xmult.." Mult",
-				colour = G.C.MULT
+				message_card = card
 			}
 		end
 	end

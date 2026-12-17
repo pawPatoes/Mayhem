@@ -5,8 +5,8 @@ SMODS.Joker {
 	loc_txt = {
 		name = {'{C:dark_edition,s:1.2,E:may_transcendent_name}As Ultimatum{}', "{C:inactive,s:0.5}Acum Multiplexum + Kepler's Dream{}"},
 		text = {
-			"Played {C:attention}Aces{} give "..may.hyp(4, 'multchips', '#1##2##3#X').." Mult & Chips",
-			"and are retriggered {C:attention}#4# times{}",
+			"Played {C:attention}Aces{} give "..may.hyp(4, 'multchips', '#1#X').." Chips & Mult",
+			"and are retriggered {C:attention}#2#{} times",
 			may.pager(),
 			"{C:planet}X{} is {C:attention}equal{} to played {C:purple}Poker Hand{} {C:planet}level{}",
 			may.pager(),
@@ -36,7 +36,7 @@ SMODS.Joker {
 		'scaling'
 	}, 
 	loc_vars = function(self, info_queue, card)
-        return { vars = { '{', card.ability.extra.arrow, '}', card.ability.extra.repetitions } }
+        return { vars = { '{'..card.ability.extra.arrow..'}', card.ability.extra.repetitions } }
     end,
 	calculate = function(self, card, context)
 		if context.cardarea == G.play and context.repetition and not context.repetition_only then
@@ -169,7 +169,7 @@ SMODS.Joker {
 			    "{C:attention}After scoring{}, {C:green}increase{} {C:dark_edition}Score Operator{} level by the",
 				"{C:attention}number{} of played cards with an {C:dark_edition}Edition{}", 
 			    may.pager(98),
-				"{C:inactive}#3# is currently #8#, will give #9# Chips{}",
+				"{C:inactive}#3# is currently #8#, will give "..may.hyp(4, 'chips', '#9#').." {C:inactive}Chips{}",
 			},
 			{
 				"{C:inactive,E:1}Art by Pakins{}"
@@ -340,7 +340,7 @@ SMODS.Joker {
 				"{C:attention}+#6#{} {C:dark_edition}hyperoperator{} every {C:attention}#7#{}", 
 				"{C:dark_edition}Stone Cards{} {C:mult}destroyed{} by this Joker", 
 				may.pager(), 
-				"{C:inactive}Currently #9# Chips{}"
+				"{C:inactive}Currently "..may.hyp(4, 'chips', '#9#').." {C:inactive}Chips{}"
 			},
 		}
 	},

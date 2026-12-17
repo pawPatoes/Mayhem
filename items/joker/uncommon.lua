@@ -24,15 +24,6 @@ SMODS.Joker {
 		'passive', 
 		'economy'
 	}, 
-	add_to_deck = function(self, card, from_debuff)
-		if not from_debuff then
-			may.change_blind_size(0, 1.3)
-			card:juice_up(0.3, 0.5)
-		end
-	end,
-	remove_from_deck = function(self, card, from_debuff)
-		may.change_blind_size(-3, 1.3)
-	end,
 	calc_dollar_bonus = function(self, card)
 		return card.ability.extra.dollars
 	end,
@@ -133,7 +124,7 @@ SMODS.Joker {
 		text = {
 			{
 				"{C:attention}Gives{} {X:green,C:white}X#1#{} the {C:planet}level{}",
-				"of played Poker Hand as {C:mult}+Mult{}",
+				"of played {C:purple}Poker Hand{} as {C:mult}+Mult{}",
 			},
 			may.add_fusion_text('Omniversal Catalyst', 'Cosmos', may.get_condition('cosmos'))
 		}
@@ -152,11 +143,6 @@ SMODS.Joker {
 		'space'
 	}, 
     loc_vars = function(self, info_queue, card)
-		local count = 1
-		for k, v in pairs(G.GAME.hands) do 
-			count = math.max(count, v.level)
-		end
-		may.fuse_tip(info_queue, 'kepler', { count })
         return {vars = { card.ability.extra.mul } }
     end,
     calculate = function(self, card, context)
@@ -191,13 +177,6 @@ SMODS.Joker {
 	pos = { x = 3, y = 2 },
 	config = { extra = { odds = 3 } },
 	loc_vars = function(self, info_queue, card)
-		local count = 0
-		for k, v in pairs(G.playing_cards or {}) do
-			if not SMODS.has_enhancement(v, 'c_base') then
-				count = count + 1
-			end
-		end
-		may.fuse_tip(info_queue, 'wizard_university', { count })
 		local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Mana Orb")
 		return { vars = { normal, odds } }
 	end,
@@ -275,7 +254,7 @@ SMODS.Joker {
 	calculate = function(self, card, context)
 		if (context.setting_blind and context.cardarea == G.jokers) or (context.setting_blind and context.cardarea == G.jokers and context.blueprint) then
 			local created_cards = {}
-			for i=1, card.ability.extra.amount, 1 do
+			for i = 1, card.ability.extra.amount, 1 do
 				local card = create_playing_card(nil, G.play, nil, i == 1, {G.C.IMPORTANT})
 				table.insert(created_cards, card)
 			end
@@ -293,7 +272,7 @@ SMODS.Joker {
 		end
 		if context.forcetrigger then
 			local created_cards = {}
-			for i=1, card.ability.extra.amount, 1 do
+			for i = 1, card.ability.extra.amount, 1 do
 				local card = create_playing_card(nil, G.pack_cards, nil, i == 1, {G.C.IMPORTANT})
 				table.insert(created_cards, card)
 			end
@@ -471,7 +450,7 @@ SMODS.Joker {
                 "{C:planet}level up{} {C:attention}most played{}", 
                 "{C:purple}Poker Hand{} by {C:attention}#3#{}", 
                 "when a {C:tarot}Tarot Card{} is {C:attention}used{}", 
-                "{C:inactive}#4#{}", 
+                "{C:inactive}Most played Poker Hand: #4#{}", 
 				"{C:inactive}Level-ups are silent{}"
             },
             may.add_fusion_text('World Destroyer', 'Astral Expunger', may.get_condition('astral_expunger')), 
@@ -482,7 +461,6 @@ SMODS.Joker {
 	},
 	config = { extra = { odds = 3, level = 1 } },
 	loc_vars = function(self, info_queue, card)
-		may.fuse_tip(info_queue, 'astral_expunger', { may.ctu('Tarot') })
         local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Zodiac")
 		return { vars = { normal, odds, card.ability.extra.level, may.favhand() } }
 	end,
@@ -540,7 +518,6 @@ SMODS.Joker {
 		'generation'
 	}, 
 	loc_vars = function(self, info_queue, card)
-		may.fuse_tip(info_queue, 'stones', { (G.GAME.may_stones_destroyed or 0) })
         info_queue[#info_queue + 1] = G.P_CENTERS.c_may_hiiaka
         local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Cement Joker")
 		return { vars = { normal, odds } }
@@ -595,15 +572,6 @@ SMODS.Joker {
 		'xchips'
 	}, 
 	loc_vars = function(self, info_queue, card)
-		if G.GAME and G.GAME.blind then 
-			local count = 0
-			for k, v in pairs(G.playing_cards) do
-				if SMODS.has_enhancement(v, 'm_stone') then
-					count = count + 1
-				end
-			end
-			may.fuse_tip(info_queue, 'bedrock', { count })
-		end
         info_queue[#info_queue + 1] = G.P_CENTERS.m_stone
 		return { vars = { card.ability.extra.x_chips } }
 	end,
@@ -702,7 +670,7 @@ SMODS.Joker {
 	rarity = 2,
 	atlas = 'joker1',
 	blueprint_compat = true,
-	demicoloncompat = false,
+	demicoloncompat = true,
 	pos = { x = 4, y = 0 },
 	cost = 5,
 	attributes = {
@@ -713,14 +681,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.Xchips } }
 	end,
 	calculate = function(self, card, context)
-		if context.individual and context.cardarea == G.play then
-			if SMODS.has_enhancement(context.other_card, 'm_glass') then
-				return {
-					xchips = card.ability.extra.Xchips,
-					colour = G.C.CHIPS,
-					message_card = context.other_card,
-				}
-			end
+		if (context.individual and context.cardarea == G.play and SMODS.has_enhancement(context.other_card, 'm_glass')) or context.forcetrigger then
+			return {
+				x_chips = card.ability.extra.Xchips,
+				message_card = context.other_card,
+			}
 		end
 	end
 }

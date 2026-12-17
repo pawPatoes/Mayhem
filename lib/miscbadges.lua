@@ -19,10 +19,6 @@ may.misc_badges = {
 		text = {'Immutable'},
 		col = G.C.BLUE,
 	},]] 
-	WIP = {
-		text = {'WIP'}, 
-		col = SMODS.Gradients.may_col_wip_badge,
-	},
 	no_tree = {
 		text = {'Unfinished Fusion Chain'}, 
 		col = G.C.RED
@@ -30,10 +26,6 @@ may.misc_badges = {
 	default = {
 		text = {'Default'},
 		col = G.C.FILTER
-	}, 
-	endless = {
-		text = {'Endless'}, 
-		col = G.C.PURPLE,
 	}, 
 	reserve = {
 		text = {'Reservable'}, 
@@ -43,16 +35,48 @@ may.misc_badges = {
 		text = {'Indestructible', '(Fusing excluded)'}, 
 		col = G.C.BLACK
 	}, 
+	
+	tainted = {
+		text = {'Tainted'}, 
+		col = SMODS.Gradients.may_col_e_otherworldly,
+	}, 
+	
+	endless = {
+		text = {'Endless'}, 
+		col = G.C.PURPLE,
+	},  
 	post_transcendent = {
 		text = {'Post-Transcendent'}, 
 		col = SMODS.Gradients.may_col_instability
+	}, 
+	
+	mayday_2026 = {
+		text = {'Seasonal', 'MayDay 2026'}, 
+		col = may.C.score, 
+		should_apply = function()
+			return may.conf.cosmetic_badges
+		end
+	}, 
+	christmas_2025 = {
+		text = {'Seasonal', 'Christmas 2025'}, 
+		col = G.C.CHIPS, 
+		should_apply = function()
+			return may.conf.cosmetic_badges
+		end
+	}, 
+	christmas_2026 = {
+		text = {'Seasonal', 'Golden Christmas (2026)'}, 
+		col = SMODS.Gradients.may_col_golden_christmas, 
+		should_apply = function()
+			return may.conf.cosmetic_badges
+		end
 	}, 
 }
 
 local smcmb = SMODS.create_mod_badges
 function SMODS.create_mod_badges(obj, badges)
 	smcmb(obj, badges)
-	if obj and obj.misc_badge then
+	if obj and obj.misc_badge and may.conf.cosmetic_badges then
 		local scale_fac = {}
 		local scale_fac_len = 1
 		if obj.misc_badge and obj.misc_badge.text then
@@ -108,7 +132,7 @@ function SMODS.create_mod_badges(obj, badges)
 	end
 	if obj then 
 		for k, v in pairs(may.misc_badges) do
-			if obj[k] then
+			if obj[k] and ((not v.should_apply) or v.should_apply()) then
 				local scale_fac = {}
 				local scale_fac_len = 1
 				for i = 1, #v.text do
