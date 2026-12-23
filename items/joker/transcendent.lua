@@ -99,58 +99,6 @@ SMODS.Joker {
 	end
 }
 
---[[if may.conf.content.WIP then
-
-SMODS.Joker {
-	key = 'overflow',
-	loc_txt = {
-		name = 'Overflow',
-		text = {
-			"{X:chips,C:white}#1##2##3##4#{} Chips",
-			"When {C:attention}blind{} is {C:attention}selected{}, gain {C:chips}current hands{}",
-			"as {C:dark_edition}hyperoperator level{}"
-		}
-	},
-	config = { extra = { arrow = 1, Hchips = 3, } },
-	pos = { x = 0, y = 0 },
-	cost = 5000,
-	rarity = 'may_transcendent',
-	misc_badge = may_wip_badge,
-	unlocked = true,
-	immutable = true,
-	discovered = true,
-	atlas = 'placeholder',
-	blueprint_compat = true,
-	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = { key = "may_immutable", set = "Other" }
-        return {vars = { '{', card.ability.extra.arrow, '}', card.ability.extra.Hchips, }}
-    end,
-    calculate = function(self, card, context)
-		if context.setting_blind and not context.blueprint then
-			card.ability.extra.arrow = card.ability.extra.arrow + G.GAME.current_round.hands_left
-			if may.conf.Safe then
-				card.ability.extra.arrow = math.min(10000, card.ability.extra.arrow)
-			end
-			return {
-				message = 'Upgraded!',
-				colour = G.C.DARK_EDITION,
-				card = card,
-				sound = 'may_hyperoperator',
-			}
-		end
-		if context.joker_main then
-			return {
-				hyper_chips = {math.ceil(card.ability.extra.arrow), card.ability.extra.Hchips},
-				message = may.generate_arrow_text(card.ability.extra.arrow, 5)..' Chips',
-				colour = G.C.CHIPS,
-				card = card,
-			}
-		end
-	end
-}
-
-end]]
-
 SMODS.Joker {
 	key = 'rondo_discoteca',
 	loc_txt = {
@@ -171,10 +119,13 @@ SMODS.Joker {
 			    may.pager(98),
 				"{C:inactive}#3# is currently #8#, will give "..may.hyp(4, 'chips', '#9#').." {C:inactive}Chips{}",
 			},
-			{
-				"{C:inactive,E:1}Art by Pakins{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Pakins'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { obtained = 2, wheels = 1120, mod = 4, req_wheels = 14, used_wheels = 0 } },
 	rarity = "may_transcendent",
@@ -465,6 +416,163 @@ SMODS.Joker {
                 may.hand_multchips_all(context.consumeable, nil, false, {card.ability.extra.arrow, card.ability.extra.hyper_chips})
 			end
         end
+	end
+}
+
+SMODS.Joker {
+	key = 'fastigium_spectralis',
+	loc_txt = {
+		name = {'{C:dark_edition,s:1.2,E:may_transcendent_name}Fastigium Spectralis{}', "{C:inactive,s:0.5}Chromatyx Galactica + Multiversum Abstractum{}"},
+		text = {
+			{
+				"{C:may_col_huge_operator_alt,E:2,s:1.2}X{} {E:2,s:1.2}={} {C:dark_edition,E:2,s:1.2}#7#{}",
+				may.pager(80),
+				may.hyp(4, 'multchips', '#1##2#').." Chips & Mult when a {C:dark_edition}Lucky Card{} is scored",
+				may.pager(80),
+				"Before scoring, {C:mult}remove{} {C:dark_edition}Editions{} from played cards and", 
+				"increase "..may.hyp(4, 'multchips', '#3#').." by "..may.hyp(4, 'multchips', '+H#4#').." per affected card", 
+				may.pager(80),
+				"{C:attention}After scoring{}, in order:", 
+				may.pager(80), 
+				"Apply {C:dark_edition}Polychrome{} to all played {C:dark_edition}Lucky Cards{} and", 
+				"increase {C:may_col_huge_operator_alt}X{} by {C:attention}#5#{} per affected card",
+				may.pager(80), 
+				"Each {C:attention}Joker{} with an {C:dark_edition}Edition{} gives "..may.hyp(4, 'chips', '#1#N').." Chips to all {C:purple}Poker Hands{},", 
+				"where {C:may_demiurgic}N{} is the {C:may_demiurgic}Level{} {C:mult}Mult{} of the {C:purple}Poker Hand{} you played", 
+				may.pager(80),
+				"Apply a random {C:dark_edition}Edition{} to a random {C:attention}Joker{} {C:mult}without{} an {C:dark_edition}Edition{}", 
+				"{C:inactive}Negative excluded{}", 
+				may.pager(80),
+				"Create {C:attention}#6#{} {C:dark_edition}Negative{} copies of {C:tarot}The Magician{}", 
+			},
+		}
+	},
+	rarity = "may_transcendent",
+	atlas = 'placeholder',
+	blueprint_compat = false,
+	demicoloncompat = false,
+	immutable = true,
+	endless = true,
+	misc_badge = {
+		colour = SMODS.Gradients.may_col_opalescent,
+		text_colour = G.C.WHITE,
+		text = {
+			'Sly25 Winner',
+			'Pakins'
+		}
+	}, 
+	pos = { x = 0, y = 0 },
+	config = { extra = { x = 4, hyper_chipsmult = 7, hyper_chipsmult_gain = 1, x_gain = 1, magics = 7, scale = 0 } },
+	attributes = {
+		'hyperchips', 
+		'hypermult',
+		'generation', 
+		'scaling',
+	}, 
+	loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = { key = "e_negative_consumable", set = "Edition", config = { extra = 1 } }
+		info_queue[#info_queue + 1] = G.P_CENTERS.e_polychrome
+		info_queue[#info_queue + 1] = G.P_CENTERS.c_magician
+		may.tut_tip(info_queue, 'level_multchips')
+		
+		return { vars = { 
+			'{X}',
+			card.ability.extra.hyper_chipsmult,
+			'HChips & Mult', 
+			card.ability.extra.hyper_chipsmult_gain,
+			card.ability.extra.x_gain, 
+			card.ability.extra.magics, 
+			card.ability.extra.x, 
+		} }
+	end,
+	cost = 7777,
+    set_card_type_badge = may.transcendent_badge,
+	calculate = function(self, card, context)
+		if context.individual and context.cardarea == G.play then 
+			if SMODS.has_enhancement(context.other_card, 'm_lucky') then 
+				return {
+					hyper_chips = {card.ability.extra.x, card.ability.extra.hyper_chipsmult},
+					hyper_mult = {card.ability.extra.x, card.ability.extra.hyper_chipsmult},
+					card = context.other_card
+				}
+			end
+		end
+		if context.before then 
+			card.ability.extra.scale = 0 
+			for k, v in pairs(context.full_hand) do
+				if v.edition then 
+					card.ability.extra.scale = card.ability.extra.scale + card.ability.extra.hyper_chipsmult_gain
+					G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+						v:set_edition()
+						v:juice_up(0.3, 0.5)
+						play_sound('tarot1')
+					return true end})) 
+				end 
+			end
+			if card.ability.extra.scale > 0 then 
+				SMODS.scale_card(card, {
+					ref_table = card.ability.extra,
+					ref_value = "hyper_chipsmult",
+					scalar_value = "scale",
+					scaling_message = {
+						colour = may.conf.legacy_formatting and G.C.PURPLE or SMODS.Gradients.may_col_huge_operator_alt, 
+						text_colour = may.conf.legacy_formatting and G.C.WHITE or SMODS.Gradients.may_hyper_chipsmult,
+						message = localize('k_upgrade_ex')
+					}
+				})
+			end
+		end 
+		if context.after then 
+			card.ability.extra.scale = 0
+			for k, v in pairs(context.full_hand) do 
+				if SMODS.has_enhancement(v, 'm_lucky') then 
+					card.ability.extra.scale = card.ability.extra.scale + card.ability.extra.x_gain
+					G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+						v:set_edition('e_polychrome')
+						v:juice_up(0.3, 0.5)
+						play_sound('tarot1')
+					return true end})) 
+				end
+			end
+			if card.ability.extra.scale > 0 then 
+				SMODS.scale_card(card, {
+					ref_table = card.ability.extra,
+					ref_value = "x",
+					scalar_value = "scale",
+					scaling_message = {
+						colour = G.C.DARK_EDITION,
+						message = localize('k_upgrade_ex'), 
+						sound = 'may_hyperoperator'
+					}
+				})
+			end 
+			
+			local pool = {}
+			for k, v in pairs(G.jokers.cards) do 
+				if v.edition then
+					may.hand_multchips_all(v, nil, nil, {card.ability.extra.x, G.GAME.hands[context.scoring_name].l_mult}, {card.ability.extra.x, G.GAME.hands[context.scoring_name].l_mult})
+				else
+					table.insert(pool, v)
+				end
+			end 
+			if #pool ~= 0 then 
+				local joker = pseudorandom_element(pool, pseudoseed('may_fastigium_spectralis'))
+				G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+					joker:set_edition(SMODS.poll_edition({ guaranteed = true, no_negative = true }))
+					joker:juice_up(0.3, 0.5)
+					play_sound('tarot1')
+				return true end})) 
+			end 
+			
+			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+				local card2 = SMODS.add_card({ key = 'c_magician' })
+				card2:setQty(card.ability.extra.magics)
+				card2:set_edition('e_negative')
+				card2:juice_up(0.3, 0.5)
+				card:juice_up(0.3, 0.5)
+				play_sound('timpani')
+			return true end}))  
+		end
 	end
 }
 

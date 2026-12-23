@@ -70,6 +70,7 @@ may.sounds = {
 	{'positive', 'positive.ogg'},
 	{'thunder1', 'thunder1.ogg'},
 	{'thunder2', 'thunder2.ogg'}, 
+	{'sleigh', 'sleigh.ogg'},
 	
 	{'big_score1', 'big_score1.ogg'}, 
 	{'big_score2', 'big_score2.ogg'},

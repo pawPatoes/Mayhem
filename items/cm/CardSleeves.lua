@@ -1,37 +1,38 @@
 -- CardSleeves cross-mod
 
 SMODS.Atlas {
-	key = "cardsleeves",
-	path = "cardsleeves.png",
+	key = "sleeve",
+	path = "cm/CardSleeves/sleeve.png",
 	px = 73,
 	py = 95
 }
 
 CardSleeves.Sleeve {
 	key = 'orange_sleeve',
-	atlas = 'may_cardsleeves',
-	pos = { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos = { x = 1, y = 4 },
 	loc_vars = function(self)
-		local key, vars
+		local key
 		if self.get_current_deck_key() == "b_may_orange_deck" then
 			key = self.key .. "_alt"
-			self.config = { hand_size = 2 }
 		else
 			key = self.key
-			self.config = { hand_size = 1 }
 		end
-		vars = { self.config.hand_size }
-		return { key = key, vars = vars }
+		return { key = key }
 	end,
 	apply = function(self, sleeve)
-		G.GAME.starting_params.hand_size = G.GAME.starting_params.hand_size + self.config.hand_size
+		if self.get_current_deck_key() == "b_may_orange_deck" then 
+			G.hand:change_max_highlight(1, true)
+		else
+			G.GAME.starting_params.hand_size = G.GAME.starting_params.hand_size + 1
+		end
 	end
 }
 
 CardSleeves.Sleeve {
 	key = 'purple_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 4, y = 0 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_purple_deck" then
@@ -41,14 +42,15 @@ CardSleeves.Sleeve {
 		end
 		return { key = key, vars = vars }
 	end,
+	apply = function(self, sleeve)
+		if self.get_current_deck_key() == "b_may_purple_deck" then
+			G.GAME.modifiers.booster_size_mod = (G.GAME.modifiers.booster_size_mod or 0) + 1
+		end 
+	end, 
 	calculate = function(self, sleeve, context)
 		if self.get_current_deck_key() ~= "b_may_purple_deck" then
 			if context.open_booster and G.GAME.pack_choices + 1 <= G.GAME.pack_size then
 				G.GAME.pack_choices = G.GAME.pack_choices + 1
-			end
-		else
-			if context.open_booster then
-				G.GAME.pack_choices = G.GAME.pack_size
 			end
 		end
 	end
@@ -56,28 +58,24 @@ CardSleeves.Sleeve {
 
 CardSleeves.Sleeve {
 	key = 'pink_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 3, y = 1 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_pink_deck" then
 			key = self.key .. "_alt"
-			self.config = { blind_size = 0.7 }
 		else
 			key = self.key
-			self.config = { blind_size = 0.8 }
 		end
-		vars = { self.config.blind_size }
 		return { key = key, vars = vars }
 	end,
 	apply = function(self, sleeve)
-		G.GAME.starting_params.ante_scaling = G.GAME.starting_params.ante_scaling*self.config.blind_size
-		if self.get_current_deck_key() == "b_may_pink_deck" then
-			G.GAME.pink_sleeve_alt = true
-		end
+		if  self.get_current_deck_key() ~= "b_may_pink_deck" then 
+			G.GAME.starting_params.ante_scaling = G.GAME.starting_params.ante_scaling * self.config.blind_size
+		end 
 	end,
 	calculate = function(self, sleeve, context)
-		if context.setting_blind and G.GAME.blind.boss and G.GAME.pink_sleeve_alt then
+		if context.setting_blind and G.GAME.blind.boss and self.get_current_deck_key() == "b_may_pink_deck" then
 			G.E_MANAGER:add_event(Event({func = function()
 				G.GAME.blind.chips = G.GAME.blind.chips:arrow(1, card.ability.extra.size)
 				G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
@@ -92,8 +90,8 @@ CardSleeves.Sleeve {
 
 CardSleeves.Sleeve {
 	key = 'lime_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 2, y = 0 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_lime_deck" then
@@ -107,18 +105,19 @@ CardSleeves.Sleeve {
 		SMODS.change_voucher_limit(1)
 	end,
 	calculate = function(self, sleeve, context)
-		if context.setting_blind and self.get_current_deck_key() == "b_may_lime_deck" then
-			for k, v in pairs(G.playing_cards) do
-				v:set_seal('may_copper_seal', true, true)
-			end
+		if context.end_of_round and context.game_over == false and context.main_eval and context.beat_boss and self.get_current_deck_key() == "b_may_lime_deck" then
+			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+				play_sound('tarot1')
+				add_tag(Tag('tag_voucher'))
+			return true end})) 
 		end
 	end
 }
 
 CardSleeves.Sleeve {
 	key = 'brown_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },	
+	atlas = 'sleeve',
+	pos =  { x = 0, y = 1 },	
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_brown_deck" then
@@ -126,27 +125,38 @@ CardSleeves.Sleeve {
 		else
 			key = self.key
 		end
-		return { key = key, vars = vars }
+		return { key = key, vars = { '{G}' } }
 	end,
-	apply = function(self, sleeve)
-		G.GAME.playing_card_multiplier = 10
-	end,
-	calculate = function(self, sleeve, context)
-		if context.individual and context.cardarea == G.play and self.get_current_deck_key() == "b_may_brown_deck" then
-			if context.other_card.ability.name ~= 'Stone Card' and context.other_card:get_id() > 0 then
+	calculate = function(self, back, context)
+		if context.individual and context.cardarea == G.play then 
+			if not SMODS.has_no_rank(context.other_card) and context.other_card.base.nominal ~= 0 then 
 				return {
-					x_chips = context.other_card:get_id(),
-					card = context.other_card,
+					mult = context.other_card.base.nominal * 0.2, 
+					message_card = context.other_card, 
+					cars = context.other_card
 				}
 			end
 		end
-	end
+		if context.final_scoring_step and self.get_current_deck_key() == "b_may_brown_deck" then
+			local amount = 0
+			for k, v in pairs(context.scoring_hand) do 
+				if not SMODS.has_no_rank(v) then 
+					amount = amount + v:may_get_nominal_chips()
+				end 
+			end
+			if amount > 0 then 
+				return {
+					hyper_mult = {may.global_op(), amount ^ 0.3}
+				}
+			end 
+		end 
+	end,
 }
 
 CardSleeves.Sleeve {
 	key = 'gray_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },	
+	atlas = 'sleeve',
+	pos =  { x = 3, y = 0 },	
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_gray_deck" then
@@ -176,8 +186,8 @@ CardSleeves.Sleeve {
 
 CardSleeves.Sleeve {
 	key = 'turqoise_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 2, y = 4 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_turqoise_deck" then
@@ -206,8 +216,8 @@ CardSleeves.Sleeve {
 
 CardSleeves.Sleeve {
 	key = 'blurple_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 1, y = 0 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_blurple_deck" then
@@ -238,8 +248,8 @@ CardSleeves.Sleeve {
 
 CardSleeves.Sleeve {
 	key = 'monochrome_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 4, y = 2 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_monochrome_deck" then
@@ -281,8 +291,8 @@ CardSleeves.Sleeve {
 
 CardSleeves.Sleeve {
 	key = 'rainbow_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 2, y = 1 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_rainbow_deck" then
@@ -330,7 +340,7 @@ CardSleeves.Sleeve {
 
 --[[CardSleeves.Sleeve {
 	key = 'centurion_sleeve',
-	atlas = 'may_cardsleeves',
+	atlas = 'sleeve',
 	pos =  { x = 0, y = 0 },
     config = { vouchers}
 	loc_vars = function(self)
@@ -378,10 +388,10 @@ CardSleeves.Sleeve {
 	end
 }]]
 
---[[CardSleeves.Sleeve {
+CardSleeves.Sleeve {
 	key = 'aaaa_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 1, y = 3 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_aaaa_deck" then
@@ -419,14 +429,12 @@ CardSleeves.Sleeve {
 			return true end}))
 		end
 	end,
-}]] 
-
-if may.conf.Mode == 2 then
+}
     
 CardSleeves.Sleeve {
 	key = 'unstable_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 0, y = 4 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_unstable_deck" then
@@ -451,206 +459,9 @@ CardSleeves.Sleeve {
 }
 
 CardSleeves.Sleeve {
-	key = 'mythic_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
-	loc_vars = function(self)
-		local key, vars
-		if self.get_current_deck_key() == "b_may_mythic_deck" then
-			key = self.key .. "_alt"
-		else
-			key = self.key
-		end
-		return { key = key, vars = vars }
-	end,
-	apply = function(self, sleeve)
-		if self.get_current_deck_key() ~= "b_may_mythic_deck" then
-			G.E_MANAGER:add_event(Event({func = function()
-				if G.jokers then
-					local card = create_card("Joker", G.jokers, nil, "may_mythic", nil, nil, nil, "may_mythic_sleeve")
-					card:add_to_deck()
-					card:start_materialize()
-					G.jokers:emplace(card)
-					play_sound('may_mythic_joker')
-				end
-			return true end}))
-		end
-	end,
-	calculate = function(self, back, context)
-		if context.other_joker and context.other_joker.config.center.rarity == 'may_mythic' then
-			G.E_MANAGER:add_event(Event({func = function()
-				context.other_joker:juice_up()
-			return true end}))
-			return {
-				EEmult_mod = 3,
-				message = '^^3 Mult',
-				colour = G.C.RED,
-				card = back,
-			}
-		end
-	end
-}
-
-CardSleeves.Sleeve {
-	key = 'transcendent_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
-	config = { hands = -1, discards = -1 },
-	loc_vars = function(self)
-		local key, vars
-		if self.get_current_deck_key() == "b_may_transcendent_deck" then
-			key = self.key .. "_alt"
-		else
-			key = self.key
-		end
-		return { key = key, vars = vars }
-	end,
-	apply = function(self, sleeve)
-		if self.get_current_deck_key() ~= "b_may_transcendent_deck" then
-			CardSleeves.Sleeve.apply(self, sleeve)
-			G.E_MANAGER:add_event(Event({func = function()
-				if G.jokers then
-					local card = create_card("Joker", G.jokers, nil, "may_transcendent", nil, nil, nil, "may_transcendent_sleeve")
-					card:add_to_deck()
-					card:start_materialize()
-					G.jokers:emplace(card)
-					play_sound('may_transcendent_joker')
-					if card.config.center.key == 'j_may_party_time' then
-						if Overflow then
-							local card = create_card("Planet", G.consumeables, nil, nil, nil, nil, 'c_jupiter', "may_transcendent_sleeve")
-							card:add_to_deck()
-							card:setQty(40)
-							card:start_materialize()
-							G.consumeables:emplace(card)
-							card:set_edition({negative = true}, false, false)
-						else
-							for i=1, 40, 1 do
-								local card = create_card("Planet", G.consumeables, nil, nil, nil, nil, 'c_jupiter', "may_transcendent_sleeve")
-								card:add_to_deck()
-								card:start_materialize()
-								G.consumeables:emplace(card)
-								card:set_edition({negative = true}, false, false)
-							end
-						end
-						play_sound('holo1')
-					end
-				end
-			return true end}))
-		else
-			G.E_MANAGER:add_event(Event({func = function()
-				if G.jokers then
-					local card = create_card("Joker", G.jokers, nil, "may_interdimensional", nil, nil, nil, "may_transcendent_sleeve")
-					card:add_to_deck()
-					card:start_materialize()
-					G.jokers:emplace(card)
-					play_sound('may_interdimensional_joker')
-				end
-			return true end}))
-		end
-	end,
-}
-
---[[CardSleeves.Sleeve {
-	key = 'surreal_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
-	config = { hands = -2 },
-	loc_vars = function(self)
-		local key, vars
-		if self.get_current_deck_key() == "b_may_surreal_deck" then
-			key = self.key .. "_alt"
-		else
-			key = self.key
-		end
-		return { key = key, vars = vars }
-	end,
-	apply = function(self, sleeve)
-		if self.get_current_deck_key() ~= "b_may_surreal_deck" then
-			CardSleeves.Sleeve.apply(self, sleeve)
-			G.E_MANAGER:add_event(Event({func = function()
-				if G.jokers then
-					local card = create_card("Joker", G.jokers, nil, "may_surreal", nil, nil, nil, "may_surreal_deck")
-					card:add_to_deck()
-					card:start_materialize()
-					G.jokers:emplace(card)
-					play_sound('may_surreal_joker')
-				end
-			return true end}))
-		else
-			G.GAME.may_surreal_sleeve_alt = true
-		end
-	end,
-}]] 
-
-CardSleeves.Sleeve {
-	key = 'interdimensional_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
-	config = { hands = -1, discards = -1, joker_slot = -1, hand_size = -1 },
-	loc_vars = function(self)
-		local key, vars
-		if self.get_current_deck_key() == "b_may_interdimensional_deck" then
-			key = self.key .. "_alt"
-		else
-			key = self.key
-		end
-		return { key = key, vars = vars }
-	end,
-	apply = function(self, sleeve)
-		if self.get_current_deck_key() ~= "b_may_interdimensional_deck" then
-			CardSleeves.Sleeve.apply(self, sleeve)
-			G.GAME.starting_params.hand_size = G.GAME.starting_params.hand_size + self.config.hand_size
-			G.E_MANAGER:add_event(Event({func = function()
-				if G.jokers then
-					local card = create_card("Joker", G.jokers, nil, "may_interdimensional", nil, nil, nil, "may_interdimensional_sleeve")
-					card:add_to_deck()
-					card:start_materialize()
-					G.jokers:emplace(card)
-					play_sound('may_interdimensional_joker')
-				end
-			return true end}))
-		else
-			G.GAME.may_interdimensional_sleeve_alt = true
-		end
-	end,
-}
-
-CardSleeves.Sleeve {
-	key = 'ethereal_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
-	config = { hands = 2, discards = 2, joker_slot = 3 },
-	loc_vars = function(self)
-		local key, vars
-		if self.get_current_deck_key() == "b_may_ethereal_deck" then
-			key = self.key .. "_alt"
-			self.config = { hands = 2, discards = 2, joker_slot = 3 }
-		else
-			key = self.key
-			self.config = { hands = -2, discards = -2, joker_slot = -3 }
-		end
-		return { key = key, vars = vars }
-	end,
-	apply = function(self, sleeve)
-		CardSleeves.Sleeve.apply(self, sleeve)
-		if self.get_current_deck_key() ~= "b_may_ethereal_deck" then
-			G.E_MANAGER:add_event(Event({func = function()
-				if G.jokers then
-					local card = create_card("Joker", G.jokers, nil, "may_ethereal", nil, nil, nil, "may_etherealdeck")
-					card:add_to_deck()
-					card:start_materialize()
-					G.jokers:emplace(card)
-					play_sound('may_ethereal_joker')
-				end
-			return true end}))
-		end
-	end,
-}
-
-CardSleeves.Sleeve {
 	key = 'power_sleeve',
-	atlas = 'may_cardsleeves',
-	pos =  { x = 0, y = 0 },
+	atlas = 'sleeve',
+	pos =  { x = 1, y = 1 },
 	loc_vars = function(self)
 		local key, vars
 		if self.get_current_deck_key() == "b_may_power_deck" then
@@ -669,5 +480,3 @@ CardSleeves.Sleeve {
 		end
 	end
 }
-
-end

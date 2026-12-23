@@ -31,10 +31,13 @@ SMODS.Enhancement {
             {
 			    '{X:mult,C:white}X1.4{} Mult',
             }, 
-            {
-                '{C:inactive,E:1}Art by HuyCorn{}'
-            }
 		}
+	}, 
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 10, y = 0 },
 	unlocked = true,
@@ -109,10 +112,13 @@ SMODS.Enhancement {
             {
 				may.hyp(1, 'mult', '^1.04')..' Mult',
     		}, 
-            {
-        		'{C:inactive,E:1}Art by Superb Thing{}'
-            }, 
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Superb Thing'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 1, y = 0 },
 	unlocked = true,
@@ -140,11 +146,17 @@ SMODS.Enhancement {
 				"when it is {C:attention}discarded{}",
 				"then {C:mult}remove{} this {C:dark_edition}Enhancement{}",
 			},
-			{
-				"{C:inactive,E:1}Idea by _TeKKen_{}", 
-				"{C:inactive,E:1}Art by Huycorn{}"
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 2, y = 0 },
 	unlocked = true,
@@ -205,13 +217,17 @@ SMODS.Enhancement {
 		name = 'Scorched Card',
 		text = { 
             {
-			    "{C:planet}Level up{} a {C:attention}random{}",
+				"{C:mult}Fixed{} {C:green}1 in 2{} to", 
+			    "{C:planet}level up{} a {C:attention}random{}",
 			    "{C:purple}Poker Hand{} when {C:mult}discarded{}",
             }, 
-            {
-                '{C:inactive,E:1}Art by HuyCorn{}'
-            }
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 4, y = 0 },
 	unlocked = true,
@@ -220,7 +236,7 @@ SMODS.Enhancement {
 	discovered = true,
 	atlas = 'enhancement',
 	calculate = function(self, card, context)
-		if context.discard and context.other_card == card then
+		if context.discard and context.other_card == card and SMODS.pseudorandom_probability(card, "may_scorched", 1, 2, "Scorched", true) then
 			local hand = may.rndhand()
 			may.th(hand)
 			level_up_hand(card, hand, nil, 1)
@@ -237,11 +253,14 @@ SMODS.Enhancement {
             {
 			    '{C:money}+$4{} when scored',
 				'{C:attention}Suitless{}, {C:attention}Rankless{}, {C:green}always{} scores', 
-            },
-            {
-                '{C:inactive,E:1}Art by HuyCorn{}'
-            }
+            }, 
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 5, y = 0 },
 	unlocked = true,
@@ -278,10 +297,13 @@ SMODS.Enhancement {
 			    "{C:dark_edition}Cardboard Cards{} {C:attention}held in hand{}",
 			    "{C:chips}+Chips{} equal to {X:green,C:white}X3{} their {C:attention}Nominal Chips{}"
             }, 
-            {
-                '{C:inactive,E:1}Art by HuyCorn{}'
-            }
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 6, y = 0 },
 	unlocked = true,
@@ -314,10 +336,13 @@ SMODS.Enhancement {
 			    "to all cards {C:attention}held in hand{}",
 			    "if played"
 			}, 
-			{
-                '{C:inactive,E:1}Art by HuyCorn{}'
-            }
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 7, y = 0 },
 	unlocked = true,
@@ -390,11 +415,14 @@ SMODS.Enhancement {
             {
 			    "Gives {X:mult,C:white}XMult{} equal to", 
 				"{X:mult,C:white}#1#{}"
-            }, 
-            {
-                '{C:inactive,E:1}Art by HuyCorn{}'
-            }
+            },
 		}
+	}, 
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 0, y = 0 },
 	unlocked = true,

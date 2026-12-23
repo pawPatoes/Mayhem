@@ -22,8 +22,8 @@ may.omniversal_catalyst_messages = {
 	"Oh yeah I'm also the fun facts guy.", 
 	"LONG LIVE LEGUMES",
 	"ALL HAIL THE DARK LORD OF THE TWIN MOONS", 
-	"Alex. Bring him. Embrace my chaos. And transcend.",
-	"Pineapple on pizza doesn't deserve the hate."
+	"The prism of mysteries thrives with chaos. Do you dare risk it all?",
+	"Pineapple on pizza is exquisite."
 }
 
 SMODS.Joker {
@@ -38,16 +38,22 @@ SMODS.Joker {
 				"{C:may_instability}+1{} Instability at the {C:attention}end of round{}", 
 				"{X:may_instability,C:white}X1.5{} Instability when {C:attention}Boss Blind{} is defeated", 
 				may.pager(), 
-				"Must {C:attention}own{} this Joker for {C:attention}5{} {C:inactive}(#7#){} Rounds to {C:attention}fuse{} it", 
+				"Must own this {C:attention}Joker{} for {C:attention}5{} {C:inactive}(#7#){} Rounds to {C:dark_edition}fuse{} it", 
 				may.pager(), 
 				"{C:inactive,s:0.7,E:1}#5#{}", 
 			}, 
-			may.add_fusion_text('many Jokers', 'more powerful counterparts', 'Varies'),
-			{
-				"{C:inactive,E:1}Art by FirstTry{}",
-				"{C:inactive,E:1}Original idea by Pakins{}"
-			},
+			may.add_fusion_text('many Jokers', 'more powerful counterparts'),
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: FirstTry'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: Pakins'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	loc_vars = function(self, info_queue, card)
 		may.tut_tip(info_queue, 'instability')
@@ -96,22 +102,25 @@ SMODS.Joker {
 		text = {
             {
 			    "{C:money}Selling{} {C:attention}Jokers{} gives", 
-				"{C:attention}all{} {C:purple}Poker Hands{} "..may.hyp(4, 'multchips', '#3##1#').." Chips & Mult", 
+				"all {C:purple}Poker Hands{} "..may.hyp(4, 'multchips', '#3##1#').." Chips & Mult", 
 				may.pager(60),
                 "Held copies of {C:may_paradoxical}Omniversal Catalyst{} give", 
                 may.hyp(4, 'multchips', '#3##2#').." Chips & Mult", 
 				may.pager(60),
-                "At {C:attention}the end of round{}, add {C:may_instability}Instability{}", 
-				"to {C:attention}both operands{}", 
+                "At the {C:attention}end of round{}, add {C:may_instability}Instability{}", 
+				"to both {C:attention}operands{}", 
 				may.pager(60),
 				"{C:inactive}G = #4#{}", 
 				may.pager(60), 
                 "{C:inactive,E:1,s:0.7}i am evil now{}"
             }, 
-            {
-                "{C:inactive,E:1}Original art by silly_goober_0nthewall{}"
-            }
 		}
+	},
+	sub_text = {
+		{
+			text = {'(Original) Art: kirko'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { hyper_multchips = 5, hyper_multchips2 = 25 } },
 	rarity = 'may_paradoxical',

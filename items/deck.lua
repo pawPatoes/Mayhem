@@ -101,15 +101,15 @@ SMODS.Back {
 	loc_txt = {
 		name = "Gray Deck",
 		text = {
-			"All {C:attention}cards{} in deck start with",
-			"a {C:attention}random{} {C:dark_edition}Seal{}",
+			"All {C:attention}cards{} in full deck start with",
+			"a random {C:dark_edition}Enhancement{}",
 			"{C:inactive,E:1,s:0.7}actually its grey !!!{}"
 		},
 	},
 	apply = function(self)
 		G.E_MANAGER:add_event(Event({func = function()
 			for k, v in ipairs(G.playing_cards) do
-				v:set_seal(SMODS.poll_seal({ guaranteed = true, type_key = "gray_deck" }), true, false)
+				v:set_ability(G.P_CENTERS[SMODS.poll_enhancement({ guaranteed = true })])
 			end
 		return true end}))
 	end
@@ -312,61 +312,6 @@ SMODS.Back {
 	end
 }
 
---[[SMODS.Back {
-	name = "Osmium deck",
-	key = "osmium_deck",
-	atlas = 'placeholder',
-	pos = { x = 4, y = 2 },
-	config = { joker_slot = -3 }, 
-	loc_txt = {
-		name = "Osmium Deck",
-		text = {
-			"All {C:attention}consumables{} have",
-			"{C:dark_edition,T:e_may_metallic}Metallic Edition{}",
-			"{C:mult}-3{} Joker Slots and",
-			"Consumable Slots"
-		},
-	},
-	apply = function(self)
-		G.GAME.may_osmium_deck = true
-		G.E_MANAGER:add_event(Event({func = function()
-			G.consumeables:change_size(-3)
-		return true end}))
-	end,
-}
-
-SMODS.Back {
-	name = "Centurion Deck",
-	key = "centurion_deck",
-	atlas = 'placeholder',
-	config = { vouchers = { 'v_may_increment', 'v_may_increase', 'v_may_stardust', 'v_may_meteor' } },
-	pos = { x = 4, y = 2 },
-	loc_txt = {
-		name = "Centurion Deck",
-		text = {
-			"Mr. Tee Bee Ay", 
-		} 
-	},
-	apply = function(self)
-		G.E_MANAGER:add_event(Event({func = function()
-			may.level_up_all_hands(card, true, 2)
-			for k, v in pairs(G.GAME.hands) do
-				v.mult = v.mult * 2
-				v.chips = v.chips * 2
-			end
-		return true end}))
-	end,
-	calculate = function(self, back, context)
-		if context.setting_blind and G.GAME.blind.boss then
-			G.GAME.blind.chips = G.GAME.blind.chips * 10
-			G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
-			G.hand_text_area.blind_chips:juice_up()
-			play_sound('may_blind_size')
-			delay(0.4)
-		end
-	end
-}]] 
-
 SMODS.Back {
 	name = "Phantasm Deck",
 	key = "phantasm_deck",
@@ -419,8 +364,13 @@ SMODS.Back {
 			"{C:attention}Start{} with {C:dark_edition}Score Operator{}",
 			"set to {C:attention}DSM{}",
 			"{C:may_score}Score{}=(({C:chips}Chips{}+({C:mult}Mult{}X(1+log10({C:chips}Chips{}))))X{C:chips}Chips{})^0.8", 
-			"{C:inactive,E:1}Art by Grahkon{}"
 		},
+	},
+	sub_text = {
+		{
+			text = {'Art: Grahkon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	apply = function(self)
 		G.E_MANAGER:add_event(Event({func = function()
@@ -536,32 +486,6 @@ SMODS.Back {
 }
 
 --[[SMODS.Back {
-	name = "Pulse Deck",
-	key = "pulse_deck",
-	atlas = 'placeholder',
-	misc_badge = may_wip_badge,
-	pos = { x = 4, y = 2 }, 
-	config = { joker_slot = -2 }, 
-	loc_txt = {
-		name = "Pulse Deck",
-		text = {
-			"{C:attention}Retrigger{} leftmost and", 
-			"rightmost Jokers {C:attention}2{} times",
-			"{C:mult}-2{} Joker Slots"
-		},
-	},
-	calculate = function(self, back, context)
-		if context.retrigger_joker_check and not context.retrigger_joker and context.other_card ~= self and (context.other_card == G.jokers.cards[1] or context.other_card == G.jokers.cards[#G.jokers.cards]) then
-			return {
-				repetitions = 2,
-				card = back, 
-				message = 'Again!'
-			}
-		end
-	end
-}]] 
-
---[[SMODS.Back {
 	name = "Test Deck",
 	key = "test_deck",
 	atlas = 'deck',
@@ -577,21 +501,25 @@ SMODS.Back {
 	},
 	apply = function(self)
 		G.E_MANAGER:add_event(Event({trigger = 'after',delay = 0.15,func = function() 
+			G.GAME.may_endless_mode = true
 			level_up_hand(nil, 'High Card', true, 1e25)
-			ease_dollars(9999)
-			--add_skill_xp(99999)
-			--for i = 1, 25 do 
-				--local new = SMODS.add_card({ set = 'Planet' })
-				--new:set_edition(SMODS.poll_edition({ guaranteed = true }))
-			--end
-			SMODS.add_card({ key = 'j_may_acum' })
-			for i = 1, 5 do
-				SMODS.add_card({ key = 'c_may_paladin', area = G.consumeables })
-				SMODS.add_card({ key = 'c_may_hoxxes' })
-				SMODS.add_card({ key = 'c_may_reign', area = G.consumeables })
-				SMODS.add_card({ key = 'c_tower' })
+			ease_dollars(1e100)
+			for k, v in pairs({
+				'fortuitum_magica', 
+				'omniversal_catalyst', 
+			}) do 
+				SMODS.add_card({ key = 'j_may_'..v })
 			end
+			local m = SMODS.add_card({ key = 'c_magician' })
+			m:setQty(100)
 		return true end})) 
-		may.hand_multchips_all(card, nil, false, nil, {2, 11})
+		--may.hand_multchips_all(card, nil, false, nil, {2, 11})
 	end, 
+	calculate = function(self, card, context)
+		if (context.cardarea == G.play and context.repetition) or (context.blueprint and context.cardarea == G.play and context.repetition) and not context.repetition_only then
+			return {
+				repetitions = 10
+			}
+		end
+	end 
 }]] 

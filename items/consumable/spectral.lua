@@ -14,10 +14,13 @@ SMODS.Consumable {
 				"{C:spectral}Spectral Cards{}", 
 				"{C:inactive}Requires room{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	can_use = function(self, card)
 		return may.canuse() and (G.consumeables and #G.consumeables.cards < G.consumeables.config.card_limit + ( card.area == G.consumeables and 1 or 0 ))
@@ -71,11 +74,14 @@ SMODS.Consumable {
 				"{C:attention}used{} this run", 
 				"{C:inactive}Aeon excluded, requires room{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
 		}
 	}, 
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	loc_vars = function(self, info_queue, card)
 		local fool_c = G.GAME.last_spectral and G.P_CENTERS[G.GAME.last_spectral] or nil
 		local last_spectral = fool_c and localize { type = 'name_text', key = fool_c.key, set = fool_c.set } or localize('k_none')
@@ -521,10 +527,13 @@ SMODS.Consumable {
 				"to {C:attention}#1#{} selected",
 				"card in your hand"
 			}, 
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { max_highlighted = 1, extra = "may_error_seal" },
 	pos = { x = 2, y = 5 },
@@ -905,10 +914,13 @@ SMODS.Consumable {
 				"{C:attention}held in hand{} into", 
 				"{C:dark_edition}Stone Cards{}",
 			}, 
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 3, y = 5 },
 	atlas = 'spectral',
@@ -964,10 +976,13 @@ SMODS.Consumable {
 				"a {C:green}#1# in #2#{} chance to",
 				"give {C:money}+#3#{} Interest Cap",
 			}, 
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { odds = 3, interest_cap = 1 } },
 	pos = { x = 4, y = 5 },
@@ -1031,10 +1046,13 @@ SMODS.Consumable {
 				"{C:dark_edition}Laminated{} or {C:dark_edition}Vignette{} to {C:attention}#3#{} selected",
 				"{C:attention}playing card{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 5, y = 5 },
 	atlas = 'spectral',
@@ -1102,10 +1120,13 @@ SMODS.Consumable {
 				may.pager(50),
 			    "{C:inactive}Will give{} {C:money}+$#1#{}"
 			},
-			{
-				"{C:inactive,E:1}Art by s_n_i_p_e_r.{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: s_n_i_p_e_r.'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 1, y = 4 },
 	atlas = 'spectral',
@@ -1673,7 +1694,7 @@ SMODS.Consumable {
 		if G.playing_cards then
 			for k, v in pairs(G.playing_cards) do
 				if not SMODS.has_no_suit(v) and not SMODS.has_any_suit(v) then
-					if not table_hasvalue(found, v:may_get_suit()) then
+					if v:may_get_suit() and not table_hasvalue(found, v:may_get_suit()) then
 						table.insert(found, v:may_get_suit())
 						interest = interest + 0.25
 					end
@@ -1691,7 +1712,7 @@ SMODS.Consumable {
 		local interest, interest_cap, found = 0, 0, {}
 		for k, v in pairs(G.playing_cards) do
 			if not SMODS.has_no_suit(v) and not SMODS.has_any_suit(v) then
-				if not table_hasvalue(found, v:may_get_suit()) then
+				if v:may_get_suit() and not table_hasvalue(found, v:may_get_suit()) then
 					table.insert(found, v:may_get_suit())
 					interest = interest + 0.25
 				end
@@ -3071,10 +3092,13 @@ SMODS.Consumable {
 				may.pager(90), 
 				"{C:inactive,s:0.8}Does not consider perma-bonuses beyond ^Chips/^Mult{}"
 			}, 
-			{
-				"{C:inactive,E:1}Originally from POLTERWORX{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Idea: POLTERWORX'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	set = 'Spectral',
     hidden = true,

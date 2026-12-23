@@ -1,96 +1,4 @@
 -- Rare Jokers
-	
---[[SMODS.Joker {
-	key = 'jonas',
-	loc_txt = {
-		name = 'Jonas',
-		text = {
-            {
-			    "{X:mult,C:white}X#1#{} Mult", 
-            }, 
-            {
-                "{C:inactive,E:1}Improved art by _TeKKen_{}"
-            }
-		}
-	},
-	rarity = 3,
-	atlas = 'joker1',
-	pos = { x = 4, y = 17 },
-	blueprint_compat = true,
-	config = { extra = { Xmult = 4, } },
-	cost = 8,
-    endless = true, 
-	attributes = {
-		'xmult'
-	}, 
-	loc_vars = function(self, info_queue, card)
-        return {vars = { card.ability.extra.Xmult } }
-	end,
-	calculate = function(self, card, context)
-		if context.joker_main and card.ability.extra.Xmult > 1 then
-			return {
-				Xmult_mod = card.ability.extra.Xmult,
-				message = 'X'..card.ability.extra.Xmult..' Mult',
-				colour = G.C.MULT,
-				card = card
-			}
-		end
-	end,
-    in_pool = function(self, args)
-        return G.GAME.may_endless_mode, { allow_duplicates = false }
-    end
-}
-
-SMODS.Joker {
-	key = 'lil_prince',
-	loc_txt = {
-		name = "Lil' Prince",
-		text = {
-            {
-			    may.hyp(1, 'mult', '^#1#').." Mult if played",
-			    "hand is {C:attention}Royal Flush{},",
-			    "{C:attention}otherwise{} hand will {C:mult}not score{}",
-            }, 
-            {
-			    "{C:inactive,E:1}Art by _TeKKen_{}"
-            }
-		}
-	},
-	rarity = 3,
-	atlas = 'joker1',
-	pos = { x = 3, y = 9 },
-	blueprint_compat = true,
-	demicoloncompat = true,
-	immutable = true,
-	endless = true,
-	cost = 6,
-	config = { extra = { Emult = 1.5 } },
-	attributes = {
-		'emult', 
-		'hand_type'
-	}, 
-	loc_vars = function(self, info_queue, card)
-		return { vars = { card.ability.extra.Emult } }
-	end,
-	calculate = function(self, card, context)
-		if (context.joker_main and next(context.poker_hands['may_Royal Flush'])) or context.forcetrigger then
-			return {
-				e_mult = card.ability.extra.Emult,
-				message_card = card,
-			}
-		end
-		if context.debuff_hand and context.scoring_name ~= 'may_Royal Flush' then
-			return {
-				debuff = true, 
-				debuff_text = 'Lil\' Princed!', 
-				debuff_source = card
-			}
-		end
-	end, 
-    in_pool = function(self, args)
-        return G.GAME.may_endless_mode, { allow_duplicates = false }
-    end
-}]] 
 
 SMODS.Joker {
 	key = 'canyon',
@@ -103,10 +11,13 @@ SMODS.Joker {
 				"{C:attention}number card{} is {C:mult}destroyed{}", 
 				"{C:mult}Resets{} when {C:attention}Boss Blind{} is {C:green}defeated{}", 
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}", 
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { x_chips = 1, x_chips_gain = 0.5 } },
 	rarity = 3,
@@ -168,10 +79,13 @@ SMODS.Joker {
 				"{C:attention}Jacks{} give {X:chips,C:white}X#1#{} Chips",
 				"when scored", 
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}", 
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { x_chips = 1.75 } },
 	rarity = 3,
@@ -206,10 +120,13 @@ SMODS.Joker {
 				"{C:mult}Discarded{} cards {C:green}gain{}", 
 				"{X:chips,C:white}+X#1#{} Chips"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}", 
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { x_chips = 0.01 } },
 	rarity = 3,
@@ -247,10 +164,13 @@ SMODS.Joker {
 				"{C:green}+#1#{} {C:chips}hand{} and {C:mult}discard{}", 
 				"against {C:mult}non-{}{C:attention}Boss Blinds{}"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}", 
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { mod = 1 } },
 	rarity = 3,
@@ -289,10 +209,13 @@ SMODS.Joker {
 				"to apply {C:dark_edition}Negative{} to a random held {C:attention}Consumable{}", 
 				"{C:mult}without{} an {C:dark_edition}Edition{}"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}", 
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { odds = 2 } },
 	rarity = 3,
@@ -350,11 +273,18 @@ SMODS.Joker {
 				may.pager(45),
 				"{C:inactive,E:1,s:0.7}LONG LIVE LEGUMES{}"
 		    }, 
-            {
-			    "{C:inactive,E:1}Art & idea by _TeKKen_{}"
-            }
 	    },
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
+	},
 	config = { extra = { Xmult = 1.2 } },
 	rarity = 3,
 	atlas = 'joker1',
@@ -391,278 +321,6 @@ SMODS.Joker {
 	end
 }
 
---[[SMODS.Joker {
-	key = 'nose',
-	loc_txt = {
-		name = {"Nose", "{C:dark_edition,s:0.6}N Joker"},
-		text = {
-            {
-			    "If played hand is {C:attention}Three of a kind{},",
-			    "all played {C:attention}cards{} gain {C:mult}+#1#{} Mult",
-			    "Increases by {C:attention}#2#{} for every owned {C:dark_edition}Sly Joker{}",
-			    "at the {C:attention}end of round{}",
-            }, 
-            {
-			    "{C:inactive,E:1}Original idea & art by _TeKKen_{}"
-            }, 
-		}
-	},
-	rarity = 3,
-	atlas = 'joker1',
-	n_joker = true,
-	pools = { N = true },
-	pos = { x = 2, y = 10 },
-	blueprint_compat = true,
-	demicoloncompat = true,
-	cost = 6,
-	config = { extra = { mult = 3, mult_gain = 3} },
-	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = G.P_CENTERS['j_sly']
-		return { vars = { card.ability.extra.mult, card.ability.extra.mult_gain } }
-	end,
-	calculate = function(self, card, context)
-		if context.individual and context.cardarea == G.play and G.GAME.current_round.current_hand.handname == localize("Three of a Kind", 'poker_hands') then
-			context.other_card.ability.perma_mult = context.other_card.ability.perma_mult or 0
-            context.other_card.ability.perma_mult = context.other_card.ability.perma_mult + card.ability.extra.mult
-			return {
-				message = 'Upgraded!',
-				card = context.other_card,
-				colour = G.C.MULT
-			}
-		end
-		if context.end_of_round and context.cardarea == G.jokers then
-			local amount = 0
-			for k, v in ipairs(G.jokers.cards) do
-				if v.config.center.key == 'j_sly' then
-					amount = amount + card.ability.extra.mult_gain
-				end
-			end
-			if amount ~= 0 then
-				card.ability.extra.mult = card.ability.extra.mult + amount
-				return {
-					message = 'Upgraded! (+'..amount..')',
-					card = card,
-					colour = G.C.MULT
-				}
-			end
-		end
-		if context.forcetrigger then
-			local amount = 0
-			for k, v in ipairs(G.jokers.cards) do
-				if v.config.center.key == 'j_sly' then
-					amount = amount + card.ability.extra.mult_gain
-				end
-			end
-			if amount ~= 0 then
-				card.ability.extra.mult = card.ability.extra.mult + amount
-				return {
-					message = 'Upgraded! (+'..amount..')',
-					card = card,
-					colour = G.C.MULT
-				}
-			end
-		end
-	end
-}
-
-SMODS.Joker {
-	key = 'grafitti_n',
-	loc_txt = {
-		name = {"Grafitti N", "{C:dark_edition,s:0.6}N Joker"},
-		text = {
-            {
-			    "If played hand is {C:attention}Three of a kind{},",
-			    "{C:green}#1# in #2#{} chance to create a {C:dark_edition}Foil{} {C:attention}Sly Joker{}",
-			    "{C:green}Always{} triggers if you own {C:attention}3{} or more {C:dark_edition}N{} jokers",
-			    "{C:mult}Works once per round{}",
-			    "{C:inactive}(Must have room){}",
-			    "{C:inactive}#3#, #4#{}",
-            }, 
-            {
-			    "{C:inactive,E:1}Original idea & art by _TeKKen_{}"
-            }, 
-		} 
-	},
-	rarity = 3,
-	atlas = 'joker1',
-	n_joker = true,
-	pools = { N = true },
-	pos = { x = 3, y = 10 },
-	blueprint_compat = true,
-	demicoloncompat = true,
-	cost = 6,
-	config = { extra = { odds = 6, cantrigger = true, guaranteed = false} },
-	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = G.P_CENTERS['e_foil']
-		info_queue[#info_queue + 1] = G.P_CENTERS['j_sly']
-		return { vars = { (G.GAME.probabilities.normal or 1), card.ability.extra.odds, card.ability.extra.cantrigger and 'Active' or 'Inactive', card.ability.extra.guaranteed and 'guaranteed' or 'not guaranteed' } }
-	end,
-	calculate = function(self, card, context)
-		if context.before and G.GAME.current_round.current_hand.handname == localize("Three of a Kind", 'poker_hands') and #G.jokers.cards + G.GAME.joker_buffer < G.jokers.config.card_limit and card.ability.extra.cantrigger then
-			if card.ability.extra.guaranteed then
-				local card2 = create_card('Joker', G.jokers, nil, nil, nil, nil, 'j_sly', 'may_n')
-				G.jokers:emplace(card2)
-				card2:add_to_deck()
-				card2:set_edition({foil = true}, false, false)
-				card.ability.extra.cantrigger = false
-			else
-				if pseudorandom('may_grafitti_n') < G.GAME.probabilities.normal / card.ability.extra.odds then
-					local card2 = create_card('Joker', G.jokers, nil, nil, nil, nil, 'j_sly', 'may_n')
-					G.jokers:emplace(card2)
-					card2:add_to_deck()
-					card2:set_edition({foil = true}, false, false)
-					card.ability.extra.cantrigger = false
-				end
-			end
-		end
-		if context.end_of_round and context.cardarea == G.jokers and card.ability.extra.cantrigger == false then
-			card.ability.extra.cantrigger = true
-			return {
-				message = 'Activated!',
-				card = card
-			}
-		end
-		if context.forcetrigger then
-			local card2 = create_card('Joker', G.jokers, nil, nil, nil, nil, 'j_sly', 'may_n')
-			G.jokers:emplace(card2)
-			card2:add_to_deck()
-			card2:set_edition({foil = true}, false, false)
-			card.ability.extra.cantrigger = false
-		end
-	end,
-	update = function(self, card, dt)
-		if G.GAME.blind then
-			local amount = 0
-			for k, v in ipairs(G.jokers.cards) do
-				if v.config.center.n_joker and v ~= card then
-					amount = amount + 1
-					if amount >= 3 then
-						card.ability.extra.guaranteed = true
-					end
-				end
-			end
-		end
-	end
-}
-
-SMODS.Joker {
-	key = 'nnnn',
-	loc_txt = {
-		name = {"NNNN", "{C:dark_edition,s:0.6}N Joker"},
-		text = {
-			"{C:attention}Retrigger{} all {C:dark_edition}N{} {C:attention}Jokers{} for",
-			"{C:attention}every Ace{} in {C:attention}scoring hand{}",
-			"If played hand is {C:attention}Three of a Kind{}, set the rank of",
-			"{C:attention}all scoring cards{} to {C:attention}Aces{}",
-			"{C:inactive}(NNNN excluded){}"
-		}
-	},
-	rarity = 3,
-	atlas = 'joker1',
-	n_joker = true,
-	pools = { N = true },
-	demicoloncompat = true,
-	pos = { x = 1, y = 16 },
-	blueprint_compat = true,
-	cost = 6,
-	config = { extra = { odds = 6, cantrigger = true, guaranteed = false} },
-	loc_vars = function(self, info_queue, card)
-		return { vars = { (G.GAME.probabilities.normal or 1), card.ability.extra.odds, card.ability.extra.cantrigger and 'Active' or 'Inactive', card.ability.extra.guaranteed and 'guaranteed' or 'not guaranteed' } }
-	end,
-	calculate = function(self, card, context)
-		local amount = 0
-		if context.before then
-			for k, v in pairs(context.scoring_hand) do
-				if context.scoring_hand[k]:get_id() == 14 then
-					amount = amount + 1
-				end
-			end
-			if (not context.blueprint) and next(context.poker_hands['Three of a Kind']) then
-				for _, card in ipairs(context.scoring_hand) do
-					assert(SMODS.change_base(card, nil, "Ace"))
-				end
-				return {
-					message = "Nace!",
-					colour = G.C.DARK_EDITION,
-				}
-			end
-		end
-		if context.retrigger_joker_check and not context.retrigger_joker and context.other_card ~= self and context.other_card ~= card and may.is_n(context.other_card) then
-			if amount > 0 then
-				return {
-					repetitions = amount,
-					message = 'Again!',
-					card = card
-				}
-			end
-		end
-		if context.forcetrigger then
-			for _, card in ipairs(context.scoring_hand) do
-					assert(SMODS.change_base(card, nil, "Ace"))
-			end
-			return {
-				message = "Nace!",
-				colour = G.C.DARK_EDITION,
-			}
-		end
-	end
-}
-
-SMODS.Joker {
-	key = 'burning_n',
-	loc_txt = {
-		name = {'Burning N', "{C:dark_edition,s:0.6}N Joker"},
-		text = {
-			"{C:green}#1# in #2#{} chance to",
-			"apply {C:attention}Scorched{} to",
-			"all {C:attention}played cards{} if played",
-			"Poker Hand is {C:attention}Three of a Kind{}"
-		}
-	},
-	rarity = 3,
-	atlas = 'joker1',
-	blueprint_compat = false,
-	demicoloncompat = true,
-	pos = { x = 4, y = 8 },
-	pools = { N = true },
-	config = { extra = { odds = 2 } },
-	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = G.P_CENTERS['m_may_scorched']
-		return { vars = { (G.GAME.probabilities.normal or 1), card.ability.extra.odds } }
-	end,
-	cost = 7,
-	calculate = function(self, card, context)
-		if context.before and context.cardarea == G.jokers and G.GAME.current_round.current_hand.handname == localize("Three of a Kind", 'poker_hands') then
-			if pseudorandom('may_burning_n') < G.GAME.probabilities.normal / card.ability.extra.odds then
-				for k, v in ipairs(context.scoring_hand) do
-					v:set_ability('m_may_scorched', nil, true)
-				end
-				G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
-					play_sound('holo1')
-				return true end}))
-				return {
-					card = card,
-					message = "Scorched!",
-					colour = G.C.DARK_EDITION
-				}
-			end
-		end
-		if context.forcetrigger then
-			for k, v in ipairs(context.scoring_hand) do
-				v:set_ability("m_may_scorched", nil, true)
-			end
-			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
-				play_sound('holo1')
-			return true end}))
-			return {
-				card = card,
-				message = "Scorched!",
-				colour = G.C.DARK_EDITION
-			}
-		end
-	end
-}]] 
-
 SMODS.Joker {
 	key = 'collectors_edition',
 	loc_txt = {
@@ -672,7 +330,7 @@ SMODS.Joker {
 				may.hyp(1, 'mult', '^#1#').." Mult if",
 				"this {C:attention}Joker{} has an {C:dark_edition}Edition{}",
 			},
-			may.add_fusion_text('Diskus Kollectum', 'Diskus Dominus', may.get_condition('diskus_dominus'))
+			may.add_fusion_text('Diskus Kollectum', 'Diskus Dominus')
 		}
 	},
 	config = { extra = { Emult = 1.15 } },
@@ -693,7 +351,7 @@ SMODS.Joker {
 	calculate = function(self, card, context)
 		if (context.joker_main and card.edition) or context.forcetrigger then
 			return {
-				Emult_mod = card.ability.extra.Emult,
+				e_mult = card.ability.extra.Emult,
 				message_card = card
 			}
 		end
@@ -709,11 +367,14 @@ SMODS.Joker {
 				"Other {C:attention}Jokers{} with an {C:dark_edition}Edition{}",
 				"give {X:chips,C:white}X#1#{} Chips",
 			},
-			may.add_fusion_text('Diskus', 'Diskus Kollectum', may.get_condition('diskus_kollectum')), 
-            {
-                "{C:inactive,E:1}Improved art by _TeKKen_{}"
-            }
+			may.add_fusion_text('Diskus', 'Diskus Kollectum'), 
 		}
+	},
+	sub_text = {
+		{
+			text = {'Improved Art: obs'}, 
+			colours = {may.C.score}
+		}, 
 	},
 	rarity = 3,
 	atlas = 'joker1',
@@ -759,11 +420,18 @@ SMODS.Joker {
                 "copies of {C:tarot}The Wheel of Fortune{}",
                 "with {C:mult}0{} {C:money}sell value{}"
 			},
-			may.add_fusion_text('Wheel of Eternity', 'Diskus', may.get_condition('diskus')),
-			{
-				"{C:inactive,E:1}Art & idea by _TeKKeN_{}"
-			},
+			may.add_fusion_text('Wheel of Eternity', 'Diskus'),
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	config = { extra = { cards = 5 } },
 	rarity = 3,
@@ -814,7 +482,7 @@ SMODS.Joker {
 				may.pager(65),
 				"{C:inactive}Currently {X:chips,C:white}X#3#{} {C:inactive}Chips{}"
 			},
-			may.add_fusion_text('Omniversal Catalyst', 'Intergalactic Tempest', may.get_condition('intergalactic_tempest')),
+			may.add_fusion_text('Omniversal Catalyst', 'Intergalactic Tempest'),
 		}
 	},
 	config = { extra = { Xchips_gain = .05, Xchips = 0.05 } },
@@ -871,63 +539,6 @@ SMODS.Joker {
 	end
 }
 
---[[SMODS.Joker {
-	key = 'royale',
-	loc_txt = {
-		name = 'Royale',
-		text = {
-			{
-				"This Joker {C:attention}gains{} {X:mult,C:white}+X#1#{} Mult",
-				"if played Poker Hand is {C:attention}Royal Flush{}",
-				"{C:inactive}Currently {X:mult,C:white}X#2#{} {C:inactive}Mult{}",
-			},
-			may.add_fusion_text('Omniversal Catalyst', 'Little Prince', may.get_condition('little_prince'))
-		}
-	},
-	config = { extra = { Xmult_gain = 2, Xmult = 1 } },
-	pos = { x = 4, y = 3 },
-	cost = 5,
-	rarity = 3,
-	unlocked = true,
-	discovered = true,
-	blueprint_compat = true,
-	demicoloncompat = true,
-	no_tree = true,
-	atlas = 'joker1',
-	attributes = {
-		'xmult', 
-		'scaling', 
-		'hand_type'
-	}, 
-	loc_vars = function(self, info_queue, card)
-        return {vars = {card.ability.extra.Xmult_gain, card.ability.extra.Xmult}}
-    end,
-    calculate = function(self, card, context)
-		if context.joker_main and card.ability.extra.Xmult > 1 then
-			return {
-				message = "X"..card.ability.extra.Xmult.." Mult",
-				colour = G.C.MULT,
-				Xmult_mod = card.ability.extra.Xmult,
-				card = card,	
-			}
-		end
-		if context.before and next(context.poker_hands['may_Royal Flush']) and not context.blueprint then
-			card.ability.extra.Xmult = card.ability.extra.Xmult + card.ability.extra.Xmult_gain
-			return {
-				message = 'Upgraded!',
-				colour = G.C.MULT,
-			}
-		end
-		if context.forcetrigger then
-			card.ability.extra.Xmult = card.ability.extra.Xmult + card.ability.extra.Xmult_gain
-			return {
-				message = 'Upgraded!',
-				colour = G.C.MULT,
-			}
-		end
-	end
-}]]
-
 SMODS.Joker {
 	key = 'bad_handwriting',
 	loc_txt = {
@@ -976,10 +587,17 @@ SMODS.Joker {
 				"played {C:hearts}Hearts{} have a {C:green}#1# in #2#{} chance",
 				"to give "..may.hyp(1, 'mult', '^#3#').." Mult when scored",
 			},
-			{
-				"{C:inactive,E:1}Art & idea by _TeKKen_{}"
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	config = { extra = { odds = 3, Emult = 1.2 } },
 	pos = { x = 0, y = 11 },
@@ -1038,10 +656,17 @@ SMODS.Joker {
 				"played {C:diamonds}Diamonds{} have a {C:green}#1# in #2#{} chance",
 				"to give {C:money}+#3#{} Interest Cap after scoring",
 			},
-			{
-				"{C:inactive,E:1}Art & original idea by _TeKKen_{}"
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	config = { extra = { odds = 4, interest_cap = 5 } },
 	pos = { x = 5, y = 10 },
@@ -1095,10 +720,17 @@ SMODS.Joker {
 				"if you currently have {C:attention}more{} {C:mult}Mult{} {C:attention}than{} {C:chips}Chips{}",
 				"{C:inactive}Doesn't require room{}"
 			},
-			{
-				"{C:inactive,E:1}Art & original idea by _TeKKen_{}"
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	config = { extra = { odds = 3 } },
 	pos = { x = 2, y = 8 },
@@ -1164,10 +796,17 @@ SMODS.Joker {
 				"to give {C:purple}+#3#{} Card Selection Limit when scored",
 				"if {C:attention}Hand Size{} is {C:attention}bigger{} than {X:attention,C:white}X#4#{} {C:purple}Card Selection Limit{}",
 			},
-			{
-				"{C:inactive,E:1}Art & original idea by _TeKKen_{}"
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	config = { extra = { odds = 6, selectionlimit = 1, multiplier = 0.5 } },
 	pos = { x = 5, y = 8 },
@@ -1210,51 +849,6 @@ SMODS.Joker {
 	end
 }
 
---[[SMODS.Joker {
-	key = 'hurley',
-	loc_txt = {
-		name = 'Hurley',
-		text = {
-			{
-				"Scoring {C:attention}10s{} have a",
-				"{C:green}#2# in #3#{} chance to give {C:money}$#1#{}",
-			},
-			may.add_fusion_text('Omniversal Catalyst', 'Ultimate Hurley', may.get_condition('ultimate_hurley')),
-			{
-				"{C:inactive,E:1}Concept by therealten95{}"
-			},
-		}
-	},
-	config = { extra = { dollars = 10, odds = 5 } },
-	rarity = 3,
-	atlas = 'joker1',
-	blueprint_compat = true,
-	demicoloncompat = true,
-	pos = { x = 5, y = 7 },
-	cost = 10,
-	loc_vars = function(self, info_queue, card)
-		return { vars = { card.ability.extra.dollars, (G.GAME.probabilities.normal or 1), card.ability.extra.odds } }
-	end,
-	calculate = function(self, card, context)
-		if context.individual and context.cardarea == G.play then
-			if context.other_card:get_id() == 10 then
-				if pseudorandom('may_hurley') < G.GAME.probabilities.normal / card.ability.extra.odds then	
-					return {
-						card = context.other_card,
-						dollars = card.ability.extra.dollars,
-					}
-				end
-			end
-		end
-		if context.forcetrigger then
-			return {
-				card = context.other_card,
-				dollars = card.ability.extra.dollars,
-			}
-		end
-	end
-}]] 
-
 SMODS.Joker {
 	key = 'bag_of_fortune',
 	loc_txt = {
@@ -1264,11 +858,14 @@ SMODS.Joker {
 			    "When {C:attention}hand{} is {C:attention}played{},",
 			    "create a {C:attention}random Tag{}"
             }, 
-            {
-                "{C:inactive}Art by mags{}"
-            }
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: mags'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	}, 
 	rarity = 3,
 	atlas = 'joker2',
 	blueprint_compat = true,
@@ -1299,11 +896,17 @@ SMODS.Joker {
 				may.pager(50),
 				"{C:inactive,E:1,s:0.7}When I go to the store, I like to buy cheese! :D{}"
 			},
-			{
-				"{C:inactive,E:1}Art by therealten95{}", 
-				"{C:inactive,E:1}Idea by _TeKKen_{}"
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: therealten95'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	config = { extra = { slots = 3, p_dollars = -4 } },
 	rarity = 3,
@@ -1355,10 +958,13 @@ SMODS.Joker {
 				may.pager(),
 				"{C:inactive,E:1,s:0.7}I hope we're not gonna overscore too much...{}"
             }, 
-			{
-				"{C:inactive,E:1}Art by therealten95{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: therealten95'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 5, y = 5 },
 	cost = 6,
@@ -1433,7 +1039,7 @@ SMODS.Joker {
 				may.pager(50),
 				"{C:inactive,E:1,s:0.7}The 4th retrigger is a mere illusion. Big Nacho is watching.{}"
 			},
-			may.add_fusion_text('Omniversal Catalyst', 'Acum', may.get_condition('acum'))
+			may.add_fusion_text('Omniversal Catalyst', 'Acum')
 		}
 	},
 	config = { extra = { repetitions = 3 } },
@@ -1481,11 +1087,18 @@ SMODS.Joker {
                 "{C:inactive}Does not require room, excludes self{}", 
                 "{C:inactive}Common >> Uncommon >> Rare >> Epic >> Legendary{}", 
 			},
-			{
-				"{C:inactive,E:1}Art by 2Much{}"
-			}
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: 2Much'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Thematic Idea: Angry Birds (2009)'}, 
+			colours = {G.C.FILTER}
+		}, 
+	},  
 	config = { extra = { consumables = 8, rarity = 1 } },
 	pos = { x = 1, y = 7 },
 	cost = 15,
@@ -1550,6 +1163,62 @@ SMODS.Joker {
 					G.ROOM.jiggle = G.ROOM.jiggle + 1
 				return true end}))			
 			end
+		end
+	end
+}
+
+SMODS.Joker {
+	key = 'high_roller',
+	loc_txt = {
+		name = 'High Roller',
+		text = {
+			{
+				"{C:dark_edition}Lucky Cards{} have a {C:green}#1# in #2#{} chance", 
+				"to give {X:chips,C:white}X#3#{} Chips when scored"
+			},
+			may.add_fusion_text('Lucky Cat', 'Fortuitum'), 
+		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Pakins & Grahkon'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: Pakins'}, 
+			colours = {G.C.MONEY}
+		}, 
+	},
+	rarity = 3,
+	atlas = 'joker2',
+	blueprint_compat = true,
+	demicoloncompat = true,
+	pos = { x = 6, y = 6 },
+	config = { extra = { odds = 4, x_chips = 1.75 } },
+	misc_badge = {
+		colour = SMODS.Gradients.may_col_opalescent,
+		text_colour = G.C.WHITE,
+		text = {
+			'Sly25 Winner',
+			'Pakins'
+		}
+	},
+	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS.m_lucky
+		local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Spectrum")
+		return { vars = { normal, odds, card.ability.extra.x_chips } }
+	end,
+	cost = 9,
+	attributes = {
+		'chance', 
+		'xchips',
+	}, 
+	calculate = function(self, card, context)
+		if (context.individual and context.cardarea == G.play and SMODS.has_enhancement(context.other_card, 'm_lucky') and SMODS.pseudorandom_probability(card, "may_high_roller", 1, card.ability.extra.odds, "High Roller")) or context.forcetrigger then
+			return {
+				x_chips = card.ability.extra.Xchips,
+				message_card = context.other_card or card,
+			}
 		end
 	end
 }

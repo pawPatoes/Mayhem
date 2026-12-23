@@ -57,6 +57,13 @@ may.misc_badges = {
 			return may.conf.cosmetic_badges
 		end
 	}, 
+	worlds_collide1 = {
+		text = {'Seasonal', 'Worlds Collide I (2026)'}, 
+		col = SMODS.Gradients.may_col_opalescent, 
+		should_apply = function()
+			return may.conf.cosmetic_badges
+		end
+	}, 
 	christmas_2025 = {
 		text = {'Seasonal', 'Christmas 2025'}, 
 		col = G.C.CHIPS, 
@@ -184,6 +191,60 @@ function SMODS.create_mod_badges(obj, badges)
 					},
 				}
 			end
+		end
+	end
+	if obj and obj.sub_text then 
+		for k, v in pairs(obj.sub_text) do
+			local scale_fac = {}
+			local scale_fac_len = 1
+			for i = 1, #v.text do
+				local calced_scale = calculate_scalefactor(v.text[i])
+				scale_fac[i] = calced_scale
+				scale_fac_len = math.min(scale_fac_len, calced_scale)
+			end
+			local ct = {}
+			for i = 1, #v.text do
+				ct[i] = {
+					string = v.text[i]
+				}
+			end
+			badges[#badges + 1] = {
+				n = G.UIT.R,
+				config = { align = "cm" },
+				nodes = {
+					{
+						n = G.UIT.R,
+						config = {
+							align = "cm",
+							colour = {0, 0, 0, 0},
+							r = 0.1,
+							minw = 2/scale_fac_len,
+							minh = 0.36,
+							emboss = 0.05,
+							padding = 0.03 * 0.9,
+						},
+						nodes = {
+							{ n = G.UIT.B, config = { h = 0.1, w = 0.03 } },
+							{
+								n = G.UIT.O,
+								config = {
+									object = DynaText({
+										string = ct or "ERROR",
+										colours = v.colours or {G.C.WHITE},
+										silent = true,
+										float = false,
+										shadow = true,
+										offset_y = 0.03,
+										spacing = 1,
+										scale = 0.33,
+									}),
+								},
+							},
+							{ n = G.UIT.B, config = { h = 0.1, w = 0.03 } },
+						},
+					},
+				},
+			} 
 		end
 	end
 end

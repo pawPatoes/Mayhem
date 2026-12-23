@@ -62,7 +62,7 @@ return {
 	["alt_joker_page"] = true, 
 	["hand_speed"] = 1, 
 	["cosmetic_badges"] = true, 
-	["season"] = 1,
+	["season"] = 3,
 	["notices"] = {
 		["stj"] = false, 
 		["cry"] = false, 

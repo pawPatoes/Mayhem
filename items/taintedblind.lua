@@ -53,6 +53,12 @@ SMODS.Blind {
 			"+3 Discards"
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	set_blind = function(self)
 		ease_hands_played(-(G.GAME.round_resets.hands - 1))
 		ease_discard(3)
@@ -106,6 +112,12 @@ SMODS.Blind {
 			"is transferred to Blind Size"
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	calculate = function(self, blind, context)
 		if context.after and not self.config.activated then
 			self.config.activated = true 
@@ -150,6 +162,12 @@ SMODS.Blind {
 			"^0.75 base Chips",
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -179,6 +197,12 @@ SMODS.Blind {
 			"set to Card Selection", 
 			"Limit"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	calculate = function(self, blind, context)
 		if not blind.disabled then
@@ -216,6 +240,12 @@ SMODS.Blind {
 			"at least 1 Heart", 
 			"(G = #2#)"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	boss = {
 		min = 1,
@@ -280,6 +310,12 @@ SMODS.Blind {
 			"(G = #2#)"
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -342,6 +378,12 @@ SMODS.Blind {
 			"at least 1 Spade", 
 			"(G = #2#)"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	boss = {
 		min = 1,
@@ -406,6 +448,12 @@ SMODS.Blind {
 			"(G = #2#)"
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -466,6 +514,12 @@ SMODS.Blind {
 			"Draw 2 cards after", 
 			"hand is played or discarding"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	calculate = function(self, blind, context)
 		if context.drawing_cards then
@@ -545,6 +599,12 @@ SMODS.Blind {
 			"at least 1 Face Card", 
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -609,6 +669,12 @@ SMODS.Blind {
 			"and -1 Hand Size permanently",
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	config = { cards = 5 },
 	calculate = function(self, blind, context)
 		if not blind.disabled then
@@ -652,6 +718,12 @@ SMODS.Blind {
 			"all Poker Hands"
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -687,6 +759,12 @@ SMODS.Blind {
 			"has a fixed 1 in 3 chance", 
 			"to be flipped"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	boss = {
 		min = 1,
@@ -736,7 +814,12 @@ SMODS.Blind {
 			"are discarded"
 		}
 	},
-    
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -781,7 +864,12 @@ SMODS.Blind {
 			"return to deck after scoring"
 		}
 	},
-    
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -824,7 +912,12 @@ SMODS.Blind {
 			"On discard, unselected cards", 
 			"are discarded as well"
 		}
-	}, 
+	}, sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -916,6 +1009,12 @@ SMODS.Blind {
 			"cards + 1 before scoring"
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -958,6 +1057,12 @@ SMODS.Blind {
 			"Hand drawn afterwards", 
 			"is drawn face down"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	boss = {
 		min = 1,
@@ -1010,6 +1115,12 @@ SMODS.Blind {
 			"or playing hand"
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -1052,6 +1163,12 @@ SMODS.Blind {
 			"scoring hands)"
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -1088,6 +1205,12 @@ SMODS.Blind {
 			"Poker Hand with", 
 			"highest level"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	boss = {
 		min = 1,

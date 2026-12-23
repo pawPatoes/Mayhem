@@ -33,32 +33,32 @@ return {
 		Sleeve = {
 			sleeve_may_orange_sleeve = {
 				name = "Orange Sleeve",
-				text = { "{C:attention}+#1# Hand Size{}" }
+				text = { "{C:attention}+1{} Hand Size" }
 			},
 			sleeve_may_orange_sleeve_alt = {
 				name = "Orange Sleeve",
-				text = { "{C:attention}+#1# Hand Size{}" }
+				text = { "{Cpurple}+1{} Card Selection Limit" }
 			},
 			
 			sleeve_may_purple_sleeve = {
 				name = "Purple Sleeve",
 				text = { 
-					"You can select {C:green}1 more card{}",
+					"You can select {C:green}1{} more {C:attention}card{}",
 					"from {C:attention}Booster Packs{}"
 				}
 			},
 			sleeve_may_purple_sleeve_alt = {
 				name = "Purple Sleeve",
 				text = { 
-					"You can select {C:green}all cards{}",
-					"from {C:attention}Booster Packs{}"
+					"{C:attention}Booster Packs{} have {C:green}1{}",
+					"additional card"
 				}
 			},
 			
 			sleeve_may_pink_sleeve = {
 				name = "Pink Sleeve",
 				text = { 
-					"{X:attention,C:white}X#1#{} Blind size"
+					"{X:attention,C:white}X0.8{} Blind Size"
 				}
 			},
 			sleeve_may_pink_sleeve_alt = {
@@ -77,40 +77,40 @@ return {
 			sleeve_may_lime_sleeve_alt = {
 				name = "Lime Sleeve",
 				text = { 
-					"{C:attention}+1{} {C:green}Voucher{} slot",
-					"in {C:atention}shop{}",
-					"Apply {C:attention}Copper Seal{} to {C:attention}all cards{} in deck",
-					"when {C:attention}blind{} is {C:attention}selected{}",
+					"Gain a {T:tag_voucher,C:attention}Voucher Tag{} when", 
+					"{C:attention}Boss Blind{} is defeated"
 				}
 			},
 			
 			sleeve_may_brown_sleeve = {
 				name = "Brown Sleeve",
 				text = { 
-					"{C:attention}Playing cards{} give {X:attention,C:white}X10{} more {C:chips}Chips{}"
+					"Playing cards give {C:mult}+Mult{}", 
+					"equal to {X:attention,C:white}X0.2{} their", 
+					"{C:attention}Nominal Chips{} when scored"
 				}
 			},
 			sleeve_may_brown_sleeve_alt = {
 				name = "Brown Sleeve",
 				text = { 
-					"{C:attention}Playing cards{} give {X:chips,C:white}XChips{} based on their rank"
+					"After scoring, gives "..may.hyp(4, 'mult', '#1#N').." Mult,", 
+					"where {C:attention}N{} is the combined {C:attention}Nominal Chips{}", 
+					"of all scoring cards {X:dark_edition,C:white}^0.3{}"
 				}
 			},
 			
 			sleeve_may_gray_sleeve = {
 				name = "Gray Sleeve",
 				text = { 
-					"All {C:attention}cards{} in deck start with",
-					"a {C:attention}random{} {C:dark_edition}seal{}",
+					"All {C:attention}cards{} in full deck start with",
+			"a random {C:dark_edition}Enhancement{}",
 				}
 			},
 			sleeve_may_gray_sleeve_alt = {
 				name = "Gray Sleeve",
 				text = { 
-					"All {C:attention}cards{} in deck start with",
-					"a {C:attention}random{} {C:dark_edition}seal{}",
-					"When {C:attention}blind{} is {C:attention}selected{}, apply {C:dark_edition}seals{}",
-					"to {C:attention}all cards{} in deck {C:attention}without{} one",
+					"All {C:attention}cards{} in full deck start with",
+					"a random {C:dark_edition}Seal{}",
 				}
 			},
 			
@@ -118,15 +118,13 @@ return {
 				name = "Turqoise Sleeve",
 				text = { 
 					"All {C:attention}cards{} in {C:attention}shop{} are",
-					"{C:attention}25%{} {C:money}cheaper{}"
+					"{X:green,C:white}25%{} {C:money}cheaper{}"
 				}
 			},
 			sleeve_may_turqoise_sleeve_alt = {
 				name = "Turqoise Sleeve",
 				text = { 
-					"All {C:attention}cards{} in {C:attention}shop{} are",
-					"{C:attention}25%{} {C:money}cheaper{}",
-					"Bought {C:attention}items{} have a fixed {C:green}1 in 5{} chance",
+					"Bought {C:attention}items{} have a {C:mult}fixed{} {C:green}1 in 5{} chance",
 					"to be {C:attention}refunded{}"
 				}
 			},
@@ -135,29 +133,31 @@ return {
 				name = "Blurple Sleeve",
 				text = { 
 					"Start run with a {C:attention}random{}",
-					"{X:mult,C:white}Rare{} {C:attention}joker{}"
+					"{X:mult,C:white}Rare{} {C:attention}Joker{}", 
+					"and with {C:attention}+1{} Ante"
 				}
 			},
 			sleeve_may_blurple_sleeve_alt = {
 				name = "Blurple Sleeve",
 				text = { 
 					"Start run with a {C:attention}random{}",
-					"{X:legendary,C:white}Legendary{} {C:attention}joker{}"
+					"{X:"..may.epic_key..",C:white}Epic{} {C:attention}Joker{}", 
+					"and with {C:attention}+1{} Ante"
 				}
 			},
 			
 			sleeve_may_monochrome_sleeve = {
 				name = "Monochrome Sleeve",
 				text = { 
-					"Start run with {C:attention}5{} {C:dark_edition}Negative{}",
-					"copies of a {C:attention}random{} {X:green,C:white}Uncommon{} {C:attention}joker{}"
+					"Start run with {C:attention}2{} {C:dark_edition,T:e_negative}Negative{}",
+					"copies of a random {X:green,C:white}Uncommon{} {C:attention}Joker{}"
 				}
 			},
 			sleeve_may_monochrome_sleeve_alt = {
 				name = "Monochrome Sleeve",
 				text = { 
-					"When {C:attention}Boss Blind{} is {C:attention}selected{},",
-					"create a {C:attention}random{} {C:dark_edition}Negative{}",
+					"When {C:attention}Boss Blind{} is {C:attention}defeated{},",
+					"create a random {C:dark_edition}Negative{}",
 					"{X:uncommon,C:white}Uncommon{} {C:attention}Joker{}"
 				}
 			},
@@ -165,185 +165,48 @@ return {
 			sleeve_may_rainbow_sleeve = {
 				name = "Rainbow Sleeve",
 				text = { 
-					"{C:attention}+1{} {C:chips}hand{}, {C:mult}discard{} and {C:attention}hand size{}",
-					"{X:attention,C:white}X0.9{} blind size",
-					"Start with an {C:attention}extra{} {C:money}$10{}",
-					"and a random {X:mult,C:white}Rare{} {C:attention}Joker{}",
+					"{C:green}+1{} {C:chips}hand{}, {C:mult}discard{} and {C:attention}Hand Size{}",
+					"{X:attention,C:white}X1.65{} Blind Size"
 				}
 			},
 			sleeve_may_rainbow_sleeve_alt = {
 				name = "Rainbow Sleeve",
 				text = { 
-					"All {C:attention}cards{} in {C:attention}shop{} are",
-					"{C:attention}25%{} {C:money}cheaper{}",
-					"{C:attention}Playing cards{} give {X:attention,C:white}X10{} more {C:chips}Chips{}",
-					"All {C:attention}cards{} in deck start with",
-					"a {C:attention}random{} {C:dark_edition}seal{}",
-					"You can select {C:green}1 more card{}",
-					"from {C:attention}Booster Packs{}",
-					"Earn {C:money}$1{} per {C:mult}discard{} at the",
-					"{C:attention}end of round{}"
+					"{C:attention}+1{} Hand Size", 
+					"Start with an additional {C:money}+$5{}", 
+					"{X:attention,C:white}X1.35{} Blind Size"
 				}
 			},
 			
 			sleeve_may_aaaa_sleeve = {
 				name = "AAAA Sleeve",
 				text = { 
-					"Start run with {C:attention}AAAA{}",
-					"and a deck of only {C:attention}Aces{}",
+					"Starting deck is composed of", 
+					"{C:attention}10{} Aces of {C:spades}Spades{}", 
+					"{X:attention,C:white}X4.4{} Blind Size",
 				}
 			},
 			sleeve_may_aaaa_sleeve_alt = {
 				name = "AAAA Sleeve",
 				text = { 
-					"Start run with {C:dark_edition}Acum{}",
-				}
-			},
-			
-			sleeve_may_unstable_sleeve = {
-				name = "Unstable Sleeve",
-				text = { 
-					"Start run with {C:dark_edition}Universal Collapse{}",
-				}
-			},
-			sleeve_may_unstable_sleeve_alt = {
-				name = "Unstable Sleeve",
-				text = { 
-					"{C:spectral}Genesis{} will {C:attention}not{}",
-					"{C:attention}increase Ante{} when used"
-				}
-			},
-			
-			sleeve_may_stellar_sleeve = {
-				name = "Stellar Sleeve",
-				text = { 
-					"When {C:attention}Blind{} is {C:attention}selected{}",
-					"create a {C:dark_edition}Negative{} copy of {C:attention}Matakka{}",
-				}
-			},
-			sleeve_may_stellar_sleeve_alt = {
-				name = "Stellar Sleeve",
-				text = { 
-					"{C:purple}Poker Hands{} gain {X:purple,C:white}X2{}",
-					"{C:may_interdimensional}Level{} Mult & Chips",
-					"when {C:planet}leveled up{}",
-				}
-			},
-			
-			sleeve_may_mythic_sleeve = {
-				name = "Mythic Sleeve",
-				text = { 
-					"Start run with a random",
-					"{X:may_mythic,C:white}Mythic{} {C:attention}Joker{}",
-				}
-			},
-			sleeve_may_mythic_sleeve_alt = {
-				name = "Mythic Sleeve",
-				text = { 
-					"{X:may_mythic,C:white}Mythic{} {C:attention}Jokers{} give {X:mult,C:white}^^3{} Mult",
-				}
-			},
-			
-			sleeve_may_transcendent_sleeve = {
-				name = "Transcendent Sleeve",
-				text = { 
-					"Start run with a random",
-					"{X:dark_edition,C:white}Transcendent{} {C:attention}Joker{}",
-					"{C:chips}-1 hand{} and {C:mult}discard{}"
-				}
-			},
-			sleeve_may_transcendent_sleeve_alt = {
-				name = "Transcendent Sleeve",
-				text = { 
-					"Start run with an additional random",
-					"{X:may_interdimensional,C:white}Interdimensional{} {C:attention}Joker{}",
-				}
-			},
-			
-			sleeve_may_surreal_sleeve = {
-				name = "Surreal Sleeve",
-				text = { 
-					"Start run with a random",
-					"{X:may_surreal,C:white}Surreal{} {C:attention}Joker{}",
-					"{C:chips}-2 hands{}"
-				}
-			},
-			sleeve_may_surreal_sleeve_alt = {
-				name = "Surreal Sleeve",
-				text = { 
-					"{C:spectral}Prestige{} has {C:green}no secondary effects{}"
-				}
-			},
-			
-			sleeve_may_interdimensional_sleeve = {
-				name = "Interdimensional Sleeve",
-				text = { 
-					"Start run with a random",
-					"{X:may_interdimensional,C:white}Interdimensional{} {C:attention}Joker{}",
-					"{C:chips}-1 hand{}, {C:mult}discard{}, {C:attention}Hand Size{} and {C:attention}Joker Slot{}"
-				}
-			},
-			sleeve_may_interdimensional_sleeve_alt = {
-				name = "Interdimensional Sleeve",
-				text = { 
-					"{C:spectral}Macrocosm{} creates",
-					"{X:may_interdimensional,C:white}Interdimensional{} {C:attention}Jokers{}"
-				}
-			},
-			
-			sleeve_may_ethereal_sleeve = {
-				name = "Ethereal Sleeve",
-				text = { 
-					"Start run with a random",
-					"{X:may_ethereal,C:white}Ethereal{} {C:attention}Joker{}",
-					"{C:chips}-2 hands{}, {C:mult}-2 discards{} and {C:attention}-3 joker slots{}",
-				}
-			},
-			sleeve_may_ethereal_sleeve_alt = {
-				name = "Ethereal Sleeve",
-				text = { 
-					"{C:attention}Disables{} the {C:mult}downsides{}",
-					"of {C:dark_edition}Ethereal Deck{}"
+					"Start run with {C:attention,T:j_may_aaaa}AAAA{}", 
+					"{X:attention,C:white}X2.2{} Blind Size",
 				}
 			},
 			
 			sleeve_may_power_sleeve = {
 				name = "Power Sleeve",
 				text = { 
-					"{C:green}1 in 10{} chance to",
-					"{C:attention}increase{} {C:dark_edition}score operator{} level by {C:attention}1{}",
-					"after {C:attention}hand{} is {C:attention}played{}"
+					"Base {C:purple}Chips & Mult{}", 
+					"are increased by", 
+					may.hyp(4, 'multchips', '#1#'), 
+					"{C:inactive,s:0.7}No effect if Ante is negative{}"
 				}
 			},
 			sleeve_may_power_sleeve_alt = {
 				name = "Power Sleeve",
 				text = { 
-					"When {C:attention}Boss Blind{} is {C:attention}selected{},",
-					"{C:attention}increase{} {C:dark_edition}score operator{} level by {C:attention}1{}",
-				}
-			},
-			
-			sleeve_may_centurion_sleeve = {
-				name = "Centurion Sleeve",
-				text = { 
-					"Start run with {C:attention,T:v_may_increment}Increment{},",
-					"{C:attention,T:v_may_increase}Increase{}, {C:attention,T:v_may_stardust}Stardust{}",
-					"and {C:attention,T:v_may_meteor}Meteor{}",
-					"All {C:purple}Poker Hands{} start at",
-					"{C:planet}Level{} {C:attention}3{} and with",
-					"{X:purple,C:white}X2{} Mult & Chips",
-					"{X:attention,C:white}X5{} {C:attention}Boss Blind{} Size",
-				}
-			},
-			sleeve_may_centurion_sleeve_alt = {
-				name = "Centurion Sleeve",
-				text = { 
-					"Start run with {C:attention,T:v_may_powerful}Powerful{},", 
-					"{C:attention,T:v_may_unstoppable}Unstoppable{}, {C:attention,T:v_may_food_chain}Food Chain{} and", 
-					"{C:attention,T:v_may_natural_selection}Natural Selection{}", 
-					"{X:may_score,C:white}X2{} Score", 
-					"{X:attention,C:white}X4{} {C:attention}Small Blind{} and", 
-					"{C:attention}Big Blind{} Size"
+					""
 				}
 			},
 		},

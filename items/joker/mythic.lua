@@ -13,11 +13,14 @@ SMODS.Joker {
 				"Played {C:attention}cards{} with {C:dark_edition}Editions{} give "..may.hyp(1, 'chips', '^#1#').." Chips", 
 				"when scored"
 			},
-            may.add_fusion_text('Aurora Rave', 'Planet Ibiza', may.get_condition('planet_ibiza')), 
-			{
-				"{C:inactive,E:1}Art by XZ0204{}"
-			}
+            may.add_fusion_text('Aurora Rave', 'Planet Ibiza'), 
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: XZ0204'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	rarity = "may_mythic",
 	atlas = 'joker2',
@@ -85,7 +88,7 @@ SMODS.Joker {
 				may.pager(), 
 				"{C:inactive}Currently "..may.hyp(1, 'mult', '^#3#').." {C:inactive}Mult{}"
 			},
-			may.add_fusion_text('Collectionist', 'Diskus Kollectum', may.get_condition('diskus_kollectum')),
+			may.add_fusion_text('Collectionist', 'Diskus Kollectum'),
 		},	
 	},
 	rarity = 'may_mythic',
@@ -163,11 +166,14 @@ SMODS.Joker {
 				"{C:dark_edition}Stone Cards{} {C:attention}held in hand{} and gain", 
 				may.hyp(1, 'chips', '+^#2#').." Chips per destroyed card",
 			},
-            may.add_fusion_text('Stone Joker', 'Bismuth Joker', may.get_condition('bismuth_joker')), 
-			{
-				"{C:inactive,E:1}Art by Sertinho{}"
-			}
+            may.add_fusion_text('Stone Joker', 'Bismuth Joker'), 
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Sertinho'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	rarity = "may_mythic",
 	atlas = 'joker2',
@@ -224,91 +230,228 @@ SMODS.Joker {
 	end
 }
 
---[[if may.conf.content.WIP then
-
 SMODS.Joker {
-	key = 'jerrys_bait_shop',
+	key = 'prism',
 	loc_txt = {
-		name = "Jerry's Bait Shop",
+		name = {'Prism', '{C:inactive,s:0.5}Spectrum + Refraction{}'}, 
 		text = {
 			{
-				"{X:chips,C:white}X#1#{} Chips, earn {C:money}$#2#{} when opening a {C:attention}Booster Pack{}",
-				"{C:attention}earned money increases{} by {C:money}$#3#{} every {C:attention}2 skipped Booster Packs{}",
-				"When {C:attention}earned money{} reaches {C:money}$25{}, create an {C:dark_edition}Omniversal Catalyst{} joker",
-				"{C:inactive}(#4#, must have room, only works once){}",
+				may.hyp(1, 'mult', "^#1#").." Mult", 
+				may.pager(82),
+				"Increases by "..may.hyp(1, 'mult', "+^#2#").." Mult per played {C:dark_edition}Polychrome{} card", 
+				"and {C:attention}Joker{} with an {C:dark_edition}Edition{} after scoring", 
+				may.pager(82),
+				"After scoring, but before {C:green}scaling{} "..may.hyp(1, 'mult', "^Mult")..", apply {C:dark_edition}Polychrome{}", 
+				"to all played cards {C:mult}without{} an {C:dark_edition}Edition{} and a random {C:dark_edition}Edition{}", 
+				"to a random {C:attention}Joker{} {C:mult}without{} an {C:dark_edition}Edition{}", 
+				"{C:inactive}Negative excluded{}"
 			},
-			{
-				"{C:inactive,E:1}Art & original idea by _TeKKen_{}"
-			},
+			may.add_fusion_text('Illusion', 'Kaleidoscope'), 
 		}
 	},
-	config = { extra = { Xchips = 7.5, dollars = 5, dollars_gain = 5, canupgrade = false, canspawn = true} },
-	loc_vars = function(self, info_queue, card)
-		return { vars = { card.ability.extra.Xchips, card.ability.extra.dollars, card.ability.extra.dollars_gain, 
-		card.ability.extra.canupgrade and 'Active' or 'Inactive'} }
-	end,
+	sub_text = {
+		{
+			text = {'Art: Pakins'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: Pakins'}, 
+			colours = {G.C.MONEY}
+		}, 
+	},
 	rarity = 'may_mythic',
-	misc_badge = may_wip_badge,
-	atlas = 'joker1',
+	atlas = 'joker2',
 	blueprint_compat = true,
 	demicoloncompat = true,
-	pos = { x = 0, y = 10 },
-	soul_pos = { x = 1, y = 10 },
-	cost = 100,
+	pos = { x = 7, y = 0 },
+	soul_pos = { x = 8, y = 0 },
+	config = { extra = { e_mult = 1, e_mult_gain = 0.05, scale = 0 } },
+	misc_badge = {
+		colour = SMODS.Gradients.may_col_opalescent,
+		text_colour = G.C.WHITE,
+		text = {
+			'Sly25 Winner',
+			'Pakins'
+		}
+	},
+	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS.e_polychrome
+		return { vars = { card.ability.extra.e_mult, card.ability.extra.e_mult_gain } }
+	end,
+	cost = 177,
+	attributes = {
+		'emult', 
+		'modify_card',
+	}, 
 	calculate = function(self, card, context)
-		if context.joker_main then
-			return {
-				Xchip_mod = card.ability.extra.Xchips,
-				card = card,
-				message = 'X'..card.ability.extra.Xchips..' Chips',
-				colour = G.C.CHIPS
-			}
-		end
-		if context.open_booster and context.cardarea == G.jokers then
-			return {
-				dollars = card.ability.extra.dollars,
-				card = card,
-				message = '+'..card.ability.extra.dollars..'$',
-				colour = G.C.MONEY
-			}
-		end
-		if context.skipping_booster and context.cardarea == G.jokers then
-			card.ability.extra.canupgrade = not card.ability.extra.canupgrade
-			if card.ability.extra.canupgrade then
-				card.ability.extra.dollars = card.ability.extra.dollars + card.ability.extra.dollars_gain
-				if to_big(card.ability.extra.dollars) >= to_big(25) then
-					if #G.jokers.cards + G.GAME.joker_buffer < G.jokers.config.card_limit and card.config.canspawn then
-						G.E_MANAGER:add_event(Event({func = function()
-							local card2 = create_card('Joker', G.jokers, nil, nil, nil, nil, 'j_may_universal_collapse', 'may_jerrys_bait_shop')
-							G.jokers:emplace(card2)
-							card2:add_to_deck()
-							play_sound("may_thunder"..math.random(1,2))
-						return true end}))
-						G.E_MANAGER:add_event(Event({func = function()
-							card.config.canspawn = false
-						return true end}))
+		if context.after then
+			local count = 0
+			for k, v in pairs(context.full_hand) do
+				if not v.edition then
+					G.E_MANAGER:add_event(Event({func = function()
+						v:juice_up(0.3, 0.5)
+						card:juice_up(0.3, 0.5)
+						v:set_edition('e_polychrome', true)
+						play_sound('tarot1', 1, 0.7)
+					return true end}))
+					count = count + 1
+				else
+					if v.edition.key == 'e_polychrome' then 
+						count = count + 1
 					end
-				return {
-					message = 'Upgraded!',
-					colour = G.C.MONEY
-				}
 				end
 			end
-		end
-		if context.forcetrigger then
-			if #G.jokers.cards + G.GAME.joker_buffer < G.jokers.config.card_limit and card.config.canspawn then
-				G.E_MANAGER:add_event(Event({func = function()
-					local card2 = create_card('Joker', G.jokers, nil, nil, nil, nil, 'j_may_universal_collapse', 'may_jerrys_bait_shop')
-					G.jokers:emplace(card2)
-					card2:add_to_deck()
-					play_sound("may_thunder"..math.random(1,2))
-				return true end}))
-				G.E_MANAGER:add_event(Event({func = function()
-					card.config.canspawn = false
-				return true end}))
+			
+			local j_pool = {}
+			for k, v in ipairs(G.jokers.cards) do
+				if not v.edition then
+					table.insert(j_pool, v)
+				else 
+					count = count + 1
+				end
 			end
+			if #j_pool ~= 0 then 
+				local j_target = pseudorandom_element(j_pool, pseudoseed('may_prism'))
+				G.E_MANAGER:add_event(Event({func = function()
+					j_target:juice_up(0.3, 0.5)
+					card:juice_up(0.3, 0.5)
+					j_target:set_edition(SMODS.poll_edition({guaranteed = true, no_negative = true}))
+					play_sound('tarot1', 1, 0.7)
+				return true end})) 
+				count = count + 1
+			end
+			
+			if count ~= 0 and not context.blueprint then
+				card.ability.extra.scale = card.ability.extra.e_mult_gain * count
+				SMODS.scale_card(card, {
+					ref_table = card.ability.extra,
+					ref_value = "e_mult",
+					scalar_value = "scale",
+					scaling_message = {
+						colour = may.conf.legacy_formatting and G.C.MULT or SMODS.Gradients.may_e_mult, 
+						message = localize('k_upgrade_ex')
+					}
+				})
+			end
+		end
+		if (context.joker_main or context.forcetrigger) and card.ability.extra.e_mult > 1 then
+			return {
+				e_mult = card.ability.extra.e_mult,
+				card = card 
+			}
 		end
 	end
 }
 
-end]] 
+SMODS.Joker {
+	key = 'fortuitum',
+	loc_txt = {
+		name = {'Fortuitum', '{C:inactive,s:0.5}High Roller + Lucky Cat{}'}, 
+		text = {
+			{
+				may.hyp(1, 'mult', "^#1#").." Mult", 
+				may.pager(70),
+				"When a {C:dark_edition}Lucky Card{} is scored:",
+				may.pager(70),
+				"{C:green}#2# in #3#{} chance to give "..may.hyp(1, 'mult', "^#4#").." Mult and {C:green}increase{}", 
+				"unconditional "..may.hyp(1, 'mult', "^Mult").." by "..may.hyp(1, 'mult', "+^#5#"),
+				may.pager(70), 
+				"{C:green}#6# in #7#{} chance to give "..may.hyp(1, 'chips', "^#8#").." Chips and {C:green}increase{}", 
+				"unconditional "..may.hyp(1, 'mult', "^Mult").." by "..may.hyp(1, 'mult', "+^#5#"), 
+				may.pager(70),
+				"{C:green}Increase{} unconditional "..may.hyp(1, 'mult', "^Mult").." by "..may.hyp(1, 'mult', "+^#9#").." {C:inactive}(guaranteed){}", 
+			}, 
+			may.add_fusion_text('Fairydust', 'Fortuitum Magica'), 
+		}
+	},
+	sub_text = {
+		{
+			text = {'Idea: Pakins'}, 
+			colours = {G.C.MONEY}
+		}, 
+	},
+	rarity = 'may_mythic',
+	atlas = 'placeholder',
+	blueprint_compat = true,
+	demicoloncompat = true,
+	pos = { x = 0, y = 0 },
+	soul_pos = { x = 0, y = 0 },
+	config = { extra = { e_mult_g = 1, e_mult_gain1 = 0.05, e_mult_gain2 = 0.1, e_mult = 1.5, e_chips = 2, odds1 = 2, odds2 = 4 } },
+	misc_badge = {
+		colour = SMODS.Gradients.may_col_opalescent,
+		text_colour = G.C.WHITE,
+		text = {
+			'Sly25 Winner',
+			'Pakins'
+		}
+	},
+	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS.m_lucky
+		local normal1, odds1 = SMODS.get_probability_vars(card, 1, card.ability.extra.odds1, "Fortuitum")
+		local normal2, odds2 = SMODS.get_probability_vars(card, 1, card.ability.extra.odds2, "Fortuitum")
+		return { vars = { 
+			card.ability.extra.e_mult_g,
+			normal1,
+			odds1,
+			card.ability.extra.e_mult, 
+			card.ability.extra.e_mult_gain2, 
+			normal2, 
+			odds2, 
+			card.ability.extra.e_chips, 
+			card.ability.extra.e_mult_gain1
+		} }
+	end,
+	cost = 177,
+	attributes = {
+		'emult', 
+		'echips', 
+		'chance',
+	}, 
+	calculate = function(self, card, context)
+		if context.individual and context.cardarea == G.play then 
+			if SMODS.has_enhancement(context.other_card, 'm_lucky') then 
+				local ret = { message_card = card }
+				if SMODS.pseudorandom_probability(card, "may_fortuitum", 1, card.ability.extra.odds1, "Fortuitum") then
+					ret['e_mult'] = card.ability.extra.e_mult
+					SMODS.scale_card(card, {
+                        ref_table = card.ability.extra,
+                        ref_value = "e_mult_g",
+                        scalar_value = "e_mult_gain2",
+						scaling_message = {
+                            colour = may.conf.legacy_formatting and G.C.MULT or SMODS.Gradients.may_e_mult, 
+							message = localize('k_upgrade_ex')..' (Lucky!)'
+						}
+                    })
+				end 
+				if SMODS.pseudorandom_probability(card, "may_fortuitum", 1, card.ability.extra.odds2, "Fortuitum") then
+					ret['e_chips'] = card.ability.extra.e_chips
+					SMODS.scale_card(card, {
+                        ref_table = card.ability.extra,
+                        ref_value = "e_mult_g",
+                        scalar_value = "e_mult_gain2",
+						scaling_message = {
+                            colour = may.conf.legacy_formatting and G.C.MULT or SMODS.Gradients.may_e_mult, 
+							message = localize('k_upgrade_ex')..' (Lucky!)'
+						}
+                    })
+				end 
+				SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "e_mult_g",
+                    scalar_value = "e_mult_gain1",
+					scaling_message = {
+                        colour = may.conf.legacy_formatting and G.C.MULT or SMODS.Gradients.may_e_mult, 
+						message = localize('k_upgrade_ex')
+					}
+                }) 
+				return ret
+			end
+		end
+		if (context.joker_main or context.forcetrigger) and card.ability.extra.e_mult_g > 1 then
+			return {
+				e_mult = card.ability.extra.e_mult_g,
+				card = card 
+			}
+		end
+	end
+}

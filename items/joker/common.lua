@@ -10,7 +10,7 @@ SMODS.Joker {
 				"with any {C:dark_edition}Enhancement{}, {C:dark_edition}Edition{} or {C:dark_edition}Seal{} is {C:attention}scored{}",
 				"{C:inactive}Currently {C:chips}+#2#{} {C:inactive}Chips{}"
 			},
-			may.add_fusion_text('Mana Orb', 'Wizard University', may.get_condition('wizard_university')) 
+			may.add_fusion_text('Mana Orb', 'Wizard University') 
 		}
 	},
 	config = { extra = { chips_gain = 3, chips = 0 } },
@@ -170,10 +170,13 @@ SMODS.Joker {
                 "of played {C:purple}Poker Hand{} as {C:mult}+Mult{}", 
                 "{C:inactive}Currently{} {C:mult}+#3#{} {C:inactive}Mult{}"
             }, 
-            {
-			    "{C:inactive,E:1}Art by _TeKKen_{}"
-            }
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	rarity = 1,
 	atlas = 'joker1',

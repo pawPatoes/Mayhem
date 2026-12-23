@@ -165,6 +165,12 @@ SMODS.Blind {
 			"Joker when selected"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -204,6 +210,12 @@ SMODS.Blind {
 			"are debuffed", 
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10
@@ -233,6 +245,12 @@ SMODS.Blind {
             "as Blind Size"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	disable = function(self)
 		self.config.can_decrease = false
 	end,
@@ -266,6 +284,12 @@ SMODS.Blind {
 			"-1 discard before scoring"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	disable = function(self)
 		self.config.can_decrease = false
 	end,
@@ -306,6 +330,12 @@ SMODS.Blind {
 			"full deck",
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	disable = function(self)
 		self.config.canincrease = false
 		G.GAME.blind.chips = get_blind_amount(G.GAME.round_resets.ante) * G.GAME.starting_params.ante_scaling * 2
@@ -339,6 +369,12 @@ SMODS.Blind {
 			"(G = #3#)"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	collection_loc_vars = function(self, info_queue, card)
 		return { vars = { 1.3, '{G}', may.global_op() } }
 	end,
@@ -376,6 +412,12 @@ SMODS.Blind {
 			"each hand"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	calculate = function(self, blind, context)
 		if blind.disabled then return end 
 		
@@ -406,6 +448,12 @@ SMODS.Blind {
 			"X0.2 base Chips"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	disable = function(self)
 		self.config.can_decrease = false
 	end,
@@ -437,6 +485,12 @@ SMODS.Blind {
 			"full deck by -1"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	set_blind = function(self)
 		for k, v in pairs(G.playing_cards) do 
 			assert(SMODS.modify_rank(v, -1))
@@ -476,6 +530,12 @@ SMODS.Blind {
 			"are swapped"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	disable = function(self)
 		ease_hands_played(self.config.pre_hands - G.GAME.round_resets.hands)
 		G.hand:change_size(self.config.pre_size - G.hand.config.card_limit)
@@ -512,6 +572,12 @@ SMODS.Blind {
 			"rounded down"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	disable = function(self)
 		self.config.can_debuff = false
 	end,
@@ -545,6 +611,12 @@ SMODS.Blind {
 			"(1 card will remain)"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	disable = function(self)
 		self.config.can_debuff = false
 	end,
@@ -580,6 +652,12 @@ SMODS.Blind {
 			"Poker Hand scores"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	debuff_hand = function(self, cards, hand, handname, check)
 		if handname ~= may.favhand() then
 			G.GAME.blind.triggered = true
@@ -611,6 +689,12 @@ SMODS.Blind {
 			"of a random Joker)"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	set_blind = function(self)
 		if #G.jokers.cards ~= 0 then
 			G.GAME.blind.chips = (get_blind_amount(G.GAME.round_resets.ante) * G.GAME.starting_params.ante_scaling * 2) * (1 + (pseudorandom_element(G.jokers.cards, pseudoseed('may_loanshark')).sell_cost * 0.2))
@@ -644,6 +728,12 @@ SMODS.Blind {
 			"when selected"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	set_blind = function(self)
 		G.jokers:change_size(math.min(0, -(G.jokers.config.card_limit - #G.jokers.cards)))
 		G.consumeables:change_size(math.min(0, -(G.consumeables.config.card_limit - #G.consumeables.cards)))
@@ -673,6 +763,12 @@ SMODS.Blind {
 			"(G = #2#)"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	collection_loc_vars = function(self, info_queue, card)
 		return { vars = { '{G}4', may.global_op() } }
 	end,
@@ -714,6 +810,12 @@ SMODS.Blind {
 			"be debuffed"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	collection_loc_vars = function(self, info_queue, card)
 		return { vars = { 1 } }
 	end,
@@ -761,6 +863,12 @@ SMODS.Blind {
 			"per remaining hand and discard"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	press_play = function(self)
 		ease_dollars(-(G.GAME.current_round.discards_left + G.GAME.current_round.hands_left))
 	end,
@@ -785,6 +893,12 @@ SMODS.Blind {
 			"with Enhancements after scoring",
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	disable = function(self)
 		self.config.can_destroy = false
 	end,
@@ -825,6 +939,12 @@ SMODS.Blind {
 			"(G = #2#)"
 		}
     },
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},
 	boss = {
 		min = 1,
 		max = 10

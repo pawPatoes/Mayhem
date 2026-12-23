@@ -17,9 +17,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:money}+$#1#{} per {C:mult}destroyed{} {C:attention}card{}",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 9, y = 5 },
@@ -91,9 +88,6 @@ SMODS.Consumable {
 				"all cards {C:attention}held in hand{}",
 				may.pager(),
 				"{C:attention}Affected{} cards gain {C:money}+$#1#{}"
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -176,9 +170,6 @@ SMODS.Consumable {
 				"Create {C:attention}#3# Tag{} per {C:spectral}Spectral Card{}", 
 				may.pager(),
 				"{C:inactive}Currently +$#4#, +#5# levels, #6# Tags{}"
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -294,9 +285,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}Affected{} cards gain {X:chips,C:white}+X#1#{} Chips"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 6, y = 5 },
@@ -372,9 +360,6 @@ SMODS.Consumable {
 				"and create {C:attention}random{} {C:planet}Planet{}",
 				"{C:dark_edition}CCDs{} {C:attention}in their place{}",
 				"which are shuffled into your deck",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -468,9 +453,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}Affected{} cards gain {X:mult,C:white}+X#1#{} Mult"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 4, y = 5 },
@@ -546,9 +528,6 @@ SMODS.Consumable {
 				"all cards {C:attention}held in hand{}",
 				may.pager(),
 				"{C:attention}Affected{} cards gain {X:mult,C:white}+X#1#{} {C:attention}held in hand{} Mult"
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -626,9 +605,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}Affected{} cards gain {C:mult}+#1#{} Mult"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 2, y = 5 },
@@ -705,9 +681,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}Affected{} cards gain {C:chips}+#1#{} Chips"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 1, y = 5 },
@@ -782,9 +755,6 @@ SMODS.Consumable {
 				"{X:money,C:white}X#1#${}",
 				"{C:money}+#2#{} Interest",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 0, y = 5 },
@@ -821,9 +791,6 @@ SMODS.Consumable {
 				"{C:mult}Remove{} the {C:dark_edition}Edition{} of a",
 				"random {C:attention}Joker{}",
 				"{C:money}+#1#{} Interest Cap"
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -878,9 +845,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}Most played{} {C:purple}Poker Hand{} gains {C:mult}+#1#{} Mult",
 				"{C:attention}per{} selected {C:attention}card{}",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -953,9 +917,6 @@ SMODS.Consumable {
 			{
 				"{C:attention}Duplicate{} all selected {C:attention}playing cards{}",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 7, y = 4 },
@@ -999,9 +960,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:inactive}Selected card must not be rankless and/or suitless{}",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 6, y = 4 },
@@ -1044,9 +1002,6 @@ SMODS.Consumable {
 				"then earn the {C:money}sell value{} of", 
 				"all held {C:attention}Consumables{} {X:green,C:white}X#1#{} as {C:money}money{}",
 				"{C:inactive}Currently{} {C:money}+$#2#{}"
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -1104,9 +1059,6 @@ SMODS.Consumable {
 				"all cards {C:attention}held in hand{}",
 				may.pager(),
 				"{C:attention}Affected{} cards gain {X:chips,C:white}+X0.3{} {C:attention}held in hand{} Chips"
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -1184,9 +1136,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}Affected{} cards gain {C:money}+#1#{} {C:attention}held in hand{} dollars"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 3, y = 4 },
@@ -1262,9 +1211,6 @@ SMODS.Consumable {
 				"{C:diamonds}Diamond{} cards {C:attention}held in hand{}",
 				may.pager(),
 				"Convert all other {C:attention}cards{} held in hand into {C:clubs}Clubs{}"
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -1352,9 +1298,6 @@ SMODS.Consumable {
 				may.pager(),
 				"Convert all other {C:attention}cards{} held in hand into {C:hearts}Hearts{}"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 1, y = 4 },
@@ -1441,9 +1384,6 @@ SMODS.Consumable {
 				may.pager(),
 				"Convert all other {C:attention}cards{} held in hand into {C:spades}Spades{}"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 0, y = 4 },
@@ -1529,9 +1469,6 @@ SMODS.Consumable {
 				may.pager(),
 				"Create {C:attention}#1#{} random {C:dark_edition}Negative{} {C:tarot}Tarot Cards{}"
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 9, y = 3 },
@@ -1592,9 +1529,6 @@ SMODS.Consumable {
 				"{C:spades}Spade{} cards {C:attention}held in hand{}",
 				may.pager(),
 				"Convert all other {C:attention}cards{} held in hand into {C:diamonds}Diamonds{}"
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -1758,9 +1692,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}+1{} Hand Size",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 9, y = 1 },
@@ -1810,9 +1741,6 @@ SMODS.Consumable {
 				"{C:mult}Destroys{} all {C:attention}Aces held in hand{}",
 				may.pager(),
 				"{C:attention}-1{} Ante",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -1864,9 +1792,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}+1{} Consumable Slot",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 7, y = 1 },
@@ -1917,9 +1842,6 @@ SMODS.Consumable {
 				may.pager(),
 				"Gives all {C:attention}cards{} held in hand", 
 				"random {C:dark_edition}Enhancements{}",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -1995,9 +1917,6 @@ SMODS.Consumable {
 				"{C:mult}Remove{} its {C:dark_edition}Edition{} and {C:planet}level up{}",
 				"{C:attention}3{} random {C:purple}Poker Hands{} by {C:planet}+10{}",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 5, y = 1 },
@@ -2058,9 +1977,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:green}+2{} {C:chips}hands{} and {C:mult}discards{}",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 4, y = 1 },
@@ -2112,9 +2028,6 @@ SMODS.Consumable {
 				"with that card's suit {C:attention}suit{}",
 				may.pager(),
 				"{X:money,C:white}X1.5${}",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -2169,9 +2082,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}Redeem{} a {C:attention}random{} {C:green}Voucher{}",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 2, y = 1 },
@@ -2224,9 +2134,6 @@ SMODS.Consumable {
 				"{C:mult}Removes{} {C:dark_edition}Negative{} from {C:attention}all{} {C:attention}Jokers{}",
 				may.pager(),
 				"Creates {C:attention}10{} random {C:dark_edition}Negative{} {C:dark_edition}Modifier Cards{}",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -2289,9 +2196,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:inactive}Will upgrade #1#{}",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 0, y = 1 },
@@ -2335,9 +2239,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}Creates{} a {C:attention}random{} {X:"..may.epic_key..",C:white}Epic{} {C:attention}Joker{}",
 				"{C:inactive}Does not require room{}"
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -2401,9 +2302,6 @@ SMODS.Consumable {
 				"all cards in {C:attention}full deck{}",
 				may.pager(),
 				"Gives all {C:attention}Jokers{} random {C:dark_edition}Editions{}",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -2471,9 +2369,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:money}+1{} Interest",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 7, y = 0 },
@@ -2524,9 +2419,6 @@ SMODS.Consumable {
 				"all cards in {C:attention}full deck{}",
 				may.pager(),
 				"Applies {C:dark_edition}Negative{} to a random {C:attention}Joker{}",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -2598,9 +2490,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{X:money,C:white}X1.2${}",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 5, y = 0 },
@@ -2652,9 +2541,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:money}+5{} Interest Cap",
 			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
-			},
 		}
 	},
 	pos = { x = 4, y = 0 },
@@ -2702,9 +2588,6 @@ SMODS.Consumable {
 				may.pager(),
 				"{C:attention}Creates{} {C:attention}random{} {C:dark_edition}Negative{} {X:may_epic,C:white}Epic{} {C:attention}Jokers{}",
 				"for every {C:mult}destroyed{} {C:attention}Joker{}",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},
@@ -2767,9 +2650,6 @@ SMODS.Consumable {
 				"{C:mult}Levels down{} {C:attention}all{} {C:purple}Poker Hands{}",
 				may.pager(),
 				"Creates {C:attention}#1#{} random {C:attention}Tags{}",
-			},
-			{
-				"{C:inactive,E:1}Art by _TeKKen_{}"
 			},
 		}
 	},

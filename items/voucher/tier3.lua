@@ -9,10 +9,13 @@ SMODS.Voucher {
 				"{X:"..may.epic_key..",C:white}Epic{} Jokers will", 
 				"appear {X:green,C:white}X4{} more frequently",
 			}, 
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 7, y = 1 },
 	atlas = 'voucher',
@@ -35,10 +38,13 @@ SMODS.Voucher {
 			{
 				"{C:attention}+2{} {C:green}Booster Packs{} in shop",
 			}, 
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 6, y = 1 },
 	atlas = 'voucher',
@@ -60,11 +66,14 @@ SMODS.Voucher {
 		text = {
 			{
 				"{C:spectral}Spectral Cards{} may appear in {C:attention}shop{}"
-			}, 
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
+			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 7, y = 0 },
 	atlas = 'voucher',
@@ -88,10 +97,13 @@ SMODS.Voucher {
 				"{C:purple}Poker Hands{} gain {X:may_score,C:white}X1.02{} Score", 
 				"when {C:planet}leveled up{}"
 			},
-			{
-				"{C:inactive,E:1}Art by zikir8{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 6, y = 0 },
 	atlas = 'voucher',

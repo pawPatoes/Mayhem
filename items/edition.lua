@@ -36,9 +36,13 @@ SMODS.Edition {
 		label = "Magenta",
 		text = {
 			may.hyp(1, 'score', '^1.05').." Score",
-			" ", 
-			"{C:inactive}Shader by Superb Thing{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Shader: Superb Thing'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	shader = 'magenta',
 	discovered = true,
@@ -131,11 +135,15 @@ SMODS.Edition {
 			may.pager(60),
 			"{C:inactive}Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult and{} {C:money}+$#2#{}",
 			" ", 
-			"{C:inactive}Shader by Superb Thing{}", 
-			" ", 
 			"{X:purple,C:white,E:1}Endless{}"
 		}
 	},
+	sub_text = {
+		{
+			text = {'Shader: Superb Thing'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	}, 
 	shader = 'alloy',
 	discovered = true,
 	badge_colour = HEX('cccccc'),
@@ -248,9 +256,13 @@ SMODS.Edition {
 			"{C:money}+$0.2{} per {C:attention}owned card{}",
 			"with an {C:dark_edition}Edition{}",
 			"{C:inactive}Currently{} {C:money}+$#1#{}",
-			" ", 
-			"{C:inactive}Shader by Superb Thing{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Shader: Superb Thing'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	shader = 'neon',
 	discovered = true,
@@ -315,11 +327,15 @@ SMODS.Edition {
 		text = {
 			"{X:chips,C:white}X0.2{} Chips",
 			may.hyp(1, 'mult', '^1.3').." Mult",
-			" ",
-			"{C:inactive}Shader by Superb Thing{}", 
 			" ", 
 			"{X:purple,C:white,E:1}Endless{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Shader: Superb Thing'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	shader = 'dichromatic',
 	discovered = true,
@@ -352,10 +368,14 @@ SMODS.Edition {
 		text = {
 			"{C:money}+0.03{} Interest",
 			" ", 
-			"{C:inactive}Shader by Superb Thing{}", 
-			" ", 
 			"{X:purple,C:white,E:1}Endless{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Shader: Superb Thing'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	shader = 'inverted',
 	discovered = true,
@@ -434,9 +454,13 @@ SMODS.Edition {
 		label = "Hypnotic",
 		text = {
 			"{C:mult,X:gray}=(Chips^1.3){} Mult",
-			" ",
-			"{C:inactive,E:1}Shader by Oiiman{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Shader: Oiiman'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	shader = 'hypnotic',
 	discovered = true,
@@ -467,9 +491,13 @@ SMODS.Edition {
 		text = {
 			"{C:purple}+5{} Chips & Mult",
 			"{X:purple,C:white}X1.2{} Chips & Mult",
-			" ", 
-			"{C:inactive,E:1}Shader by fokuto{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Shader: fokuto'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	shader = 'vignette',
 	discovered = true,
@@ -522,9 +550,13 @@ SMODS.Edition{
 			"{C:mult}Destroying{} this card in any way",
 			"has a {C:mult}fixed{} {C:green}50%{} chance",
 			"of {C:green}success{}",
-			" ",
-			"{C:inactive,E:1}Shader by Oiiman{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Shader: Oiiman'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	shader = 'metallic',
 	discovered = true,
@@ -580,9 +612,13 @@ SMODS.Edition {
 			may.pager(60),
 			"Does {C:mult}not{} {C:green}scale{}", 
 			"when triggered by {C:attention}playing cards{}", 
-			" ",
-			"{C:inactive,E:1}Shader by Oiiman{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Shader: Oiiman'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	shader = 'twilight',
 	discovered = true,
@@ -667,12 +703,16 @@ SMODS.Edition {
 			"{C:purple}+150{} Chips & Mult",
 			"{X:purple,C:white}X15{} Chips & Mult",
 			may.hyp(1, 'multchips', '^1.5').." Chips & Mult",
-			"{C:attention}Retrigger{} this card",
-			" ",
-			"{C:inactive,E:1}Shader by Oiiman{}", 
+			"{C:attention}Retrigger{} this card", 
 			" ", 
 			"{X:purple,C:white,E:1}Endless{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Shader: Oiiman'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	shader = 'light',
 	discovered = true,

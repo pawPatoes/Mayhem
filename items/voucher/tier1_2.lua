@@ -500,8 +500,13 @@ SMODS.Voucher {
 	loc_txt = {
 		name = "Misprint",
 		text = {
-			"{C:inactive,E:1}Art by by @silly_goober_0nthewall{}"
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: kirko'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 0, y = 2 },
 	atlas = 'voucher',

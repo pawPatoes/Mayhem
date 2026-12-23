@@ -53,11 +53,18 @@ SMODS.Joker {
 			    "{C:attention}less{} than current {C:purple}Card Selection Limit{}",
 			    "{C:inactive}Max of +$#2#{}",
             }, 
-            {
-			    "{C:inactive,E:1}Art & idea by Goobert_Joke{}"
-            }, 
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: Goobert_Joke'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: Goobert_Joke'}, 
+			colours = {G.C.MONEY}
+		}, 
+	}, 
 	config = { extra = { dollars = 1 } },
 	loc_vars = function(self, info_queue, card)
 		return { vars = { card.ability.extra.dollars, card.ability.extra.dollars * 25 } }
@@ -126,7 +133,7 @@ SMODS.Joker {
 				"{C:attention}Gives{} {X:green,C:white}X#1#{} the {C:planet}level{}",
 				"of played {C:purple}Poker Hand{} as {C:mult}+Mult{}",
 			},
-			may.add_fusion_text('Omniversal Catalyst', 'Cosmos', may.get_condition('cosmos'))
+			may.add_fusion_text('Omniversal Catalyst', 'Cosmos')
 		}
 	},
 	config = { extra = { mul = 3 } },
@@ -167,7 +174,7 @@ SMODS.Joker {
 				"all {C:attention}played cards before scoring{}", 
                 "{C:inactive}Doesn't override existing Enhancements{}"
 			},
-			may.add_fusion_text('Hierarchy', 'Wizard University', may.get_condition('wizard_university')) 
+			may.add_fusion_text('Hierarchy', 'Wizard University') 
 		}
 	},
 	rarity = 2,
@@ -392,12 +399,15 @@ SMODS.Joker {
                 "when {C:tarot}The Wheel of Fortune{} is {C:attention}used{}",
                 "{C:inactive}(Does not require room){}"
 			},
-			may.add_fusion_text('man', 'Diskus', may.get_condition('diskus')),
-			{
-				"{C:inactive,E:1}Idea by _TeKKen_{}",
-			},
+			may.add_fusion_text('man', 'Diskus'),
 		}
 	},
+	sub_text = {
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
+	}, 
 	rarity = 2,
 	atlas = 'joker1',
 	blueprint_compat = true,
@@ -453,12 +463,15 @@ SMODS.Joker {
                 "{C:inactive}Most played Poker Hand: #4#{}", 
 				"{C:inactive}Level-ups are silent{}"
             },
-            may.add_fusion_text('World Destroyer', 'Astral Expunger', may.get_condition('astral_expunger')), 
-			{
-				"{C:inactive,E:1}Art by s_n_i_p_e_r.{}"
-			} 
+            may.add_fusion_text('World Destroyer', 'Astral Expunger'), 
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: s_n_i_p_e_r.'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	}, 
 	config = { extra = { odds = 3, level = 1 } },
 	loc_vars = function(self, info_queue, card)
         local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Zodiac")
@@ -499,11 +512,14 @@ SMODS.Joker {
 				may.pager(),
                 "{C:inactive}(Requires room){}"
 			},
-			may.add_fusion_text('Bismuth Joker', 'Eternity Stone', may.get_condition('eternity_stone')),
-			{
-				"{C:inactive,E:1}Art by s_n_i_p_e_r.{}"
-			}
+			may.add_fusion_text('Bismuth Joker', 'Eternity Stone'),
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: s_n_i_p_e_r.'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { odds = 3 } },
 	rarity = 2,
@@ -553,11 +569,14 @@ SMODS.Joker {
                 "{C:dark_edition}Stone Cards{} in full deck", 
                 "gain {X:chips,C:white}+X#1#{} Chips"
             }, 
-            may.add_fusion_text('Marble Joker', 'Bedrock Joker', may.get_condition('bedrock_joker')),
-			{
-				"{C:inactive,E:1}Art by s_n_i_p_e_r.{}"
-			},
+            may.add_fusion_text('Marble Joker', 'Bedrock Joker'),
 		}
+	}, 
+	sub_text = {
+		{
+			text = {'Art: s_n_i_p_e_r.'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	config = { extra = { x_chips = 0.2 } },
 	rarity = 2,
@@ -686,6 +705,223 @@ SMODS.Joker {
 				x_chips = card.ability.extra.Xchips,
 				message_card = context.other_card,
 			}
+		end
+	end
+}
+
+SMODS.Joker {
+	key = 'spectrum',
+	loc_txt = {
+		name = 'Spectrum',
+		text = {
+			{
+				"After scoring, each scoring card", 
+				"{C:mult}without{} an {C:dark_edition}Edition{} has a {C:green}#1# in #2#{}", 
+				"chance to gain {C:dark_edition}Polychrome Edition{}"
+			},
+			may.add_fusion_text('Refraction', 'Prism'), 
+		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Pakins'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: Pakins'}, 
+			colours = {G.C.MONEY}
+		}, 
+	}, 
+	rarity = 2,
+	atlas = 'joker2',
+	blueprint_compat = true,
+	demicoloncompat = false,
+	pos = { x = 7, y = 1 },
+	config = { extra = { odds = 7 } },
+	misc_badge = {
+		colour = SMODS.Gradients.may_col_opalescent,
+		text_colour = G.C.WHITE,
+		text = {
+			'Sly25 Winner',
+			'Pakins'
+		}
+	},
+	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS.e_polychrome
+		local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Spectrum")
+		return { vars = { normal, odds } }
+	end,
+	cost = 7,
+	attributes = {
+		'chance', 
+		'modify_card',
+	}, 
+	calculate = function(self, card, context)
+		if context.after then
+			for k, v in ipairs(context.scoring_hand) do
+				if not v.edition and SMODS.pseudorandom_probability(card, "may_spectrum", 1, card.ability.extra.odds, "Spectrum") then
+					G.E_MANAGER:add_event(Event({func = function()
+						v:juice_up(0.3, 0.5)
+						card:juice_up(0.3, 0.5)
+						v:set_edition('e_polychrome')
+						play_sound('tarot1', 1, 0.7)
+					return true end})) 
+				end
+			end
+		end
+	end
+}
+
+SMODS.Joker {
+	key = 'refraction',
+	loc_txt = {
+		name = 'Refraction',
+		text = {
+			{
+				"When {C:attention}Boss Blind{} is defeated, apply", 
+				"a random {C:dark_edition}Edition{} to a random {C:attention}Joker{}", 
+				"{C:mult}without{} an {C:dark_edition}Edition{}", 
+				"{C:inactive}Negative excluded{}"
+			},
+			may.add_fusion_text('Spectrum', 'Prism'), 
+		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Pakins'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: Pakins'}, 
+			colours = {G.C.MONEY}
+		}, 
+	}, 
+	rarity = 2,
+	atlas = 'joker2',
+	blueprint_compat = true,
+	demicoloncompat = true,
+	pos = { x = 8, y = 1 },
+	misc_badge = {
+		colour = SMODS.Gradients.may_col_opalescent,
+		text_colour = G.C.WHITE,
+		text = {
+			'Sly25 Winner',
+			'Pakins'
+		}
+	},
+	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS.e_negative
+		local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Spectrum")
+		return { vars = { normal, odds } }
+	end,
+	cost = 6,
+	calculate = function(self, card, context)
+		if (context.end_of_round and context.game_over == false and context.main_eval and context.beat_boss) or context.forcetrigger then
+			local pool = {}
+			for k, v in pairs(G.jokers.cards) do 
+				if not v.edition then 
+					table.insert(pool, v)
+				end
+			end
+			if #pool ~= 0 then 
+				local target = pseudorandom_element(pool, pseudoseed('may_refraction'))
+				G.E_MANAGER:add_event(Event({func = function()
+					target:juice_up(0.3, 0.5)
+					card:juice_up(0.3, 0.5)
+					target:set_edition(SMODS.poll_edition({guaranteed = true, no_negative = true}))
+					play_sound('tarot1', 1, 0.7)
+				return true end})) 
+			end
+		end 
+	end
+}
+
+SMODS.Joker {
+	key = 'fairydust',
+	loc_txt = {
+		name = 'Fairydust',
+		text = {
+			{
+				"After scoring, each scoring {C:dark_edition}Lucky Card{}", 
+				"has a {C:green}#1# in #2#{} chance to", 
+				"give played {C:purple}Poker Hand{} {X:chips,C:white}X#3#{} Chips"
+			},
+			may.add_fusion_text('Fortuitum', 'Stella Prismatica'), 
+		}
+	},
+	rarity = 2,
+	atlas = 'placeholder',
+	blueprint_compat = true,
+	demicoloncompat = true,
+	pos = { x = 1, y = 0 },
+	config = { extra = { odds = 4, x_chips = 1.15 } },
+	misc_badge = {
+		colour = SMODS.Gradients.may_col_opalescent,
+		text_colour = G.C.WHITE,
+		text = {
+			'Sly25 Winner',
+			'Pakins'
+		}
+	},
+	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS.m_lucky
+		local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Fairydust")
+		return { vars = { normal, odds, card.ability.extra.x_chips } }
+	end,
+	cost = 8,
+	attributes = {
+		'chance', 
+	}, 
+	calculate = function(self, card, context)
+		if context.after then
+			for k, v in ipairs(context.scoring_hand) do
+				if SMODS.has_enhancement(v, 'm_lucky') and SMODS.pseudorandom_probability(card, "may_fairydust", 1, card.ability.extra.odds, "Fairydust") then
+					may.hand_multchips(v, context.scoring_name, false, {0, card.ability.extra.x_chips})
+				end
+			end
+		end
+		if context.forcetrigger then 
+			may.hand_multchips(v, context.scoring_name, false, {0, card.ability.extra.x_chips})
+		end
+	end
+}
+
+SMODS.Joker {
+	key = 'christmas_tres',
+	loc_txt = {
+		name = 'Christmas Tree',
+		text = {
+			{
+				"{C:money}Sell{} this {C:attention}Joker{} to randomly", 
+				"create between {C:attention}#1#{} to {C:attention}#2#{} {C:mult,E:1}Presents{}", 
+				"{C:inactive}Requires room{}"
+			}, 
+		}
+	},
+	rarity = 2,
+	atlas = 'placeholder',
+	blueprint_compat = false,
+	demicoloncompat = true,
+	pos = { x = 1, y = 0 },
+	config = { extra = { min = 2, max = 4 } },
+	christmas_2026 = true,
+	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS.c_may_present
+		return { vars = { card.ability.extra.min, card.ability.extra.max } }
+	end,
+	cost = 5,
+	attributes = {
+		'generation', 
+	}, 
+	calculate = function(self, card, context)
+		if context.selling_self or context.forcetrigger then
+			local num = pseudorandom(pseudoseed('may_christmas_tree'), card.ability.extra.min, card.ability.extra.max)
+			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+				local card2 = SMODS.add_card({ key = 'c_may_present' })
+				card2:setQty(math.min(num, G.consumeables.config.card_limit - #G.consumeables.cards))
+				card2:juice_up(0.3, 0.5) 
+				play_sound('may_sleigh')
+			return true end}))
 		end
 	end
 }

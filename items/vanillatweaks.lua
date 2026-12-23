@@ -301,6 +301,35 @@ SMODS.Joker:take_ownership('j_ring_master', {
 	end
 })
 
+SMODS.Joker:take_ownership('j_lucky_cat', {
+	loc_txt = {
+		name = "Lucky Cat",
+        text = {
+			{
+            	"This Joker gains {X:mult,C:white}+X#1#{} Mult",
+            	"every time a {C:dark_edition}Lucky Card{}",
+            	"{C:green}successfully{} triggers",
+            	"{C:inactive}Currently{} {X:mult,C:white}X#2#{} {C:inactive}Mult{}",
+			}, 
+			may.add_fusion_text('High Roller', 'Fortuitum')
+        }, 
+	} 
+})
+
+SMODS.Joker:take_ownership('j_cartomancer', {
+	loc_txt = {
+		name = "Cartomancer",
+        text = {
+			{
+                "Create a {C:tarot}Tarot Card{}",
+                "when {C:attention}Blind{} is selected",
+                "{C:inactive}Requires room{}",
+            },
+			may.add_fusion_text('Fortuitum Magica', 'Thesaurus Arcanum')
+        }, 
+	} 
+})
+
 -- Rework High Priestess and The Fool 
 SMODS.Consumable:take_ownership('c_high_priestess', {
 	config = { extra = { cards = 2 } },

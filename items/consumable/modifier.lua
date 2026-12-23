@@ -16,9 +16,6 @@ SMODS.Consumable {
 				"{C:chips}+#1#{} Chips to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {C:chips}+#2#{} {C:inactive}Chips{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -125,9 +122,6 @@ SMODS.Consumable {
 				"{C:mult}+#1#{} Mult to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {C:mult}+#2#{} {C:inactive}Mult{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -235,9 +229,6 @@ SMODS.Consumable {
 				"{C:inactive}Min. #1#, max #2# Mult{}", 
 				"{C:inactive}Min. #3#, max #4# Chips{}",
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -357,9 +348,6 @@ SMODS.Consumable {
 				"{X:mult,C:white}X#4#{} Mult {C:mult}instead{}", 
 				"to {C:attention}all{} {C:purple}Poker Hands{}", 
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -473,9 +461,6 @@ SMODS.Consumable {
 				"{X:mult,C:white}X#1#{} {C:may_ethereal}Level{} Mult to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {X:mult,C:white}X#2#{} {C:may_ethereal}Level{} {C:inactive}Mult{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -585,9 +570,6 @@ SMODS.Consumable {
 				"{C:mult}except{} {C:attention}most played{} {C:purple}Poker Hand{}",
 				"{C:inactive}Currently{} {C:chips}+#2#{} {C:inactive}Chips, will ignore #3#{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -693,9 +675,6 @@ SMODS.Consumable {
 				"{C:money}+#1#{} Dollars to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {C:money}+#2#{} {C:inactive}Dollars{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -805,9 +784,6 @@ SMODS.Consumable {
 				"and a {C:green}#4# in #5#{} chance to give {C:money}+#6#{} Dollars", 
 				"to {C:attention}all{} {C:purple}Poker Hands{}", 
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -945,9 +921,6 @@ SMODS.Consumable {
 				"{X:mult,C:white}X#1#{} Mult to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {X:mult,C:white}X#2#{} {C:inactive}Mult{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -1061,9 +1034,6 @@ SMODS.Consumable {
 				"{X:chips,C:white}X#1#{} Chips to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {X:chips,C:white}X#2#{} {C:inactive}Chips{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -1177,9 +1147,6 @@ SMODS.Consumable {
 				"{X:mult,C:white}^#1#{} Mult to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {X:mult,C:white}^#2#{} {C:inactive}Mult{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -1294,9 +1261,6 @@ SMODS.Consumable {
 				"{X:green,C:white}X#1#{} its {C:mult}+Mult{} to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {C:mult}+#2#{} {C:inactive}Mult{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -1411,9 +1375,6 @@ SMODS.Consumable {
 				"{C:mult}except{} {C:attention}most played{} {C:purple}Poker Hand", 
 				"{C:inactive}Currently{} {C:money}+#2#{} {C:inactive}Dollars, #3#{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -1536,9 +1497,6 @@ SMODS.Consumable {
 				"per card {C:attention}held in hand{}",
 				"{C:inactive}Currently{} {C:mult}+#2#{} {C:inactive}Mult{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -1653,9 +1611,6 @@ SMODS.Consumable {
 				"equal to {C:attention}half{} of the",
 				"{C:attention}square-root{} of its {C:planet}level{}",
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -1784,9 +1739,6 @@ SMODS.Consumable {
 				"{X:money,C:white}X#1#{} Dollars to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {X:money,C:white}X#2#{} {C:inactive}Dollars{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -1905,9 +1857,6 @@ SMODS.Consumable {
 				"per held {C:tarot}Tarot Card{}",
 				"{C:inactive}Currently{} {X:money,C:white}X#2#{} {C:inactive}Dollars{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -2050,9 +1999,6 @@ SMODS.Consumable {
 				"to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {X:money,C:white}X#3#{} {C:inactive}Dollars and{} {X:planet,C:white}X#4#{} {C:inactive}Level{} "
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -2168,9 +2114,6 @@ SMODS.Consumable {
 				"to {C:attention}all{} {C:purple}Poker Hands{}", 
 				"{C:inactive}Currently{} {X:planet,C:white}X#2#{} {C:inactive}Level{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -2283,9 +2226,6 @@ SMODS.Consumable {
 				"other {C:attention}playing cards{} in full deck", 
 				"{C:inactive}Currently{} {C:chips}+#2#{} {C:inactive}Chips{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -2416,9 +2356,6 @@ SMODS.Consumable {
 				"other {C:attention}playing cards{} in full deck", 
 				"{C:inactive}Currently{} {C:mult}+#2#{} {C:inactive}Mult{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -2549,9 +2486,6 @@ SMODS.Consumable {
 				"other {C:attention}playing cards{} in full deck", 
 				"{C:inactive}Currently{} {X:mult,C:white}+X#2#{} {C:inactive}Mult{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -2682,9 +2616,6 @@ SMODS.Consumable {
 				"{C:dark_edition}Modifier Card{}",
 				"{C:inactive}Currently #1# Cards{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -2812,9 +2743,6 @@ SMODS.Consumable {
 				"other {C:attention}playing cards{} in full deck", 
 				"{C:inactive}Currently{} {C:mult}+#3#{} {C:inactive}Mult and{} {C:chips}+#4#{} {C:inactive}Chips{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -2978,9 +2906,6 @@ SMODS.Consumable {
 				"per card with {C:dark_edition}Laminated Edition{} in {C:attention}full deck{}",
 				"{C:inactive}Currently{} {C:mult}+#3#{} {C:inactive}Mult and{} {C:chips}+#4#{} {C:inactive}Chips{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -3167,9 +3092,6 @@ SMODS.Consumable {
 				"other {C:attention}playing cards{} in full deck", 
 				"{C:inactive}Currently{} {C:mult}-#3#{} {C:inactive}Mult and{} {C:chips}+#4#{} {C:inactive}Chips{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -3332,9 +3254,6 @@ SMODS.Consumable {
 				"other {C:attention}playing cards{} in full deck", 
 				"{C:inactive}Currently{} {C:money}+#2#${}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -3473,9 +3392,6 @@ SMODS.Consumable {
 				"to {C:attention}all{} other {C:attention}playing cards{} in full deck", 
 				"{C:inactive}Currently{} {C:money}+#2#${}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -3662,9 +3578,6 @@ SMODS.Consumable {
 				"other {C:attention}playing cards{} in full deck", 
 				"{C:inactive}Currently{} {C:purple}+#3#{} {C:inactive}Mult & Chips and{} {X:purple,C:white}+X#4#{} {C:inactive}Mult & Chips{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -3833,9 +3746,6 @@ SMODS.Consumable {
 				"{C:attention}1{} {C:green}random{} card {C:attention}held in hand{}",
 				"{C:inactive}Currently +#2# retriggers{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -3952,9 +3862,6 @@ SMODS.Consumable {
 				"{C:inactive}Currently #2# Planet Cards{}",
 				"{C:inactive}Does not require room{}",
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -4073,9 +3980,6 @@ SMODS.Consumable {
 				"{C:inactive}Currently #2# Tarot Cards{}",
 				"{C:inactive}Does not require room{}",
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -4192,9 +4096,6 @@ SMODS.Consumable {
 				"{C:attention}held in hand{} gives {C:money}+#1#{} Interest Cap",
 				"{C:inactive}Currently{} {C:money}+#2#{} {C:inactive}Interest Cap{}",
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',
@@ -4305,9 +4206,6 @@ SMODS.Consumable {
 				"{C:inactive}Currently #2# Consumables{}",
 				"{C:inactive}Does not require room{}",
 			}, 
-			{
-				"{C:inactive,E:1}Art by Superb Thing{}"
-			}
 		}
 	},
 	set = 'may_modifiercard',

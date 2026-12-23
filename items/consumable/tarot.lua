@@ -14,11 +14,17 @@ SMODS.Consumable {
 				may.pager(50),
 				"{C:inactive}Requires room{}"
 			},
-			{
-				"{C:inactive,E:1}Original idea by _TeKKen_{}", 
-				" {C:inactive,E:1}Art by zikir8{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		},
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		},
 	},
 	pos = { x = 1, y = 2 },
 	atlas = 'tarot',
@@ -73,11 +79,14 @@ SMODS.Consumable {
 			    "{C:money}+#1#{} Interest per affected {C:attention}card{}",
 				may.pager(50),
 			    "{C:inactive}Currently{} {C:money}+#2#{} {C:inactive}Interest{}"
-            }, 
-            {
-                "{C:inactive,E:1}Art by T3rragon{}"
-            }
+            },
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 5, y = 1 },
 	atlas = 'tarot',
@@ -142,10 +151,13 @@ SMODS.Consumable {
 				"selected card into",
 				"a {C:attention}Jagged Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 3, y = 0 },
 	atlas = 'tarot',
@@ -173,10 +185,13 @@ SMODS.Consumable {
 				"selected card into",
 				"a {C:attention}Fortune Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by zikir8"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: zikir8'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 2, y = 2 },
 	atlas = 'tarot',
@@ -208,10 +223,13 @@ SMODS.Consumable {
 				"selected card into",
 				"a {C:attention}Magma Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 2, y = 0 },
 	atlas = 'tarot',
@@ -239,10 +257,13 @@ SMODS.Consumable {
 				"selected card to",
 				"{C:attention}Grid Cards{}"
 			},
-			{
-				"{C:inactive,E:1}Art by Violet{}"
-			}
 		}
+	}, 
+	sub_text = {
+		{
+			text = {'Improved Art: Violet'}, 
+			colours = {may.C.score}
+		}, 
 	},
 	pos = { x = 2, y = 1 },
 	atlas = 'tarot',
@@ -270,10 +291,13 @@ SMODS.Consumable {
                 "held in {C:attention}hand{}",
 				"into a {C:attention}Super Mult Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Improved Art: T3rragon'}, 
+			colours = {may.C.score}
+		}, 
 	},
 	pos = { x = 5, y = 0 },
 	atlas = 'tarot',
@@ -304,10 +328,13 @@ SMODS.Consumable {
 				"selected card to",
 				"{C:attention}Overgrown Cards{}"
 			},
-			{
-				"{C:inactive,E:1}Art by Violet{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Improved Art: Violet'}, 
+			colours = {may.C.score}
+		}, 
 	},
 	pos = { x = 1, y = 0 },
 	atlas = 'tarot',
@@ -335,10 +362,13 @@ SMODS.Consumable {
 				"{C:attention}held in hand{}",
 				"into a {C:attention}Platinum Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 1, y = 1 },
 	atlas = 'tarot',
@@ -373,10 +403,13 @@ SMODS.Consumable {
 				"selected card into",
 				"a {C:attention}Scorched Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 0, y = 0 },
 	atlas = 'tarot',
@@ -404,10 +437,13 @@ SMODS.Consumable {
 				"selected card into",
 				"a {C:attention}Crystal Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 4, y = 0 },
 	atlas = 'tarot',
@@ -435,10 +471,13 @@ SMODS.Consumable {
 				"selected card to",
 				"{C:attention}Cardboard Cards{}"
 			},
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 3, y = 1 },
 	atlas = 'tarot',
@@ -466,10 +505,13 @@ SMODS.Consumable {
 				"{C:attention}held in hand{}",
 				"into a {C:attention}Shadow Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by Violet{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Improved Art: Violet'}, 
+			colours = {may.C.score}
+		}, 
 	},
 	pos = { x = 4, y = 1 },
 	atlas = 'tarot',
@@ -500,10 +542,13 @@ SMODS.Consumable {
 				"selected card into",
 				"a {C:attention}Titanium Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Improved Art: T3rragon'}, 
+			colours = {may.C.score}
+		}, 
 	},
 	pos = { x = 0, y = 1 },
 	atlas = 'tarot',
@@ -531,10 +576,13 @@ SMODS.Consumable {
 				"{C:attention}held in hand{}",
 				"into a {C:attention}Geometric Card{}"
 			},
-			{
-				"{C:inactive,E:1}Art by XZ0204"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: XZ0204'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 0, y = 2 },
 	atlas = 'tarot',

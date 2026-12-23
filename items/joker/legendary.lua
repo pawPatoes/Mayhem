@@ -28,11 +28,14 @@ SMODS.Joker {
 				may.pager(40),
 				"{C:inactive,E:1,s:0.7}#3#{}",
 			},
-			{
-				"{C:inactive,E:1}Original concept by hellory4n{}"
-			},
 		}
 	},
+	sub_text = {
+		{
+			text = {'Idea: hellory4n'}, 
+			colours = {G.C.MONEY}
+		}, 
+	}, 
 	config = { extra = { Emult_gain = 0.03, Emult = 1 } },
 	rarity = 4,
 	atlas = 'joker1',
@@ -101,9 +104,12 @@ SMODS.Joker {
 				"{C:inactive,s:0.7,E:1}His power knows no limits.{}", 
 				"{C:inactive,s:0.7,E:1}He also tastes like processed cheese.{}", 
 			}, 
-			{
-				"{C:inactive,E:1}Art by HuyCorn{}"
-			}
+		}, 
+	},
+	sub_text = {
+		{
+			text = {'Art: HuyCorn'}, 
+			colours = {G.C.PURPLE}
 		}, 
 	},
 	config = { extra = { x_dollars = 0.05 } },
@@ -161,10 +167,17 @@ SMODS.Joker {
 				may.pager(), 
                 "{C:inactive,E:1,s:0.7}Woof!{}"
 			},
-			{
-				"{C:inactive,E:1}Original art & idea by TheUnseenExplosion{}",
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: TheUnseenexplosion'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: TheUnseenexplosion'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	rarity = 4,
 	atlas = 'joker2',
@@ -250,12 +263,14 @@ SMODS.Joker {
 				"{C:inactive}Currently #3#, hands round up{}", 
 				may.pager(55),
 				"{C:inactive,E:1,s:0.7}I worked so hard to be born rich!{}",
-			},
-			{
-				--"{C:inactive,E:1}Art by TBA{}", 
-				"{C:inactive,E:1}Character from Big Money!{}"
-			}
+			}, 
 		}
+	},
+	sub_text = {
+		{
+			text = {'Character: Big Money!'}, 
+			colours = {G.C.GREEN}
+		}, 
 	},
 	config = { extra = { x_hands = 0.5, mul = 0.2, lost = 0 } },
 	rarity = 4,
@@ -294,80 +309,6 @@ SMODS.Joker {
 	end, 
 }
 
---[[SMODS.Joker {
-	key = 'thatch',
-	loc_txt = {
-		name = 'Thatch',
-		text = {
-            {
-			    "{C:money}$#1#{} / {C:attention}$#2#{}", 
-				may.pager(),
-				"When {C:money}money{} is {C:green}increased{}, this {C:attention}Joker's{} {C:money}money{}", 
-				"counter {C:green}increases{} by a {C:mult}quarter{} of the {C:money}increase{}", 
-				may.pager(),
-                "When {C:money}money{} {C:attention}requirement{} is reached,", 
-				"creates a {C:attention}Pack Tag{}, {C:attention}Voucher Tag{} and {C:attention}Coupon Tag{},", 
-				"{C:mult}resets{} and {C:mult}increases{} {C:money}money{} {C:attention}requirement{} by {X:dark_edition,C:white}^1.1{}", 
-				may.pager(),
-				"{C:inactive}Max 100 triggers per money change{}",
-				"{C:inactive}Will not activate if current money{}", 
-				"{C:inactive}or money change is bigger than ee308{}", 
-				may.pager(), 
-                "{C:inactive,E:1,s:0.7}Ye call this grog? I can still feel me face.{}",
-            }, 
-            {
-                "{C:inactive,E:1}Character from Brawlhalla{}"
-            }
-		}
-	},
-	config = { extra = { money = 0, money_req = 15, voucher = 1, pack = 2, increase = 1.1 } },
-	rarity = 4,
-	atlas = 'joker2',
-	pos = { x = 0, y = 3 },
-    soul_pos = { x = 1, y = 3 }, 
-    immutable = true, 
-	blueprint_compat = false,
-	demicoloncompat = false,
-	cost = 20,
-	attributes = {
-		'generation', 
-		'scaling'
-	}, 
-	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = G.P_TAGS.tag_may_pack
-		info_queue[#info_queue + 1] = G.P_TAGS.tag_voucher
-		info_queue[#info_queue + 1] = G.P_TAGS.tag_coupon
-		return { vars = { card.ability.extra.money, card.ability.extra.money_req, card.ability.extra.voucher, card.ability.extra.pack, card.ability.extra.increase } }
-	end,
-	calculate = function(self, card, context)
-		if (not context.blueprint) and (context.money_altered and to_big(context.amount) > to_big(0) and to_big(context.amount) < Big.create(self, 'ee308') and to_big(G.GAME.dollars) < Big.create(self, 'ee308')) then
-			card.ability.extra.money = card.ability.extra.money + (context.amount * 0.25)
-			local triggers = 0
-			while to_big(card.ability.extra.money) > to_big(card.ability.extra.money_req) do
-				card.ability.extra.money = card.ability.extra.money - card.ability.extra.money_req
-				card.ability.extra.money_req = card.ability.extra.money_req ^ card.ability.extra.increase
-				triggers = triggers + 1
-				if triggers > 100 then
-					break
-				end
-			end
-			for i = 1, triggers do
-				G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.15, func = function() 
-					card:juice_up(0.3, 0.5)
-					play_sound('tarot1')
-					add_tag(Tag('tag_may_pack'))
-					add_tag(Tag('tag_voucher'))
-					add_tag(Tag('tag_coupon'))
-				return true end}))
-			end
-			return {
-				message = triggers == 0 and localize('k_upgrade_ex') or "Activated!"..(triggers > 1 and "(x"..triggers..")" or ""),
-				message_card = card,
-			}
-		end
-	end, 
-}]]
-
 SMODS.Joker {
 	key = 'thatch',
 	loc_txt = {
@@ -389,11 +330,14 @@ SMODS.Joker {
 				"{C:inactive}or money change is bigger than ee308{}", 
 				may.pager(), 
                 "{C:inactive,E:1,s:0.7}Ye call this grog? I can still feel me face.{}",
-            }, 
-            {
-                "{C:inactive,E:1}Character from Brawlhalla{}"
-            }
+            },
 		}
+	},
+	sub_text = {
+		{
+			text = {'Character: Brawlhalla'}, 
+			colours = {G.C.GREEN}
+		}, 
 	},
 	config = { extra = { money = 0, money_req = 20, voucher = 1, pack = 2, increase = 1.15 } },
 	rarity = 4,
@@ -465,10 +409,13 @@ SMODS.Joker {
 				may.pager(45),
 				"{C:inactive,E:1,s:0.7}Meow!{}"
 			},
-			{
-				"{C:inactive,E:1}Art by silly_goober_0nthewall{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: kirko'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	rarity = 4,
 	atlas = 'joker2',
@@ -519,11 +466,14 @@ SMODS.Joker {
 				may.pager(65), 
 				"{C:inactive,E:1,s:0.7}Embrace the void and it'll embrace what's left of you.{}"
 			},
-			{
-				"{C:inactive,E:1}Art by Violet{}"
-			}
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: Violet'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},  
 	rarity = 4,
 	atlas = 'joker2',
 	blueprint_compat = false,
@@ -554,6 +504,117 @@ SMODS.Joker {
 	end, 
 }
 
+--[[SMODS.Joker {
+	key = 'astrabi',
+	loc_txt = {
+		name = 'Astrabi',
+		text = {
+            {
+			    "At the end of round, {C:mult}debuffs{} a random {C:green}undebuffed{}",
+				"{C:attention}Joker{} to the {C:attention}left{} of this {C:attention}Joker{} and {C:green}undebuffs{} a", 
+				"random {C:mult}debuffed{} {C:attention}Joker{} to the {C:attention}right{} of this {C:attention}Joker{}", 
+				may.pager(),
+				"Before scoring, create {C:attention}#1#{} random {C:spectral,E:1}Spectral Planet{}", 
+				"per {C:attention}#2#{} {C:mult}debuffed{} {C:attention}Joker{} you have", 
+				"{C:inactive}Currently{} {C:spectral}#3#{} {C:inactive}Jokers{}", 
+				"{C:inactive}Does not require room{}", 
+				may.pager(),
+                "{C:inactive,E:may_alex343xd_name,s:0.7}A n d  s o  w e  m e e t .{}",
+            },
+		}
+	},
+	sub_text = {
+		{
+			text = {'Character: FNF Astral Calamity'}, 
+			colours = {G.C.GREEN}
+		}, 
+	},
+	config = { extra = { planets = 1, debuffed = 1 } },
+	rarity = 4,
+	atlas = 'joker2',
+	pos = { x = 9, y = 7 },
+    soul_pos = { x = 10, y = 7 },
+	blueprint_compat = false,
+	demicoloncompat = true,
+	cost = 20,
+	worlds_collide1 = true,
+	discovered = true, 
+	attributes = {
+		'generation', 
+		'debuff'
+	}, 
+	loc_vars = function(self, info_queue, card)
+		local num = 0
+		if G.GAME.blind then 
+			for k, v in pairs(G.jokers.cards) do 
+				if v.debuff then 
+					num = num + card.ability.extra.planets
+				end 
+			end
+		end
+		return { vars = { card.ability.extra.debuffed, card.ability.extra.planets, num } }
+	end,
+	calculate = function(self, card, context)
+		if context.end_of_round and context.game_over == false and context.main_eval then 
+			local to_debuff, to_undebuff = {}, {}
+			local left = true
+			for i = 1, #G.jokers.cards do
+				if G.jokers.cards[i] == card then 
+					left = false 
+				else 
+					if left then 
+						if not G.jokers.cards[i].debuff then 
+							table.insert(to_debuff, G.jokers.cards[i])
+						end 
+					else 
+						if G.jokers.cards[i].debuff then 
+							table.insert(to_undebuff, G.jokers.cards[i])
+						end 
+					end
+				end
+			end
+			if #to_debuff ~= 0 then 
+				local debuff = pseudorandom_element(to_debuff, pseudoseed('may_astrabi'))
+				G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+					debuff:set_debuff(true)
+					play_sound('may_forcetrigger')
+					debuff:juice_up(0.3, 0.5)
+					card:juice_up(0.3, 0.5)
+					card_eval_status_text(card, 'extra', nil, nil, nil, { message = {'D e b u f f e d'}, colour = G.C.MULT, delay = 0.45})
+				return true end})) 
+			end
+			if #to_undebuff ~= 0 then 
+				local undebuff = pseudorandom_element(to_undebuff, pseudoseed('may_astrabi'))
+				G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+					undebuff:set_debuff(false)
+					play_sound('may_demitrigger')
+					undebuff:juice_up(0.3, 0.5)
+					card:juice_up(0.3, 0.5)
+					card_eval_status_text(card, 'extra', nil, nil, nil, { message = {'U n d e b u f f e d'}, colour = G.C.GREEN, delay = 0.45})
+				return true end})) 
+			end
+		end
+		if context.before then 
+			local num = 0
+			for k, v in pairs(G.jokers.cards) do 
+				if v.debuff then 
+					num = num + card.ability.extra.planets
+				end
+			end
+			if num ~= 0 then 
+				for i = 1, num do
+					G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+						local card2 = SMODS.add_card({ pool = 'spectral_planet' })
+						play_sound('may_timpani')
+						card2:juice_up(0.3, 0.5)
+						card:juice_up(0.3, 0.5)
+					return true end})) 
+				end 
+			end
+		end
+	end, 
+}]] 
+
 SMODS.Joker {
 	key = 'santa',
 	loc_txt = {
@@ -566,12 +627,15 @@ SMODS.Joker {
 				"{C:inactive}Requires room{}",
 				may.pager(50),
 				"{C:inactive,s:0.7,E:1}Ho-ho-ho!{}",
-			},
-			{
-				"{C:inactive,E:1}Music from Rolling Sky{}"
 			}
 		}
 	},
+	sub_text = {
+		{
+			text = {'Music: Rolling Sky'}, 
+			colours = {G.C.CHIPS}
+		}, 
+	},  
 	rarity = 4,
 	atlas = 'joker1',
 	blueprint_compat = true,
@@ -625,11 +689,14 @@ SMODS.Joker {
 				may.pager(35),
                 "{C:inactive,E:1,s:0.7}h{}",
             }, 
-            {
-                "{C:inactive,E:1}Art by silly_goober_0nthewall{}"
-            }
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: kirko'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},  
 	config = { extra = { Xmult = 1.5 } },
 	rarity = 4,
 	atlas = 'joker2',

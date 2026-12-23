@@ -317,6 +317,7 @@ function may.get_eval_type(eval)
 	elseif string.sub(eval, 1, 5) == 'hyper' then 
 		return string.sub(eval, 7, string.len(eval))
 	end
+	return
 end
 
 function may.get_hyper_formatting_int(int, type)

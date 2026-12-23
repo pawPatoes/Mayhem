@@ -423,10 +423,13 @@ SMODS.Booster {
 				"up to {C:attention}#2# Retro Cards{}",
 				"to be used immediately"
 			}, 
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		},
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	update_pack = function(self, dt)
 		ease_colour(G.C.DYN_UI.MAIN, G.C.BLACK)
@@ -479,10 +482,13 @@ SMODS.Booster {
 				"up to {C:attention}#2# Retro Cards{}",
 				"to be used immediately"
 			}, 
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		},
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	update_pack = function(self, dt)
 		ease_colour(G.C.DYN_UI.MAIN, G.C.BLACK)
@@ -533,10 +539,13 @@ SMODS.Booster {
 				"up to {C:attention}#2# Retro Cards{}",
 				"to be used immediately"
 			}, 
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		},
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	update_pack = function(self, dt)
 		ease_colour(G.C.DYN_UI.MAIN, G.C.BLACK)
@@ -804,10 +813,13 @@ SMODS.Booster {
 				"{C:spectral}Spectral{} Cards to be",
 				"used immediately"
 			}, 
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		},
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	update_pack = function(self, dt)
 		ease_colour(G.C.DYN_UI.MAIN, G.C.BLACK)
@@ -879,10 +891,13 @@ SMODS.Booster {
 				"{C:spectral}Spectral{} Cards to be",
 				"used immediately"
 			}, 
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		},
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	update_pack = function(self, dt)
 		ease_colour(G.C.DYN_UI.MAIN, G.C.BLACK)
@@ -933,10 +948,13 @@ SMODS.Booster {
 				"{C:spectral}Spectral{} Cards to be",
 				"used immediately"
 			}, 
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		},
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	update_pack = function(self, dt)
 		ease_colour(G.C.DYN_UI.MAIN, G.C.BLACK)
@@ -987,10 +1005,13 @@ SMODS.Booster {
 				"{C:spectral}Spectral{} Cards to be",
 				"used immediately"
 			}, 
-			{
-				"{C:inactive,E:1}Art by T3rragon{}"
-			}
 		},
+	},
+	sub_text = {
+		{
+			text = {'Art: T3rragon'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	update_pack = function(self, dt)
 		ease_colour(G.C.DYN_UI.MAIN, G.C.BLACK)

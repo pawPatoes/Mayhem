@@ -648,21 +648,15 @@ function SMODS.current_mod.process_loc_text()
 	G.localization.misc.dictionary['k_may_fusion_pack'] = "Fusion Pack"
 end
 
-function may.add_fusion_text(joker1, joker2, condition)
-	condition = condition or 'ERROR'
+function may.add_fusion_text(joker1, joker2)
 	if may.conf.short_fusion then
 		return {
 			"{C:dark_edition}FUSION:{} {C:attention}"..joker1.."{} {C:chips}>>{} {C:dark_edition}"..joker2.."{}",
-			--[["{C:may_opalescent,s:1.1,u:may_opalescent}CONDITION{}",
-			condition]] 
 		}
 	else
 	    return {
 		    "This Joker can {C:dark_edition}fuse{} with", 
-			"{C:attention}"..joker1.."{} to create {C:dark_edition}"..joker2.."{}", 
-		    --[[may.pager(math.max(string.len(condition), string.len("This Joker can {C:dark_edition}fuse{} with")) * 0.6), 
-		    '{C:may_opalescent,s:1.2,u:may_opalescent}Fusion Condition{}', 
-		    condition]] 
+			"{C:attention}"..joker1.."{} to create {C:dark_edition}"..joker2.."{}",
 	    }
 	end
 end
@@ -695,11 +689,6 @@ function may.tut_tip(queue, key, extras)
 		extras = extras or {'{G}', (G.GAME.may_instability_operand or 0.05), 'Run Info'}
 	end 
 	queue[#queue + 1] = { key = "may_"..key.."_tutorial", set = "Other", vars = extras }
-end
-
--- Deprecated
-function may.fuse_tip(queue, key, extras)
-	return
 end
 
 function may.get_operator_text_hand_ui()

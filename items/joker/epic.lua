@@ -22,10 +22,17 @@ SMODS.Joker {
 				may.pager(), 
 				"{C:inactive}Hand level-ups are silent{}"
 			},
-			{
-				"{C:inactive,E:1}Music and idea from Rolling Sky{}"
-			},
 		}
+	},
+	sub_text = {
+		{
+			text = {'Music: Rolling Sky'}, 
+			colours = {G.C.CHIPS}
+		}, 
+		{
+			text = {'Thematic Idea: Rolling Sky'}, 
+			colours = {G.C.FILTER}
+		}, 
 	},
 	config = { extra = { x_blind_size = 0.95, mult = 25, p_dollars = 3, x_chips = 1.75, hand_chips = 100, e_mult = 1.2, levels = 0.5, add_levels = 0.25 } },
 	pos = { x = 7, y = 8 },
@@ -135,7 +142,7 @@ SMODS.Joker {
 				may.pager(),
 				"{C:inactive}G = #2#, currently #3# Blind Size{}"
 			},
-			may.add_fusion_text('Omniversal Catalyst', 'Party Time', may.get_condition('party_time'))
+			may.add_fusion_text('Omniversal Catalyst', 'Party Time')
 		}
 	},
 	config = { extra = { blindmult = 5 } },
@@ -218,108 +225,6 @@ SMODS.Joker {
 	end
 }
 
---[[SMODS.Joker {
-	key = 'n',
-	loc_txt = {
-		name = {"N", "{C:dark_edition,s:0.6}N Joker"},
-		text = {
-            {
-			    "If played hand is {C:attention}Three of a kind{},",
-			    "create a {C:dark_edition}Polychrome{} {C:attention}Sly Joker{}",
-			    "{C:inactive}(Does not require room){}",
-            }, 
-            {
-			    "{C:inactive,E:1}Original idea & art by _TeKKen_{}"
-            }, 
-		}
-	},
-	rarity = may.epic_key,
-	atlas = 'joker1',
-	n_joker = true,
-	pools = { N = true },
-	pos = { x = 1, y = 9 },
-	blueprint_compat = true,
-	demicoloncompat = true,
-	cost = 14,
-	config = { extra = { chips = 50 } },
-	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = G.P_CENTERS['j_sly']
-		info_queue[#info_queue + 1] = G.P_CENTERS['e_polychrome']
-		return { vars = { card.ability.extra.chips } }
-	end,
-	calculate = function(self, card, context)
-		if context.before and next(context.poker_hands['Three of a Kind']) then
-			local card2 = create_card('Joker', G.jokers, nil, nil, nil, nil, 'j_sly', 'may_n')
-			G.jokers:emplace(card2)
-			card2:add_to_deck()
-			card2:set_edition({polychrome = true}, false, false)
-		end
-		if context.forcetrigger then
-			if #G.jokers.cards + G.GAME.joker_buffer < G.jokers.config.card_limit then
-				local card2 = create_card('Joker', G.jokers, nil, nil, nil, nil, 'j_sly', 'may_n')
-				G.jokers:emplace(card2)
-				card2:add_to_deck()
-				card2:set_edition({polychrome = true}, false, false)
-			end
-		end
-	end
-}
-
-SMODS.Joker {
-	key = 'n_lowercase',
-	loc_txt = {
-		name = {'n', "{C:dark_edition,s:0.6}N Joker"},
-		text = {
-            {
-			    "{C:attention}Gains{} {X:chips,C:white}^#1#{} Chips when {C:dark_edition}Sly Joker{} is {C:attention}sold{}",
-			    "{C:inactive}Currently {X:chips,C:white}^#2#{}{C:inactive} Chips{}",
-            }, 
-            {
-                "{C:inactive,E:1}Original idea & art by _TeKKen_{}"
-            }
-		}
-	},
-	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = G.P_CENTERS['j_sly']
-		return { vars = { tostring(card.ability.extra.Echip_gain), card.ability.extra.Echip, } }
-	end,
-	config = { extra = { Echip_gain = 0.014, Echip = 1 } },
-	rarity = may.epic_key,
-	atlas = 'joker1',
-	blueprint_compat = true,
-	demicoloncompat = true,
-	immutable = true,
-	pools = { N = true },
-	pos = { x = 3, y = 8 },
-	cost = 14,
-	calculate = function(self, card, context)
-		if context.joker_main and card.ability.extra.Echip > 1 then
-			return {
-				Echip_mod = card.ability.extra.Echip,
-				message = '^'.. card.ability.extra.Echip .. ' Chips',
-				colour = G.C.CHIPS,
-				card = card,				
-			}
-		end
-		if context.selling_card and context.card.ability.set == "Joker" and context.card:gc().key == 'j_sly' and not context.blueprint then
-			card.ability.extra.Echip = card.ability.extra.Echip + card.ability.extra.Echip_gain
-			return {
-				message = 'Upgraded!',
-				colour = G.C.CHIPS,
-				card = card
-			}
-		end
-		if context.forcetrigger then
-			card.ability.extra.Echip = card.ability.extra.Echip + card.ability.extra.Echip_gain
-			return {
-				message = 'Upgraded!',
-				colour = G.C.CHIPS,
-				card = card
-			}
-		end
-	end
-}]]
-
 SMODS.Joker {
 	key = '3d_joker',
 	loc_txt = {
@@ -371,11 +276,14 @@ SMODS.Joker {
 				"{C:attention}Retrigger{} adjacent copies of", 
 				"{C:attention}Blueprint{} and {C:attention}Brainstorm #1#{} time",
 			},
-			{
-				"{C:inactive,E:1}Art by FirstTry{}"
-			}
 		}
 	},
+	sub_text = {
+		{
+			text = {'Art: FirstTry'}, 
+			colours = {G.C.PURPLE}
+		}, 
+	},  
 	config = { extra = { retrigger = 1 } },
 	pos = { x = 6, y = 1 },
 	cost = 15,
@@ -434,11 +342,14 @@ SMODS.Joker {
 				may.pager(),
 				"{C:inactive,E:1,s:0.7}kratos verde{}"
 			},
-			{
-				"{C:inactive,E:1}Original idea by roland_shelby{}",
-			}
 		}
 	},
+	sub_text = {
+		{
+			text = {'Idea: roland_shelby'}, 
+			colours = {G.C.MONEY}
+		}, 
+	}, 
 	config = { extra = { x_chips = 0.25 } },
 	rarity = may.epic_key,
 	atlas = 'joker2',
@@ -500,12 +411,15 @@ SMODS.Joker {
 		text = {
             {
 			    "{C:attention}+#1#{} Voucher Slot in shop",
-            }, 
-            {
-			    "{C:inactive,E:1}Idea by _TeKKen_{}"
             },
 		}
 	},
+	sub_text = {
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
+	}, 
 	config = { extra = { slots = 1 } },
 	rarity = may.epic_key,
 	atlas = 'joker1',
@@ -544,10 +458,17 @@ SMODS.Joker {
 				"increase {X:chips,C:white}XChips{} by {X:chips,C:white}+X#5#{}", 
 				"when {C:attention}opening{} a {C:attention}Booster Pack{}",
             }, 
-            {
-			    "{C:inactive,E:1}Art & idea by _TeKKen_{}"
-            },
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: obs'}, 
+			colours = {G.C.PURPLE}
+		}, 
+		{
+			text = {'Idea: obs'}, 
+			colours = {G.C.MONEY}
+		}, 
 	},
 	config = { extra = { x_chips = 1.25, p_dollars = 0.25, p_dollars_gain = 0.25, max_p_dollars = 15, x_chips_gain = 0.05 } },
 	rarity = may.epic_key,
@@ -602,4 +523,55 @@ SMODS.Joker {
         	})
 		end 
 	end 
+}
+
+SMODS.Joker {
+	key = 'achromatopsia',
+	loc_txt = {
+		name = 'Achromatopsia',
+		text = {
+			{
+				"At the end of {C:attention}shop{}, {C:mult}remove{} the", 
+				"{C:dark_edition}Edition{} of a random {C:attention}Joker{} and", 
+				"give all {C:purple}Poker Hands{} {X:mult,C:white}X#1#{} Mult, if possible"
+			},
+			may.add_fusion_text('Kaleidoscope', 'Spectra Enigmaticum'), 
+		}
+	},
+	rarity = may.epic_key,
+	atlas = 'placeholder',
+	blueprint_compat = true,
+	demicoloncompat = true,
+	pos = { x = 3, y = 0 },
+	config = { extra = { x_mult = 1.35 } },
+	loc_vars = function(self, info_queue, card)
+		return { vars = { card.ability.extra.x_mult } }
+	end,
+	cost = 10,
+	attributes = {
+		'modify_card',
+	}, 
+	calculate = function(self, card, context)
+		if context.ending_shop then
+			local pool = {}
+			for k, v in pairs(G.jokers.cards) do 
+				if v.edition then 
+					table.insert(pool, v)
+				end
+			end
+			if #pool ~= 0 then 
+				local target = pseudorandom_element(pool, pseudoseed('achromatopsia'))
+				G.E_MANAGER:add_event(Event({func = function()
+					target:juice_up(0.3, 0.5)
+					if target ~= card then 
+						card:juice_up(0.3, 0.5)
+					end
+					target:set_edition()
+					play_sound('tarot1', 1, 0.7)
+				return true end})) 
+				may.hand_multchips_all(card, nil, false, nil, {0, card.ability.extra.x_mult})
+				may.ch()
+			end
+		end
+	end
 }

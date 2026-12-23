@@ -15,10 +15,13 @@ SMODS.Consumable {
 				"Rarely appears in place of {C:spectral}Spectral Cards{}", 
 				"inside {C:attention}Booster Packs{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Pakins{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Pakins'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 0, y = 0 },
 	soul_pos = { x = 1, y = 0 },
@@ -71,10 +74,13 @@ SMODS.Consumable {
 				"Rarely appears in place of {C:planet}Planet Cards{}", 
 				"inside {C:attention}Booster Packs{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Pakins{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Pakins'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 2, y = 0 },
 	soul_pos = { x = 3, y = 0 },
@@ -151,10 +157,13 @@ SMODS.Consumable {
 				"Rarely appears in place of {C:retrocards}Retro Cards{}", 
 				"inside {C:attention}Booster Packs{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Pakins{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Pakins'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 4, y = 0 },
 	soul_pos = { x = 5, y = 0 },
@@ -224,10 +233,13 @@ SMODS.Consumable {
 				"Rarely appears in place of {C:dark_edition}Modifier Cards{}", 
 				"inside {C:attention}Booster Packs{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Pakins{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Pakins'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 0, y = 1 },
 	soul_pos = { x = 1, y = 1 },
@@ -307,10 +319,13 @@ SMODS.Consumable {
 				"Rarely appears in place of {C:tarot}Tarot Cards{}", 
 				"inside {C:attention}Booster Packs{}"
 			}, 
-			{
-				"{C:inactive,E:1}Art by Grahkon{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: Grahkon & Pakins'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	pos = { x = 4, y = 1 },
 	soul_pos = { x = 5, y = 1 },

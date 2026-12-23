@@ -1707,8 +1707,10 @@ SMODS.Consumable {
 		badges[1] = create_badge('Orcian Moon', get_type_colour(self or card.config, card), nil, 1.2)
 	end,
 	use = function(self, card)
-		for k, v in pairs(G.GAME.hands) do 
-			level_up_hand(card, k, true, math.min(v.played * card.ability.extra.amount, 3))
+		for k, v in pairs(G.GAME.hands) do
+			if v.played ~= 0 then 
+				level_up_hand(card, k, true, math.min(v.played * card.ability.extra.amount, 3))
+			end
 		end
 		if may.conf.hand_speed < 2 then 
 			may.h('Played Hands', '...', '...', '')
@@ -1732,8 +1734,10 @@ SMODS.Consumable {
 		end
 	end,
 	bulk_use = function(self, card, area, copier, number)
-		for k, v in pairs(G.GAME.hands) do 
-			level_up_hand(card, k, true, math.min(v.played * card.ability.extra.amount, 3) * number)
+		for k, v in pairs(G.GAME.hands) do
+			if v.played ~= 0 then 
+				level_up_hand(card, k, true, math.min(v.played * card.ability.extra.amount, 3) * number)
+			end
 		end
 		if may.conf.hand_speed < 2 then 
 			may.h('Played Hands', '...', '...', '')
@@ -1847,10 +1851,13 @@ SMODS.Consumable {
 				may.pager(50),
 				"{C:inactive}Requires room{}",
 			}, 
-			{
-				"{C:inactive,E:1}Art by mags{}"
-			}
 		}
+	},
+	sub_text = {
+		{
+			text = {'Art: mags'}, 
+			colours = {G.C.PURPLE}
+		}, 
 	},
 	can_use = function(self, card)
 		return may.canuse() and (G.consumeables and #G.consumeables.cards < G.consumeables.config.card_limit + ( card.area == G.consumeables and 1 or 0 ))

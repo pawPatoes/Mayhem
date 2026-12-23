@@ -515,6 +515,22 @@ function SMODS.injectItems(...)
 		if (v.kind or '') == 'Celestial' and v.set == 'Booster' then 
 			v.draw_hand = true
 		end
+		if (v.set or '') == 'may_modifiercard' and not v.sub_text then 
+			v.sub_text = {
+				{
+					text = {'Art: Superb Thing'}, 
+					colours = {G.C.PURPLE}
+				}, 
+			}
+		end
+		if v.upsd_base and not v.sub_text then 
+			v.sub_text = {
+				{
+					text = {'Art: obs'}, 
+					colours = {G.C.PURPLE}
+				}, 
+			}
+		end
 	end
 end
 
