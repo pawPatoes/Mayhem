@@ -8,13 +8,13 @@ SMODS.Joker {
 			"Played {C:attention}Aces{} give "..may.hyp(4, 'multchips', '#1#X').." Chips & Mult",
 			"and are retriggered {C:attention}#2#{} times",
 			may.pager(),
-			"{C:planet}X{} is {C:attention}equal{} to played {C:purple}Poker Hand{} {C:planet}level{}",
+			"{C:planet}X{} is equal to played {C:purple}Poker Hand{} {C:planet}level{}",
 			may.pager(),
 			"{C:attention}After scoring{}, {C:green}increase{} {C:dark_edition}hyperoperator{} by the",
-			"{C:attention}number{} of {C:attention}Aces{} in played hand",
+			"number of {C:attention}Aces{} in played hand",
 			may.pager(),
 			"When {C:attention}Blind{} is {C:attention}selected{},", 
-			"turn {C:attention}all{} cards in deck into {C:attention}Aces{}",
+			"turn all cards in full deck into {C:attention}Aces{}",
 		}
 	},
 	config = { extra = { arrow = 4, repetitions = 11 } },
@@ -548,13 +548,19 @@ SMODS.Joker {
 			end 
 			
 			local pool = {}
+			local success 
 			for k, v in pairs(G.jokers.cards) do 
 				if v.edition then
 					may.hand_multchips_all(v, nil, nil, {card.ability.extra.x, G.GAME.hands[context.scoring_name].l_mult}, {card.ability.extra.x, G.GAME.hands[context.scoring_name].l_mult})
+					success = true 
 				else
 					table.insert(pool, v)
 				end
 			end 
+			if success then 
+				may.ch()
+			end 
+			
 			if #pool ~= 0 then 
 				local joker = pseudorandom_element(pool, pseudoseed('may_fastigium_spectralis'))
 				G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()

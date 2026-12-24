@@ -352,7 +352,7 @@ may.fusions:add_fusion('j_may_bismuth_joker', nil, nil, 'j_may_cement_joker', ni
 
 may.fusions:add_fusion('j_may_kaleidoscope', nil, nil, 'j_may_achromatopsia', nil, nil, 'j_may_spectra_enigmaticum', 827, 'may_prismatic_joker', nil, 0.8)  
 
-may.fusions:add_fusion('j_may_foruitum_magica', nil, nil, 'j_cartomancer', nil, nil, 'j_may_thesaurus_arcanum', 877, 'may_prismatic_joker', nil, 0.8)  
+may.fusions:add_fusion('j_may_fortuitum_magica', nil, nil, 'j_cartomancer', nil, nil, 'j_may_thesaurus_arcanum', 877, 'may_prismatic_joker', nil, 0.8)  
 
 -- Demiurgic 
   

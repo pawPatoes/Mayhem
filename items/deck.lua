@@ -485,7 +485,7 @@ SMODS.Back {
 	end
 }
 
---[[SMODS.Back {
+SMODS.Back {
 	name = "Test Deck",
 	key = "test_deck",
 	atlas = 'deck',
@@ -505,14 +505,31 @@ SMODS.Back {
 			level_up_hand(nil, 'High Card', true, 1e25)
 			ease_dollars(1e100)
 			for k, v in pairs({
-				'fortuitum_magica', 
-				'omniversal_catalyst', 
+				'may_refraction',
+				'may_spectrum', 
+				'may_illusion', 
+				'may_achromatopsia', 
+				'may_high_roller', 
+				'lucky_cat', 
+				'may_fairydust', 
+				'cartomancer', 
+				'may_omniversal_catalyst',
+				'may_omniversal_catalyst',
 			}) do 
-				SMODS.add_card({ key = 'j_may_'..v })
+				SMODS.add_card({ key = 'j_'..v })
 			end
 			local m = SMODS.add_card({ key = 'c_magician' })
 			m:setQty(100)
+			for k, v in ipairs(G.playing_cards) do
+				assert(SMODS.destroy_cards(v, { instant = true })) 
+			end
 		return true end})) 
+		for i = 1, 10 do 
+			G.E_MANAGER:add_event(Event({func = function()
+				local n = SMODS.add_card({ set = 'Base', rank = 'Ace', suit = 'Spades', area = G.deck })
+				n:set_ability('m_lucky')
+			return true end})) 
+		end
 		--may.hand_multchips_all(card, nil, false, nil, {2, 11})
 	end, 
 	calculate = function(self, card, context)
@@ -522,4 +539,4 @@ SMODS.Back {
 			}
 		end
 	end 
-}]] 
+}

@@ -583,7 +583,7 @@ SMODS.Joker {
 		name = 'Ketchup',
 		text = {
 			{
-				"If played hand has {C:attention}3 or less{} cards,",
+				"If played hand has {C:attention}4 or less{} cards,",
 				"played {C:hearts}Hearts{} have a {C:green}#1# in #2#{} chance",
 				"to give "..may.hyp(1, 'mult', '^#3#').." Mult when scored",
 			},
@@ -599,7 +599,7 @@ SMODS.Joker {
 			colours = {G.C.MONEY}
 		}, 
 	},
-	config = { extra = { odds = 3, Emult = 1.2 } },
+	config = { extra = { odds = 2, Emult = 1.3 } },
 	pos = { x = 0, y = 11 },
 	cost = 6,
 	rarity = 3,
@@ -623,7 +623,7 @@ SMODS.Joker {
     end,
     calculate = function(self, card, context)
 		if (context.individual and context.cardarea == G.play) or (context.individual and context.cardarea == G.play and context.blueprint) then
-			if #G.play.cards <= 3 then
+			if #G.play.cards <= 4 then
 				if context.other_card:is_suit('Hearts') then	
 					if SMODS.pseudorandom_probability(card, "may_ketchup", 1, card.ability.extra.odds, "Ketchup") then
 						return {
@@ -668,7 +668,7 @@ SMODS.Joker {
 			colours = {G.C.MONEY}
 		}, 
 	},
-	config = { extra = { odds = 4, interest_cap = 5 } },
+	config = { extra = { odds = 3, interest_cap = 5 } },
 	pos = { x = 5, y = 10 },
 	cost = 6,
 	rarity = 3,
@@ -793,8 +793,8 @@ SMODS.Joker {
 		text = {
 			{
 				"Played {C:clubs}Clubs{} have a {C:green}#1# in #2#{} chance",
-				"to give {C:purple}+#3#{} Card Selection Limit when scored",
-				"if {C:attention}Hand Size{} is {C:attention}bigger{} than {X:attention,C:white}X#4#{} {C:purple}Card Selection Limit{}",
+				"to create a random {C:attention}Tag{} when scored", 
+				"if your {C:attention}Consumable Slots{} are fully {C:mult}occupied{}"
 			},
 		}
 	},
@@ -808,7 +808,7 @@ SMODS.Joker {
 			colours = {G.C.MONEY}
 		}, 
 	},
-	config = { extra = { odds = 6, selectionlimit = 1, multiplier = 0.5 } },
+	config = { extra = { odds = 3 } },
 	pos = { x = 5, y = 8 },
 	cost = 6,
 	rarity = 3,
@@ -825,26 +825,28 @@ SMODS.Joker {
 	}, 
 	loc_vars = function(self, info_queue, card)
 		local normal, odds = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "Pesto")
-        return {vars = { normal, odds, card.ability.extra.selectionlimit, card.ability.extra.multiplier }}
+        return {vars = { normal, odds } }
     end,
     calculate = function(self, card, context)
 		if (context.individual and context.cardarea == G.play) or (context.individual and context.cardarea == G.play and context.blueprint) then
-			if G.hand.config.card_limit > G.hand.config.highlighted_limit * card.ability.extra.multiplier then
+			if G.consumeables.config.card_limit == #G.consumeables.cards then
 				if context.other_card:is_suit('Clubs') then
 					if SMODS.pseudorandom_probability(card, "may_pesto", 1, card.ability.extra.odds, "Pesto") then
-						G.hand:change_max_highlight(card.ability.extra.selectionlimit)
-						return {
-							message = '+'..card.ability.extra.selectionlimit..' Card Selection Limit'
-						}
+						G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+							may.random_tag()
+							play_sound('tarot1')
+							card:juice_up(0.3, 0.5)
+						return true end})) 
 					end
 				end
 			end
 		end
 		if context.forcetrigger then
-			G.hand:change_max_highlight(card.ability.extra.selectionlimit)
-			return {
-				message = '+'..card.ability.extra.selectionlimit..' Card Selection Limit'
-			}
+			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, func = function()
+				may.random_tag()
+				play_sound('tarot1')
+				card:juice_up(0.3, 0.5)
+			return true end})) 
 		end
 	end
 }
@@ -962,7 +964,7 @@ SMODS.Joker {
 	},
 	sub_text = {
 		{
-			text = {'Art: therealten95'}, 
+			text = {'Art: thorn404.'}, 
 			colours = {G.C.PURPLE}
 		}, 
 	},
@@ -1216,8 +1218,8 @@ SMODS.Joker {
 	calculate = function(self, card, context)
 		if (context.individual and context.cardarea == G.play and SMODS.has_enhancement(context.other_card, 'm_lucky') and SMODS.pseudorandom_probability(card, "may_high_roller", 1, card.ability.extra.odds, "High Roller")) or context.forcetrigger then
 			return {
-				x_chips = card.ability.extra.Xchips,
-				message_card = context.other_card or card,
+				x_chips = card.ability.extra.x_chips,
+				message_card = card,
 			}
 		end
 	end

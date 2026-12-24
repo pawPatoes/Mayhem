@@ -274,7 +274,7 @@ function may.level_up_all_hands_hyper(card, instant, amount, arrow, ignore)
 				if card then card:juice_up(0.8, 0.5) end
 				G.TAROT_INTERRUPT_PULSE = true
 			return true end}))
-			if	 to_big(amount) > to_big(0) then
+			if to_big(amount) > to_big(0) then
 				may.hm('+', true)
 			else
 				may.hm('-', true)
@@ -663,7 +663,7 @@ function may.hand_multchips(card, hand, instant, chips, mult)
 					G.GAME.hands[hand].chips = to_big(G.GAME.hands[hand].chips):arrow(chips[1], chips[2])
 				end
 			else 
-				G.GAME.hands[hand].chips = to_big(G.GAME.hands[hand].chips):arrow(chips[1], may.stack_op(chips[2], chips[1], (chips[3] or 1)))
+				G.GAME.hands[hand].chips = to_big(G.GAME.hands[hand].chips):arrow(chips[1], chips[2])
 			end
 		end
 	end
@@ -676,7 +676,7 @@ function may.hand_multchips(card, hand, instant, chips, mult)
 					G.GAME.hands[hand].mult = to_big(G.GAME.hands[hand].mult):arrow(mult[1], mult[2])
 				end
 			else 
-				G.GAME.hands[hand].mult = to_big(G.GAME.hands[hand].mult):arrow(mult[1], may.stack_op(mult[2], mult[1], (mult[3] or 1)))
+				G.GAME.hands[hand].mult = to_big(G.GAME.hands[hand].mult):arrow(mult[1], mult[2])
 			end
 		end
 	end

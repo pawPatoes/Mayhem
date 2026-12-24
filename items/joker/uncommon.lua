@@ -874,14 +874,20 @@ SMODS.Joker {
 	}, 
 	calculate = function(self, card, context)
 		if context.after then
+			local success
 			for k, v in ipairs(context.scoring_hand) do
 				if SMODS.has_enhancement(v, 'm_lucky') and SMODS.pseudorandom_probability(card, "may_fairydust", 1, card.ability.extra.odds, "Fairydust") then
 					may.hand_multchips(v, context.scoring_name, false, {0, card.ability.extra.x_chips})
+					success = success 
 				end
+			end
+			if success then 
+				may.ch()
 			end
 		end
 		if context.forcetrigger then 
 			may.hand_multchips(v, context.scoring_name, false, {0, card.ability.extra.x_chips})
+			may.ch()
 		end
 	end
 }

@@ -8,15 +8,15 @@ end
 local vanf_ba = Big.arrow
 function Big:arrow(arrows, other)
 	arrows = math.floor(Big.is(arrows) and arrows.number or arrows)
-	if arrows == 0 then
+	if to_big(arrows) == to_big(0) then
 		return self:mul(other)
-	elseif arrows == -1 then
+	elseif to_big(arrows) == to_big(-1) then
 		return self:add(other)
-	elseif arrows == -2 then
+	elseif to_big(arrows) == to_big(-2) then
 		return self:sub(other)
-	elseif arrows == -3 then
+	elseif to_big(arrows) == to_big(-3) then
 		return self:div(other)
-	elseif arrows == -4 then
+	elseif to_big(arrows) == to_big(-4) then
 		return self:logBase(other)
 	else 
 		return vanf_ba(self, arrows, other) 
@@ -251,40 +251,6 @@ end
 
 function Big:modocate(amount)
 	return self * amount + (1 + math.log10(self) * self)
-end
-
--- Overwriting because patching doesn't work for mysterious reasons
-if Talisman.effects and Talisman.effects.registerHyper then
-	function Talisman.effects.registerHyper(init)
-		local key = 'hyper_' .. init.keyPlural
-		local modkey = 'hyper' .. init.key .. '_mod'
-		fxlist[key] = {
-			parameterKey = init.keyPlural,
-			messageKey = 'hyper' .. init.key .. '_message',
-			messageType = key,
-			modKey = modkey,
-			set = function (current, amount)
-				return to_big(current):arrow(amount[1], amount[2]) --- @diagnostic disable-line
-			end,
-			stringify = function (amount)
-				local str
-				if amount[1] > 5 then
-					str = string.format('{%s}', amount[1])
-				else
-					str = string.rep('^', amount[1])
-				end
-				str = str .. amount[2]
-				if init.loc then str = str .. " " .. localize(init.loc) end
-				return str
-			end,
-			sound = may.get_operation_sound(amount[1], init.keyPlural),
-			colorKey = init.colorKey,
-			hyper = true
-		}
-		fxlist['hyper' .. init.keyPlural] = fxlist[key]
-		fxlist[modkey] = fxlist[key]
-		return fxlist[key]
-	end
 end
 
 function may.eval_to_arrow(eval)
