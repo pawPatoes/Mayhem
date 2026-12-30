@@ -1,0 +1,2 @@
+-- Cartomancer compatibility
+-- Fix flames on bignum blind size
